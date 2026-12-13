@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 1 — Foundation  
-**Overall status:** Foundation built and verified locally; paused at Phase 1 STOP AND ASK #11 for the owner-created GitHub repository URL and push confirmation.  
+**Overall status:** Foundation built and verified; GitHub branches are pushed; awaiting the owner’s Vercel setup at Phase 1 STOP AND ASK #12.  
 **Last updated:** 2026-12-13
 
 ## Confirmed decisions
@@ -22,10 +22,10 @@
 - `GET /api/health` returns `{ "ok": true }`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, and `qa:shots`.
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
-- No database, Vercel project, GitHub remote, or production integrations yet.
+- No database or production integrations yet.
 
 ## Latest verification
-- `npm install` — passed (`up to date in 5s`).
+- `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
 - `npm run test` — passed (1 file, 1 test).
@@ -35,15 +35,16 @@
 - Screenshot files are in ignored `qa/` and are not committed.
 
 ## Git and deployment
-- Phase branch: `phase-1-foundation` (local; remote push awaits owner action #11).
-- The first repository commit is `phase-1: initial project and docs`; foundation implementation is committed on the phase branch.
-- No Vercel preview exists yet. After GitHub is connected, the next STOP AND ASK is the Vercel import and owner-provided preview URL.
+- GitHub repository: <https://github.com/esohe01/trash-better>.
+- Branches `main` and `phase-1-foundation` are pushed and track `origin`.
+- Foundation commit: `2d5ce21` (`phase-1: initial project and docs`).
+- No Vercel project or shareable Vercel preview yet; owner setup is the remaining Phase 1 STOP AND ASK.
 - Phase completion tag and main promotion are not done; main is not to be updated without owner approval.
 
 ## Next owner action
-Create an empty GitHub repository and provide its URL. Confirm that Git can push from this environment (for example, GitHub CLI is signed in or an SSH key is configured). Do not send tokens in chat.
+In Vercel: sign in with GitHub → **Add New Project** → import `esohe01/trash-better` → leave framework as **Next.js** (auto-detected) → **Deploy**. No environment variables are needed yet. Send the preview URL once it exists.
 
 ## Known limitations
 - The home page is the temporary Phase 1 typography and token sample. Phase 2 design system and front door remain out of scope.
 - The supplied project photos are present but are not used on the Phase 1 sample page.
-- Shareable preview, pushed branches, and phase tag await the GitHub/Vercel owner actions in `PHASES.md`.
+- The shareable preview, final Phase 1 exit criteria, and phase tag await the Vercel owner action above.
