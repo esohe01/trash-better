@@ -1,8 +1,8 @@
 # PROJECT_STATUS.md
 
 **Project:** Trash Better  
-**Current phase:** Phase 1 — Foundation  
-**Overall status:** Foundation built and verified; GitHub branches are pushed; awaiting the owner’s Vercel setup at Phase 1 STOP AND ASK #12.  
+**Current phase:** Phase 2 — Design system, app shell, front door  
+**Overall status:** Phase 1 complete by owner approval, with Vercel verification deferred; starting Phase 2.  
 **Last updated:** 2026-12-13
 
 ## Confirmed decisions
@@ -24,6 +24,12 @@
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
 - No database or production integrations yet.
 
+## Phase 1 completion
+- Local `npm run lint`, `npm run typecheck`, and `npm run build` pass.
+- `main` and `phase-1-foundation` are pushed to GitHub; tag `phase-1-complete` will be created on the final Phase 1 commit.
+- The Vercel preview was **NOT verified**: the Codex browser timed out with `ERR_TIMED_OUT`; the owner will check it later.
+- Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
+
 ## Latest verification
 - `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
@@ -38,13 +44,13 @@
 - GitHub repository: <https://github.com/esohe01/trash-better>.
 - Branches `main` and `phase-1-foundation` are pushed and track `origin`.
 - Foundation commit: `2d5ce21` (`phase-1: initial project and docs`).
-- No Vercel project or shareable Vercel preview yet; owner setup is the remaining Phase 1 STOP AND ASK.
-- Phase completion tag and main promotion are not done; main is not to be updated without owner approval.
+- `phase-1-complete` will point to the final Phase 1 commit. `main` is updated only with the owner's explicit approval.
+- Vercel connection and preview verification are deferred. The owner will check the preview later.
 
-## Next owner action
-In Vercel: sign in with GitHub → **Add New Project** → import `esohe01/trash-better` → leave framework as **Next.js** (auto-detected) → **Deploy**. No environment variables are needed yet. Send the preview URL once it exists.
+## Next approved task
+Phase 2 — Design system, app shell, and front door, following `PHASES.md`.
 
 ## Known limitations
-- The home page is the temporary Phase 1 typography and token sample. Phase 2 design system and front door remain out of scope.
+- The Vercel preview is not verified; owner will check it later.
 - The supplied project photos are present but are not used on the Phase 1 sample page.
-- The shareable preview, final Phase 1 exit criteria, and phase tag await the Vercel owner action above.
+- Any Phase 2 exit criterion requiring the Vercel preview URL is deferred.
