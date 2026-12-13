@@ -5,6 +5,9 @@
 /coverage/
 /qa/
 /.vercel/
+/AGENTS (2).md
+/STYLE (2).md
+/trash-better-photos-and-docs.zip
 /.pnp
 .pnp.*
 .yarn/*
