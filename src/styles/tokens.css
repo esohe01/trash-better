@@ -1,0 +1,56 @@
+:root {
+  --footer: #111713;
+  /* Canvas and text */
+  --white: #FFFFFF;
+  --ink: #171D19;          /* body + headings on white. Contrast on white 17:1 */
+  --slate: #4A554E;        /* secondary text. Contrast on white 7.8:1 */
+  --muted: #66716A;        /* captions only, 13px+. Contrast on white 5.1:1 */
+  --border: #E3E9E5;
+  --surface: #F6F9F7;      /* only inside form fields, table headers, code blocks */
+
+  /* Brand greens */
+  --forest: #176B45;       /* primary buttons, links. White text on it: 6.5:1 */
+  --forest-hover: #0F5636;
+  --deep: #123D2B;         /* dark bands, button pressed state */
+  --fresh: #35A866;        /* icons, chart fills, never body text */
+  --lime: #B8E65A;         /* highlight chips and underlines, text on it must be --ink */
+  --pale: #E5F7E9;         /* selected states, subtle tinted rows */
+
+  /* Gradient support colours */
+  --teal: #55C8B3;
+  --sky: #8CCEF4;
+  --sun: #F4E77A;
+
+  /* Status (always paired with an icon + text, never colour alone) */
+  --success: #137A3F;
+  --warning: #9A6200;
+  --danger:  #B42318;
+  --info:    #1C5FA8;
+
+  /* Gradients */
+  --glow-hero:
+    radial-gradient(52% 46% at 82% 18%, rgba(184,230,90,.70) 0%, rgba(184,230,90,0) 70%),
+    radial-gradient(46% 42% at 96% 58%, rgba(85,200,179,.55) 0%, rgba(85,200,179,0) 70%),
+    radial-gradient(40% 38% at 62% 92%, rgba(140,206,244,.50) 0%, rgba(140,206,244,0) 70%);
+  --band-deep: linear-gradient(135deg, #123D2B 0%, #176B45 62%, #1F7A4D 100%); /* white text only */
+  --band-light: linear-gradient(120deg, #DDF7E6 0%, #B7F0E4 55%, #D6EBFF 100%); /* ink text only */
+  --accent-line: linear-gradient(90deg, #B8E65A, #55C8B3);                    /* 4px rules, underlines */
+  /* Scrims (legibility overlays on photos only) */
+  --scrim-tile: linear-gradient(to top, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 60%);
+  --scrim-auth: linear-gradient(160deg, rgba(18,61,43,.80) 0%, rgba(23,107,69,.55) 60%, rgba(18,61,43,.25) 100%);
+
+  /* Radius */
+  --r-sm: 8px;    /* inputs, buttons, badges-with-text */
+  --r-md: 16px;   /* cards, popovers */
+  --r-lg: 24px;   /* hero images, bands */
+  --r-pill: 999px;/* chips and badges ONLY */
+
+  /* Shadow (two levels only) */
+  --shadow-1: 0 1px 2px rgba(23,29,25,.06), 0 2px 8px rgba(23,29,25,.06);
+  --shadow-2: 0 8px 24px rgba(23,29,25,.10), 0 2px 6px rgba(23,29,25,.06);
+
+  /* Spacing: 4px base. Allowed values only: 4 8 12 16 20 24 32 40 48 64 80 96 120 */
+  --container: 1200px;
+  --gutter: 20px;          /* 32px from 768px up */
+  --header-h: 64px;        /* 72px from 1024px up */
+}
