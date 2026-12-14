@@ -1,52 +1,44 @@
-const buttonStyles = {
-  primary: "button button-primary",
-  secondary: "button button-secondary",
-  quiet: "button button-quiet",
-};
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { CategoryTile } from "@/components/ui";
+import { SiteFooter } from "@/components/sections/site-footer";
+
+const categories = [
+  { title: "Plastic bottles", image: "/images/cat-plastic-bottles.webp", className: "front-door__tile--plastic" },
+  { title: "Aluminium cans", image: "/images/cat-aluminium-cans.webp", className: "front-door__tile--aluminium" },
+  { title: "Paper & cardboard", image: "/images/cat-paper-cardboard.webp", className: "front-door__tile--paper" },
+  { title: "Glass bottles", image: "/images/cat-glass-bottles.webp", className: "front-door__tile--glass" },
+  { title: "Plastic containers", image: "/images/cat-plastic-containers.webp", className: "front-door__tile--containers" },
+  { title: "Tin cans", image: "/images/cat-tin-cans.webp", className: "front-door__tile--tin" },
+  { title: "Scrap metal", missing: true, className: "front-door__tile--metal" },
+];
+
+const steps = [
+  { role: "Sellers", text: "List clean materials and share how much is available." },
+  { role: "Aggregators", text: "Bring materials together and connect supply with demand." },
+  { role: "Recyclers", text: "Find useful materials for the next step in processing." },
+];
 
 export default function Home() {
-  return (
-    <main className="flex min-h-screen flex-col">
-      <section className="relative isolate flex flex-1 items-center overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 opacity-90"
-          style={{ background: "var(--glow-hero)" }}
-        />
-        <div className="mx-auto w-full max-w-[1200px] px-5 py-20 min-[768px]:px-8 min-[768px]:py-24">
-          <p className="mb-8 text-sm font-semibold tracking-[0.08em] text-forest">
-            REUSABLE MATERIALS MARKETPLACE
-          </p>
-          <p className="mb-3 font-[family-name:var(--font-display)] text-2xl text-forest">
-            Trash Better
-          </p>
-          <h1 className="max-w-[850px] font-[family-name:var(--font-display-source)] text-[clamp(44px,12vw,56px)] leading-[0.98] tracking-[-0.02em] text-ink min-[1024px]:text-[clamp(64px,7vw,92px)]">
-            Your waste deserves a <em className="hero-accent">better destination.</em>
-          </h1>
-          <p className="mt-8 max-w-[480px] text-base leading-[1.6] text-slate min-[768px]:text-lg">
-            List recyclable materials, discover what is available nearby, and help useful
-            resources find their next destination.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <button className={buttonStyles.primary} type="button">
-              Primary button
-            </button>
-            <button className={buttonStyles.secondary} type="button">
-              Secondary button
-            </button>
-            <button className={buttonStyles.quiet} type="button">
-              Quiet button
-            </button>
-          </div>
-          <p className="mt-5 text-sm text-muted">Foundation preview · buttons are visual samples</p>
+  return <>
+    <main className="front-door">
+      <section className="front-door__hero" aria-labelledby="home-title">
+        <div className="front-door__copy">
+          <p className="front-door__eyebrow">A MARKETPLACE FOR REUSABLE MATERIALS</p>
+          <h1 id="home-title">Your waste deserves a <em>better destination.</em></h1>
+          <p className="front-door__description">Give recyclable materials another chance. Find useful materials nearby or connect what you have with someone who needs it.</p>
+          <div className="front-door__actions"><Link className="ui-button ui-button--primary" href="/sell">List your materials <ArrowRight size={17} aria-hidden="true" /></Link><Link className="ui-button ui-button--secondary" href="/marketplace">Browse materials</Link></div>
         </div>
+        <div className="front-door__image-wrap"><div className="front-door__image-glow" aria-hidden="true" /><Image className="front-door__image" src="/images/hero-main.webp" alt="Clear PET bottles ready to be reused" width={1200} height={900} priority sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 560px" /></div>
       </section>
-      <footer className="bg-footer px-5 py-8 text-white min-[768px]:px-8">
-        <div className="mx-auto max-w-[1200px]">
-          <p className="font-[family-name:var(--font-display)] text-2xl">Trash Better</p>
-          <p className="mt-2 text-sm text-white/75">Your waste deserves a better destination.</p>
-        </div>
-      </footer>
+
+      <section className="front-door__materials" aria-labelledby="materials-title"><div className="front-door__section-heading"><div><p className="front-door__eyebrow">FIND A MATERIAL</p><h2 id="materials-title">Browse by category</h2></div><Link href="/marketplace">See all materials <ArrowRight size={16} aria-hidden="true" /></Link></div>
+        <div className="front-door__category-grid">{categories.map((category) => <div className={category.className} key={category.title}><CategoryTile title={category.title} image={"image" in category ? category.image : undefined} missing={"missing" in category} /></div>)}</div>
+      </section>
+
+      <section className="front-door__how" aria-labelledby="how-title"><div className="front-door__how-heading"><p className="front-door__eyebrow">HOW IT WORKS</p><h2 id="how-title">One marketplace, three ways to move materials forward.</h2></div><div className="front-door__steps">{steps.map((step, index) => <p className="front-door__step" key={step.role}><span className="front-door__step-index">0{index + 1}</span><span><strong>{step.role}</strong>{step.text}</span></p>)}</div></section>
     </main>
-  );
+    <SiteFooter />
+  </>;
 }

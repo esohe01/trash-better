@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–4 complete. Vercel remains deferred.  
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–5 complete. Vercel remains deferred.  
 **Last updated:** 2026-12-14
 
 ## Confirmed decisions
@@ -22,6 +22,7 @@
 - Phase 2 Task 2 complete: public header with an Escape-closeable mobile sheet, plus `?app=1` search/avatar header and mobile app bottom tabs.
 - Phase 2 Task 3 complete: responsive charcoal `SiteFooter` added and shown on the component showcase.
 - Phase 2 Task 4 complete: audited all 14 supplied `.webp` assets in `public/images/`; no copy or download was needed. The missing `cat-scrap-metal.webp` category renders `MaterialPlaceholder`; missing how-it-works photos remain assigned to that component when their panels are built.
+- Phase 2 Task 5 complete: the home page is now a static photo-led hero, asymmetric category bento, three-role explanation row, and footer.
 - `GET /api/health` returns `{ "ok": true }`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, and `qa:shots`.
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
@@ -38,6 +39,7 @@
 - Phase 2 Task 2: lint, typecheck, and build pass. Screenshots at all four widths plus app state at 375/1280 show the mobile bottom bar only below 1024px; the mobile app main content has 88px clearance. Mobile and avatar menus open, close with Escape, and return focus to their trigger.
 - Phase 2 Task 3: lint, typecheck, and build pass. Playwright screenshots at 375, 768, 1280, and 1536px show the footer at all sizes with `rgb(17, 23, 19)` background and no horizontal overflow.
 - Phase 2 Task 4: all 14 supplied image files match the filenames in STYLE §7. Missing files: `cat-scrap-metal.webp`, `how-aggregators.webp`, and `how-recyclers.webp`.
+- Phase 2 Task 5: lint, typecheck, and build pass. Screenshots at 375, 768, 1280, and 1536px show the hero image at 4:3 and no overflow; widths 320, 640, 1024, and 1920px also have no horizontal overflow. Three visual fixes were captured and retested: clipped decorative glow spill, full-width mobile CTAs, and wrapped missing-image caption. Console 404s are prefetches for unfinished routes and will be resolved in Task 7.
 - `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
@@ -55,7 +57,7 @@
 - Vercel connection and preview verification are deferred. The owner will check the preview later.
 
 ## Next approved task
-Continue Phase 2 at Task 5 after the Task 4 commit and push.
+Continue Phase 2 at Task 6 after the Task 5 commit and push.
 
 ## Known limitations
 - The Vercel preview is not verified; owner will check it later.
