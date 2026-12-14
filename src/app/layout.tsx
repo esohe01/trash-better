@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import { SiteHeader } from "@/components/sections/site-header";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${plusJakartaSans.variable}`}>
-      <body>{children}</body>
+      <body><SiteHeader />{children}</body>
     </html>
   );
 }
