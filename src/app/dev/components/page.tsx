@@ -1,0 +1,32 @@
+"use client";
+
+import { useState } from "react";
+import { Button, Badge, Chip, Input, Select, QuantityField, Tabs, Skeleton, Toast, MaterialPlaceholder, ListingCard, CategoryTile } from "@/components/ui";
+
+const categories = [
+  { name: "Plastic bottles", image: "/images/cat-plastic-bottles.webp" },
+  { name: "Aluminium cans", image: "/images/cat-aluminium-cans.webp" },
+  { name: "Paper & cardboard", image: "/images/cat-paper-cardboard.webp" },
+  { name: "Glass bottles", image: "/images/cat-glass-bottles.webp" },
+  { name: "Plastic containers", image: "/images/cat-plastic-containers.webp" },
+  { name: "Tin cans", image: "/images/cat-tin-cans.webp" },
+  { name: "Scrap metal", missing: true },
+];
+
+export default function ComponentsPage() {
+  const [tab, setTab] = useState("buttons");
+  const [quantity, setQuantity] = useState("250");
+  const [unit, setUnit] = useState("kg");
+  const [toast, setToast] = useState(true);
+  return <main className="components-page">
+    <header className="components-page__intro"><p className="eyebrow">PHASE 2 · UI LIBRARY</p><h1>Reusable components</h1><p>Controls, feedback, and material cards using the Trash Better design tokens.</p></header>
+    <section className="components-section"><h2>Buttons</h2><div className="components-row"><Button>Primary action</Button><Button variant="secondary">Secondary</Button><Button variant="ghost">Quiet action</Button><Button variant="danger">Remove</Button><Button loading>Saving</Button><Button disabled>Disabled</Button></div></section>
+    <section className="components-section"><h2>Fields</h2><div className="components-fields"><Input label="Material name" placeholder="e.g. PET bottles" hint="Use a clear, specific name." /><Input label="Contact email" type="email" error="Enter a valid email address." /><Select label="State" defaultValue=""><option value="" disabled>Choose a state</option><option>Lagos</option><option>Ogun</option></Select><QuantityField value={quantity} onChange={setQuantity} unit={unit} onUnitChange={setUnit} units={["kg", "tonne", "piece", "bag", "bundle"]} /></div></section>
+    <section className="components-section"><h2>Badges and chips</h2><div className="components-row"><Badge>Available</Badge><Badge tone="success">Ready for pickup</Badge><Badge tone="sample">Sample</Badge><Chip selected onClick={() => undefined}>Plastic</Chip><Chip onRemove={() => undefined}>Lagos <span aria-hidden="true">×</span></Chip><Chip>Glass</Chip></div></section>
+    <section className="components-section"><h2>Tabs</h2><Tabs label="Component examples" items={[{ value: "buttons", label: "Buttons" }, { value: "cards", label: "Cards" }, { value: "feedback", label: "Feedback" }]} value={tab} onChange={setTab} /><p className="components-note" role="tabpanel" id={`panel-${tab}`}>Selected: {tab}</p></section>
+    <section className="components-section"><h2>Loading and feedback</h2><div className="components-feedback"><div className="components-skeletons"><Skeleton /><Skeleton /><Skeleton className="components-skeletons__short" /></div>{toast ? <Toast message="Your changes have been saved." onClose={() => setToast(false)} /> : <Button variant="secondary" onClick={() => setToast(true)}>Show toast</Button>}</div></section>
+    <section className="components-section"><h2>Material placeholder</h2><div className="components-placeholder"><MaterialPlaceholder label="Scrap metal · image missing" /></div></section>
+    <section className="components-section"><h2>Listing cards</h2><div className="components-cards"><ListingCard title="Clean plastic bottles" category="Plastic bottles" image="/images/sample-1.webp" /><ListingCard title="Mixed paper bundles" category="Paper & cardboard" image="/images/sample-2.webp" /></div></section>
+    <section className="components-section"><h2>Category tiles</h2><div className="components-categories">{categories.map((category) => <CategoryTile key={category.name} title={category.name} image={"image" in category ? category.image : undefined} missing={"missing" in category} />)}</div></section>
+  </main>;
+}

@@ -2,8 +2,8 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete by owner approval, with Vercel verification deferred; starting Phase 2.  
-**Last updated:** 2026-12-13
+**Overall status:** Phase 1 complete; Phase 2 Task 1 complete. Vercel remains deferred.  
+**Last updated:** 2026-12-14
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -18,7 +18,7 @@
 ## Current implementation
 - Next.js App Router project with `src/app`, `src/components/ui`, `src/components/sections`, `src/lib`, `src/data`, `src/styles`, and `public/images`.
 - Design tokens mapped into Tailwind theme colors and radii; body uses Plus Jakarta Sans and the display sample uses Instrument Serif.
-- Temporary foundation page at `/` with the wordmark, Hero H1 sample, responsive glow, and primary/secondary/quiet button samples.
+- Phase 2 Task 1 complete: reusable UI primitives and the `/dev/components` showcase are implemented; Lucide is the single icon set.
 - `GET /api/health` returns `{ "ok": true }`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, and `qa:shots`.
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
@@ -26,11 +26,12 @@
 
 ## Phase 1 completion
 - Local `npm run lint`, `npm run typecheck`, and `npm run build` pass.
-- `main` and `phase-1-foundation` are pushed to GitHub; tag `phase-1-complete` will be created on the final Phase 1 commit.
+- `main` and `phase-1-foundation` are pushed to GitHub; tag `phase-1-complete` is created and pushed.
 - The Vercel preview was **NOT verified**: the Codex browser timed out with `ERR_TIMED_OUT`; the owner will check it later.
 - Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
 
 ## Latest verification
+- Phase 2 Task 1: lint, typecheck, and build pass. Playwright screenshots of `/dev/components` at 375, 768, 1280, and 1536px show no horizontal overflow or image failures; keyboard arrow navigation changes tabs. A prefetch request to `/marketplace` currently returns 404 and will be resolved in Task 7 by adding the Coming soon route.
 - `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
@@ -44,11 +45,11 @@
 - GitHub repository: <https://github.com/esohe01/trash-better>.
 - Branches `main` and `phase-1-foundation` are pushed and track `origin`.
 - Foundation commit: `2d5ce21` (`phase-1: initial project and docs`).
-- `phase-1-complete` will point to the final Phase 1 commit. `main` is updated only with the owner's explicit approval.
+- `phase-1-complete` points to the final Phase 1 commit. `main` was updated with the owner's explicit approval.
 - Vercel connection and preview verification are deferred. The owner will check the preview later.
 
 ## Next approved task
-Phase 2 — Design system, app shell, and front door, following `PHASES.md`.
+Continue Phase 2 at Task 2 after the Task 1 commit and push.
 
 ## Known limitations
 - The Vercel preview is not verified; owner will check it later.
