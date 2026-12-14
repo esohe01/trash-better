@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1 and 2 complete. Vercel remains deferred.  
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–3 complete. Vercel remains deferred.  
 **Last updated:** 2026-12-14
 
 ## Confirmed decisions
@@ -20,6 +20,7 @@
 - Design tokens mapped into Tailwind theme colors and radii; body uses Plus Jakarta Sans and the display sample uses Instrument Serif.
 - Phase 2 Task 1 complete: reusable UI primitives and the `/dev/components` showcase are implemented; Lucide is the single icon set.
 - Phase 2 Task 2 complete: public header with an Escape-closeable mobile sheet, plus `?app=1` search/avatar header and mobile app bottom tabs.
+- Phase 2 Task 3 complete: responsive charcoal `SiteFooter` added and shown on the component showcase.
 - `GET /api/health` returns `{ "ok": true }`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, and `qa:shots`.
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
@@ -34,6 +35,7 @@
 ## Latest verification
 - Phase 2 Task 1: lint, typecheck, and build pass. Playwright screenshots of `/dev/components` at 375, 768, 1280, and 1536px show no horizontal overflow or image failures; keyboard arrow navigation changes tabs. A prefetch request to `/marketplace` currently returns 404 and will be resolved in Task 7 by adding the Coming soon route.
 - Phase 2 Task 2: lint, typecheck, and build pass. Screenshots at all four widths plus app state at 375/1280 show the mobile bottom bar only below 1024px; the mobile app main content has 88px clearance. Mobile and avatar menus open, close with Escape, and return focus to their trigger.
+- Phase 2 Task 3: lint, typecheck, and build pass. Playwright screenshots at 375, 768, 1280, and 1536px show the footer at all sizes with `rgb(17, 23, 19)` background and no horizontal overflow.
 - `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
@@ -51,7 +53,7 @@
 - Vercel connection and preview verification are deferred. The owner will check the preview later.
 
 ## Next approved task
-Continue Phase 2 at Task 3 after the Task 2 commit and push.
+Continue Phase 2 at Task 4 after the Task 3 commit and push.
 
 ## Known limitations
 - The Vercel preview is not verified; owner will check it later.
