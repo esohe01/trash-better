@@ -2,8 +2,8 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–6 complete. Vercel remains deferred.  
-**Last updated:** 2026-12-14
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–7 complete. Vercel remains deferred.  
+**Last updated:** 2026-12-15
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -24,6 +24,7 @@
 - Phase 2 Task 4 complete: audited all 14 supplied `.webp` assets in `public/images/`; no copy or download was needed. The missing `cat-scrap-metal.webp` category renders `MaterialPlaceholder`; missing how-it-works photos remain assigned to that component when their panels are built.
 - Phase 2 Task 5 complete: the home page is now a static photo-led hero, asymmetric category bento, three-role explanation row, and footer.
 - Phase 2 Task 6 complete: 150ms button/link feedback, 200ms card lift and tab change, 400ms image hover, 250ms mobile-sheet entry, and a 600ms staggered hero entrance; reduced-motion mode removes transforms, transitions, and skeleton shimmer.
+- Phase 2 Task 7 complete: all unfinished public and app destinations render labeled Coming soon pages; app navigation preserves `?app=1`; the showcase controls respond to clicks and keyboard input.
 - `GET /api/health` returns `{ "ok": true }`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, and `qa:shots`.
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
@@ -42,6 +43,7 @@
 - Phase 2 Task 4: all 14 supplied image files match the filenames in STYLE §7. Missing files: `cat-scrap-metal.webp`, `how-aggregators.webp`, and `how-recyclers.webp`.
 - Phase 2 Task 5: lint, typecheck, and build pass. Screenshots at 375, 768, 1280, and 1536px show the hero image at 4:3 and no overflow; widths 320, 640, 1024, and 1920px also have no horizontal overflow. Three visual fixes were captured and retested: clipped decorative glow spill, full-width mobile CTAs, and wrapped missing-image caption. Console 404s are prefetches for unfinished routes and will be resolved in Task 7.
 - Phase 2 Task 6: lint, typecheck, and build pass. Playwright screenshots at all four target widths were taken after the hero sequence completed. Reduced-motion checks show a 0s hero animation, no transform, and no skeleton animation; tab-panel and hover motion are enabled in normal mode.
+- Phase 2 Task 7: lint, typecheck, and build pass. All 13 unfinished routes return the Coming soon page with status 200 and no console errors. Home and component-page screenshots at all four target widths show no horizontal overflow, broken images, undersized tap targets, or console errors. Menu/tab/chip/button actions and the public/app route links were exercised.
 - `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
@@ -59,7 +61,7 @@
 - Vercel connection and preview verification are deferred. The owner will check the preview later.
 
 ## Next approved task
-Continue Phase 2 at Task 7 after the Task 6 commit and push.
+Continue Phase 2 at Task 8 after the Task 7 commit and push.
 
 ## Known limitations
 - The Vercel preview is not verified; owner will check it later.

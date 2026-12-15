@@ -38,7 +38,8 @@ export function QuantityField({ value, onChange, unit, onUnitChange, units }: { 
 
 export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "success" | "sample" }) { return <span className={`ui-badge ui-badge--${tone}`}>{children}</span>; }
 export function Chip({ children, selected = false, onRemove, onClick }: { children: ReactNode; selected?: boolean; onRemove?: () => void; onClick?: () => void }) {
-  return <button type="button" aria-pressed={onClick ? selected : undefined} onClick={onClick} className={`ui-chip${selected ? " is-selected" : ""}`}>{children}{onRemove ? <span className="ui-chip__remove" onClick={(event) => { event.stopPropagation(); onRemove(); }} aria-label="Remove"><X size={14} /></span> : null}</button>;
+  if (onRemove) return <span className="ui-chip"><span>{children}</span><button type="button" className="ui-chip__remove" onClick={onRemove} aria-label="Remove chip"><X size={14} /></button></span>;
+  return <button type="button" aria-pressed={onClick ? selected : undefined} onClick={onClick} className={`ui-chip${selected ? " is-selected" : ""}`}>{children}</button>;
 }
 
 export function Tabs({ items, value, onChange, label }: { items: { value: string; label: string }[]; value: string; onChange: (value: string) => void; label: string }) {
