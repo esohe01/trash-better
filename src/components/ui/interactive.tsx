@@ -6,11 +6,12 @@ import { Check, CircleAlert, ChevronDown, LoaderCircle, X } from "lucide-react";
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "ghost" | "danger";
   loading?: boolean;
+  icon?: ReactNode;
 };
 
-export function Button({ variant = "primary", loading = false, disabled, className = "", children, ...props }: ButtonProps) {
+export function Button({ variant = "primary", loading = false, disabled, className = "", icon, children, ...props }: ButtonProps) {
   return <button className={`ui-button ui-button--${variant} ${className}`} disabled={disabled || loading} {...props}>
-    {loading ? <LoaderCircle aria-hidden="true" className="ui-spin" size={18} /> : null}{children}
+    {loading ? <LoaderCircle aria-hidden="true" className="ui-spin" size={16} /> : icon}{children}
   </button>;
 }
 
