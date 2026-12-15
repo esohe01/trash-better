@@ -7,10 +7,10 @@ import { SiteFooter } from "@/components/sections/site-footer";
 const categories = [
   { title: "Plastic bottles", image: "/images/cat-plastic-bottles.webp", className: "front-door__tile--plastic" },
   { title: "Aluminium cans", image: "/images/cat-aluminium-cans.webp", className: "front-door__tile--aluminium" },
-  { title: "Paper & cardboard", image: "/images/cat-paper-cardboard.webp", className: "front-door__tile--paper" },
   { title: "Glass bottles", image: "/images/cat-glass-bottles.webp", className: "front-door__tile--glass" },
   { title: "Plastic containers", image: "/images/cat-plastic-containers.webp", className: "front-door__tile--containers" },
   { title: "Tin cans", image: "/images/cat-tin-cans.webp", className: "front-door__tile--tin" },
+  { title: "Paper & cardboard", image: "/images/cat-paper-cardboard.webp", className: "front-door__tile--paper" },
   { title: "Scrap metal", missing: true, className: "front-door__tile--metal" },
 ];
 

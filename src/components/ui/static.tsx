@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Boxes, PackageOpen, Plus } from "lucide-react";
+import { ArrowRight, PackageOpen } from "lucide-react";
 
 export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "success" | "sample" }) { return <span className={`ui-badge ui-badge--${tone}`}>{children}</span>; }
 
@@ -14,6 +14,6 @@ export function ListingCard({ title, category, image, href = "/marketplace", sam
 export function CategoryTile({ title, image, href = "/marketplace", missing = false }: { title: string; image?: string; href?: string; missing?: boolean }) {
   const hasImage = Boolean(image && !missing);
   return <Link className={`ui-category-tile${hasImage ? "" : " ui-category-tile--missing"}`} href={href}>
-    {hasImage ? <><Image src={image!} alt="" fill sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 240px" /><span className="ui-category-tile__scrim" /><span className="ui-category-tile__icon"><Boxes size={19} aria-hidden="true" /></span><span className="ui-category-tile__title">{title}</span><span className="ui-category-tile__arrow" aria-hidden="true"><Plus size={18} /></span></> : <MaterialPlaceholder label={`${title} · image missing`} />}
+    {hasImage ? <><Image src={image!} alt="" fill sizes="(max-width: 640px) 220px, (max-width: 1024px) 30vw, 240px" /><span className="ui-category-tile__scrim" /><span className="ui-category-tile__title">{title}</span><span className="ui-category-tile__arrow" aria-hidden="true"><ArrowRight size={18} /></span></> : <MaterialPlaceholder label={`${title} · image missing`} />}
   </Link>;
 }
