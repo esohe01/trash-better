@@ -73,17 +73,11 @@ button {
   cursor: pointer;
 }
 
-.button:focus-visible {
-  outline: 3px solid var(--sky);
-  outline-offset: 3px;
-}
-
 .button:active {
   transform: translateY(1px);
 }
 
 .ui-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 9px; border: 1px solid transparent; border-radius: var(--r-sm); padding: 0 24px; font-size: 15px; font-weight: 650; cursor: pointer; transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out; }
-.ui-button:focus-visible, .ui-control:focus-visible, .ui-chip:focus-visible, .ui-chip__remove:focus-visible, .ui-tabs__tab:focus-visible, .ui-listing-card:focus-visible, .ui-category-tile:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .ui-button:active { transform: translateY(1px); }
 .ui-button:disabled { cursor: not-allowed; opacity: .56; }
 .ui-button--primary { background: var(--forest); color: var(--white); box-shadow: var(--shadow-1); }
@@ -174,7 +168,6 @@ button {
 .site-header__nav a:hover, .site-header__signin:hover { color: var(--forest); }
 .site-header__actions .ui-button { min-height: 44px; padding: 0 16px; font-size: 13px; }
 .site-header__menu-button { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--white); color: var(--ink); cursor: pointer; }
-.site-header button:focus-visible, .app-bottom-bar a:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 .site-header__mobile-sheet { position: absolute; top: 100%; right: 0; left: 0; display: grid; gap: 24px; border-bottom: 1px solid var(--border); padding: 16px 20px 24px; background: var(--white); box-shadow: var(--shadow-2); animation: mobile-sheet-in 250ms cubic-bezier(.2,.8,.2,1) both; }
 .site-header__mobile-sheet nav { display: grid; }
 .site-header__mobile-sheet nav a { display: flex; min-height: 48px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none; }
@@ -269,6 +262,10 @@ button {
 @media (min-width: 1024px) {
   .site-header--app .site-header__account .ui-button { min-width: 120px; }
 }
+.site-header__actions .site-header__signin { min-width: 44px; }
+.site-footer__group a { min-width: 44px; padding-inline: 2px; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+.site-footer a:focus-visible, .site-footer button:focus-visible { outline-color: var(--white); }
 
 .button-primary {
   background: var(--forest);
