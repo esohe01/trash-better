@@ -1,9 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes } from "react";
-import { Boxes, Check, ChevronDown, CircleAlert, LoaderCircle, PackageOpen, Plus, X } from "lucide-react";
+import { Check, CircleAlert, ChevronDown, LoaderCircle, X } from "lucide-react";
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "ghost" | "danger";
@@ -36,7 +34,6 @@ export function QuantityField({ value, onChange, unit, onUnitChange, units }: { 
     <label className="sr-only" htmlFor="quantity-unit">Unit</label><select id="quantity-unit" value={unit} onChange={(event) => onUnitChange(event.target.value)}>{units.map((item) => <option key={item}>{item}</option>)}</select></div>;
 }
 
-export function Badge({ children, tone = "neutral" }: { children: ReactNode; tone?: "neutral" | "success" | "sample" }) { return <span className={`ui-badge ui-badge--${tone}`}>{children}</span>; }
 export function Chip({ children, selected = false, onRemove, onClick }: { children: ReactNode; selected?: boolean; onRemove?: () => void; onClick?: () => void }) {
   if (onRemove) return <span className="ui-chip"><span>{children}</span><button type="button" className="ui-chip__remove" onClick={onRemove} aria-label="Remove chip"><X size={14} /></button></span>;
   return <button type="button" aria-pressed={onClick ? selected : undefined} onClick={onClick} className={`ui-chip${selected ? " is-selected" : ""}`}>{children}</button>;
@@ -50,17 +47,4 @@ export function Tabs({ items, value, onChange, label }: { items: { value: string
 export function Skeleton({ className = "" }: { className?: string }) { return <span aria-hidden="true" className={`ui-skeleton ${className}`} />; }
 export function Toast({ message, onClose, tone = "success" }: { message: string; onClose: () => void; tone?: "success" | "error" }) {
   return <div className={`ui-toast ui-toast--${tone}`} role={tone === "error" ? "alert" : "status"} aria-live={tone === "error" ? "assertive" : "polite"}><span className="ui-toast__icon">{tone === "success" ? <Check size={18} /> : <CircleAlert size={18} />}</span><span>{message}</span><button type="button" onClick={onClose} aria-label="Dismiss notification"><X size={18} /></button></div>;
-}
-
-export function MaterialPlaceholder({ label, className = "" }: { label: string; className?: string }) { return <div className={`ui-material-placeholder ${className}`} role="img" aria-label={`${label} image unavailable`}><span><PackageOpen size={42} strokeWidth={1.75} aria-hidden="true" /><small>{label}</small></span></div>; }
-
-export function ListingCard({ title, category, image, href = "/marketplace", sample = true }: { title: string; category: string; image?: string; href?: string; sample?: boolean }) {
-  return <Link className="ui-listing-card" href={href}><div className="ui-listing-card__image">{image ? <Image src={image} alt="" fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px" /> : <MaterialPlaceholder label={category} />}{sample ? <Badge tone="sample">Sample</Badge> : null}</div><div className="ui-listing-card__body"><span className="ui-listing-card__category">{category}</span><h3>{title}</h3><span className="ui-listing-card__link">View material <span aria-hidden="true">→</span></span></div></Link>;
-}
-
-export function CategoryTile({ title, image, href = "/marketplace", missing = false }: { title: string; image?: string; href?: string; missing?: boolean }) {
-  const hasImage = Boolean(image && !missing);
-  return <Link className={`ui-category-tile${hasImage ? "" : " ui-category-tile--missing"}`} href={href}>
-    {hasImage ? <><Image src={image!} alt="" fill sizes="(max-width: 640px) 44vw, (max-width: 1024px) 30vw, 240px" /><span className="ui-category-tile__scrim" /><span className="ui-category-tile__icon"><Boxes size={19} aria-hidden="true" /></span><span className="ui-category-tile__title">{title}</span><span className="ui-category-tile__arrow" aria-hidden="true"><Plus size={18} /></span></> : <MaterialPlaceholder label={`${title} · image missing`} />}
-  </Link>;
 }

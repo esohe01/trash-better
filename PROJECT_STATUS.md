@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–7 complete. Vercel remains deferred.  
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete. Lighthouse mobile Performance is below its target; Vercel remains deferred pending owner review.  
 **Last updated:** 2026-12-15
 
 ## Confirmed decisions
@@ -25,6 +25,7 @@
 - Phase 2 Task 5 complete: the home page is now a static photo-led hero, asymmetric category bento, three-role explanation row, and footer.
 - Phase 2 Task 6 complete: 150ms button/link feedback, 200ms card lift and tab change, 400ms image hover, 250ms mobile-sheet entry, and a 600ms staggered hero entrance; reduced-motion mode removes transforms, transitions, and skeleton shimmer.
 - Phase 2 Task 7 complete: all unfinished public and app destinations render labeled Coming soon pages; app navigation preserves `?app=1`; the showcase controls respond to clicks and keyboard input.
+- Phase 2 Task 8 complete: page title and description are set with Open Graph tags; the home page heading follows the specified size, italic phrase, and accent underline. Static UI components are separated from interactive components to limit home-page client code.
 - `GET /api/health` returns `{ "ok": true }`.
 - Scripts: `dev`, `build`, `lint`, `typecheck`, `test`, and `qa:shots`.
 - Phase 1 assets copied to `public/images/`; `.env.example` documents that no variables are needed yet; `.gitignore` excludes env files except `.env.example` and `qa/`.
@@ -41,9 +42,11 @@
 - Phase 2 Task 2: lint, typecheck, and build pass. Screenshots at all four widths plus app state at 375/1280 show the mobile bottom bar only below 1024px; the mobile app main content has 88px clearance. Mobile and avatar menus open, close with Escape, and return focus to their trigger.
 - Phase 2 Task 3: lint, typecheck, and build pass. Playwright screenshots at 375, 768, 1280, and 1536px show the footer at all sizes with `rgb(17, 23, 19)` background and no horizontal overflow.
 - Phase 2 Task 4: all 14 supplied image files match the filenames in STYLE §7. Missing files: `cat-scrap-metal.webp`, `how-aggregators.webp`, and `how-recyclers.webp`.
-- Phase 2 Task 5: lint, typecheck, and build pass. Screenshots at 375, 768, 1280, and 1536px show the hero image at 4:3 and no overflow; widths 320, 640, 1024, and 1920px also have no horizontal overflow. Three visual fixes were captured and retested: clipped decorative glow spill, full-width mobile CTAs, and wrapped missing-image caption. Console 404s are prefetches for unfinished routes and will be resolved in Task 7.
+- Phase 2 Task 5: lint, typecheck, and build pass. Screenshots at 375, 768, 1280, and 1536px show the hero image at 4:3 and no overflow; widths 320, 640, 1024, and 1920px also have no horizontal overflow. Three visual fixes were captured and retested: clipped decorative glow spill, full-width mobile CTAs, and wrapped missing-image caption. The unfinished-route prefetches were fixed in Task 7.
 - Phase 2 Task 6: lint, typecheck, and build pass. Playwright screenshots at all four target widths were taken after the hero sequence completed. Reduced-motion checks show a 0s hero animation, no transform, and no skeleton animation; tab-panel and hover motion are enabled in normal mode.
 - Phase 2 Task 7: lint, typecheck, and build pass. All 13 unfinished routes return the Coming soon page with status 200 and no console errors. Home and component-page screenshots at all four target widths show no horizontal overflow, broken images, undersized tap targets, or console errors. Menu/tab/chip/button actions and the public/app route links were exercised.
+- Phase 2 Task 8: lint, typecheck, and build pass. Browser checks confirm the exact title, description, and Open Graph values. Final Playwright screenshots pass the §11 layout checks at 375/768/1280/1536px; app state passes at 375/1280px. Lighthouse mobile: Performance 68/100 (target 90), Accessibility 100/100 (target 95). Lighthouse warned the test device CPU was slower than expected; the Performance target is not met.
+- Playwright used the already-installed Chromium 1254. `npx playwright install chromium` could not finish fetching revision 1259, so the existing browser was used for screenshots.
 - `npm install` — passed (`up to date in 4s`).
 - `npm run lint` — passed.
 - `npm run typecheck` — passed.
@@ -61,7 +64,7 @@
 - Vercel connection and preview verification are deferred. The owner will check the preview later.
 
 ## Next approved task
-Continue Phase 2 at Task 8 after the Task 7 commit and push.
+Wait for owner review before further phase work. Phase 3 has not started.
 
 ## Known limitations
 - The Vercel preview is not verified; owner will check it later.

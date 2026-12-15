@@ -19,10 +19,19 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const pageTitle = "Trash Better — Your waste deserves a better destination";
+const pageDescription =
+  "Give recyclable materials a better destination. Discover, buy and sell reusable materials with Trash Better.";
+
 export const metadata: Metadata = {
-  title: "Trash Better — Your waste deserves a better destination",
-  description:
-    "Give recyclable materials a better destination. Discover, buy and sell reusable materials with Trash Better.",
+  title: pageTitle,
+  description: pageDescription,
+  openGraph: {
+    title: pageTitle,
+    description: pageDescription,
+    siteName: "Trash Better",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

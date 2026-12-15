@@ -26,7 +26,7 @@ export default function Home() {
       <section className="front-door__hero" aria-labelledby="home-title">
         <div className="front-door__copy">
           <p className="front-door__eyebrow">A MARKETPLACE FOR REUSABLE MATERIALS</p>
-          <h1 id="home-title">Your waste deserves a <em>better destination.</em></h1>
+          <h1 id="home-title">Your waste deserves a <em className="hero-accent">better destination.</em></h1>
           <p className="front-door__description">Give recyclable materials another chance. Find useful materials nearby or connect what you have with someone who needs it.</p>
           <div className="front-door__actions"><Link className="ui-button ui-button--primary" href="/sell">List your materials <ArrowRight size={17} aria-hidden="true" /></Link><Link className="ui-button ui-button--secondary" href="/marketplace">Browse materials</Link></div>
         </div>
