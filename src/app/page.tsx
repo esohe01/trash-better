@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Heart, Recycle } from "lucide-react";
 import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
+import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 
 const categories = [
   { title: "Plastic bottles", image: "/images/cat-plastic-bottles.webp", className: "front-door__tile--plastic" },
@@ -13,12 +14,6 @@ const categories = [
   { title: "Tin cans", image: "/images/cat-tin-cans.webp", className: "front-door__tile--tin" },
   { title: "Paper & cardboard", image: "/images/cat-paper-cardboard.webp", className: "front-door__tile--paper" },
   { title: "Scrap metal", missing: true, className: "front-door__tile--metal" },
-];
-
-const steps = [
-  { role: "Sellers", text: "List clean materials and share how much is available." },
-  { role: "Aggregators", text: "Bring materials together and connect supply with demand." },
-  { role: "Recyclers", text: "Find useful materials for the next step in processing." },
 ];
 
 export default function Home() {
@@ -79,11 +74,29 @@ export default function Home() {
       </section>
       <p className="home-v2-footnote" id="estimate-sources">Figures are published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a>, <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
 
-      <section className="front-door__materials" aria-labelledby="materials-title"><div className="front-door__section-heading"><div><p className="front-door__eyebrow">FIND A MATERIAL</p><h2 id="materials-title">Browse by category</h2></div><Link href="/marketplace">See all materials <ArrowRight size={16} aria-hidden="true" /></Link></div>
-        <div className="front-door__category-grid">{categories.map((category) => <div className={category.className} key={category.title}><CategoryTile title={category.title} image={"image" in category ? category.image : undefined} missing={"missing" in category} /></div>)}</div>
+      <section className="home-v2-stats-strip" aria-label="Published waste estimate">
+        <article><p className="home-v2-stats-strip__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /></p><p>tonnes of waste generated in Nigeria every year</p><a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Source: Africa Check <ArrowRight size={16} aria-hidden="true" /></a></article>
       </section>
 
-      <section className="front-door__how" aria-labelledby="how-title"><div className="front-door__how-heading"><p className="front-door__eyebrow">HOW IT WORKS</p><h2 id="how-title">One marketplace, three ways to move materials forward.</h2></div><div className="front-door__steps">{steps.map((step, index) => <p className="front-door__step" key={step.role}><span className="front-door__step-index">0{index + 1}</span><span><strong>{step.role}</strong>{step.text}</span></p>)}</div></section>
+      <section className="home-v2-materials" id="materials" aria-labelledby="materials-title">
+        <div className="home-v2-section-heading"><p>FIND A MATERIAL</p><h2 id="materials-title">Browse by category</h2></div>
+        <Link className="home-v2-materials__all" href="/marketplace">See all materials <ArrowRight size={16} aria-hidden="true" /></Link>
+        <div className="home-v2-category-grid">{categories.map((category) => <div className={category.className} key={category.title}><CategoryTile title={category.title} image={"image" in category ? category.image : undefined} missing={"missing" in category} /><span className="home-v2-browse-tag">Browse</span></div>)}</div>
+      </section>
+
+      <HomeHowItWorks />
+
+      <section className="home-v2-aggregation" id="for-aggregators" aria-labelledby="aggregation-title">
+        <div><p className="home-v2-eyebrow">FOR AGGREGATORS</p><h2 id="aggregation-title">Bring materials together and connect supply with demand.</h2></div>
+        <div className="home-v2-flow" aria-label="Individual sellers connect through an aggregator to a recycling company"><span>Individual sellers</span><i aria-hidden="true" /><b>Aggregator</b><i aria-hidden="true" /><span>Recycling company</span></div>
+      </section>
+
+      <section className="home-v2-safety" id="safety" aria-labelledby="safety-title">
+        <div className="home-v2-section-heading"><p>SAFETY</p><h2 id="safety-title">Trade carefully</h2></div>
+        <ol><li><span>01</span><p>Check the listing details and photos.</p></li><li><span>02</span><p>Ask questions before agreeing a price.</p></li><li><span>03</span><p>Agree weight and quality before handover.</p></li><li><span>04</span><p>Meet in a safe, public place or use a trusted collection arrangement.</p></li><li><span>05</span><p>Trash Better does not process payments or guarantee prices.</p></li></ol>
+      </section>
+
+      <section className="home-v2-final-cta" aria-labelledby="final-cta-title"><h2 id="final-cta-title">Give your materials a better destination.</h2><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div></section>
     </main>
     <SiteFooter />
   </>;

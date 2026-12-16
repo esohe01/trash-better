@@ -17,12 +17,12 @@ export function StatCounter({ value, prefix, suffix, label }: StatCounterProps) 
     const node = element.current;
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    setCount(0);
     let started = false;
     let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting || started) return;
       started = true;
+      setCount(0);
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / 1200, 1);
