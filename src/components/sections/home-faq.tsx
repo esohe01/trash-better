@@ -1,0 +1,31 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
+
+const questions = [
+  { question: "Is it free to use?", answer: <>Browsing is free. <strong>[OWNER TO CONFIRM: listing fees, if any]</strong></> },
+  { question: "How does payment work?", answer: <>Payment is arranged directly between buyer and seller. Trash Better does not process payments.</> },
+  { question: "What quantities can I list?", answer: <>From a single bag to bulk loads, in kilograms, tonnes, pieces, bags or bundles.</> },
+  { question: "Where is it available?", answer: <><strong>[OWNER TO CONFIRM: launch area, default Lagos]</strong>. You can filter listings by state.</> },
+  { question: "How do I stay safe?", answer: <>Check listings and photos, agree weight and quality before handover, and meet in a safe place. See our <Link href="/safety">safety page</Link>.</> },
+];
+
+export function HomeFaq() {
+  const [open, setOpen] = useState<number | null>(null);
+
+  return <div className="home-v2-faq" aria-label="Frequently asked questions">
+    <p className="home-v2-eyebrow">FAQ</p>
+    <h2>Good to know</h2>
+    {questions.map((item, index) => {
+      const expanded = open === index;
+      const questionId = `home-v2-faq-question-${index}`;
+      const answerId = `home-v2-faq-answer-${index}`;
+      return <article className="home-v2-faq__item" key={item.question}>
+        <h3><button id={questionId} type="button" aria-expanded={expanded} aria-controls={answerId} onClick={() => setOpen(expanded ? null : index)}>{item.question}<ChevronDown aria-hidden="true" /></button></h3>
+        <div className="home-v2-faq__answer" id={answerId} role="region" aria-labelledby={questionId} hidden={!expanded}>{item.answer}</div>
+      </article>;
+    })}
+  </div>;
+}

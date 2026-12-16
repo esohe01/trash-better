@@ -6,6 +6,7 @@ import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
 import { AggregationDiagram } from "@/components/sections/aggregation-diagram";
+import { HomeFaq } from "@/components/sections/home-faq";
 import { ListingCard, MaterialPlaceholder } from "@/components/ui";
 
 const marketplaceSamples = [
@@ -149,8 +150,10 @@ export default function Home() {
       </section>
 
       <section className="home-v2-safety" id="safety" aria-labelledby="safety-title">
-        <div className="home-v2-section-heading"><p>SAFETY</p><h2 id="safety-title">Trade carefully</h2></div>
-        <ol><li><span>01</span><p>Check the listing details and photos.</p></li><li><span>02</span><p>Ask questions before agreeing a price.</p></li><li><span>03</span><p>Agree weight and quality before handover.</p></li><li><span>04</span><p>Meet in a safe, public place or use a trusted collection arrangement.</p></li><li><span>05</span><p>Trash Better does not process payments or guarantee prices.</p></li></ol>
+        <div className="home-v2-safety-copy"><div className="home-v2-section-heading"><p>SAFETY</p><h2 id="safety-title">Trade <span>carefully.</span></h2></div><p className="home-v2-safety-copy__intro">Keep each agreement clear, and take time to check the details before handover.</p>
+          <ol><li><span>01</span><p>Check the listing details and photos.</p></li><li><span>02</span><p>Ask questions before agreeing a price.</p></li><li><span>03</span><p>Agree weight and quality before handover.</p></li><li><span>04</span><p>Meet in a safe, public place or use a trusted collection arrangement.</p></li><li><span>05</span><p>Trash Better does not process payments or guarantee prices.</p></li></ol>
+        </div>
+        <HomeFaq />
       </section>
 
       <section className="home-v2-final-cta" aria-labelledby="final-cta-title"><h2 id="final-cta-title">Give your materials a better destination.</h2><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div></section>
