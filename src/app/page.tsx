@@ -70,8 +70,15 @@ export default function Home() {
       </section>
       <p className="home-v2-footnote" id="estimate-sources">Figures are published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a>, <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
 
-      <section className="home-v2-stats-strip" aria-label="Published waste estimate">
-        <article><p className="home-v2-stats-strip__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /></p><p>tonnes of waste generated in Nigeria every year</p><a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Source: Africa Check <ArrowRight size={16} aria-hidden="true" /></a></article>
+      <section className="home-v2-numbers" id="numbers" aria-labelledby="numbers-title">
+        <p className="home-v2-numbers__eyebrow">Nigeria today, published estimates</p>
+        <h2 id="numbers-title">That gap is a <span>market.</span></h2>
+        <div className="home-v2-numbers__grid">
+          <article><p className="home-v2-numbers__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /></p><p>tonnes of waste generated every year</p></article>
+          <article><p className="home-v2-numbers__value"><StatCounter value={2.5} prefix="~" suffix="M" decimals={1} label="Approximately 2.5 million tonnes" /></p><p>tonnes of that is plastic</p></article>
+          <article><p className="home-v2-numbers__value"><StatCounter value={12} prefix="&lt;" suffix="%" label="Less than 12 percent" /></p><p>of plastic waste is recycled</p></article>
+        </div>
+        <p className="home-v2-numbers__note">Published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a> and <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
       </section>
 
       <HomeHowItWorks />

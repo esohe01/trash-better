@@ -7,9 +7,10 @@ type StatCounterProps = {
   prefix: string;
   suffix: string;
   label: string;
+  decimals?: number;
 };
 
-export function StatCounter({ value, prefix, suffix, label }: StatCounterProps) {
+export function StatCounter({ value, prefix, suffix, label, decimals = 0 }: StatCounterProps) {
   const element = useRef<HTMLSpanElement>(null);
   const [count, setCount] = useState(value);
 
@@ -26,7 +27,8 @@ export function StatCounter({ value, prefix, suffix, label }: StatCounterProps) 
       const start = performance.now();
       const tick = (now: number) => {
         const progress = Math.min((now - start) / 1200, 1);
-        setCount(Math.round(value * progress));
+        const eased = 1 - (1 - progress) ** 3;
+        setCount(Number((value * eased).toFixed(decimals)));
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
@@ -38,7 +40,7 @@ export function StatCounter({ value, prefix, suffix, label }: StatCounterProps) 
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [value]);
+  }, [decimals, value]);
 
-  return <span ref={element} aria-label={label}>{prefix}{count}{suffix}</span>;
+  return <span ref={element} aria-label={label}>{prefix}{count.toFixed(decimals)}{suffix}</span>;
 }

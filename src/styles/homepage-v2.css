@@ -167,11 +167,17 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 }
 @keyframes home-v2-reduced-fade { from { opacity: 0; } to { opacity: 1; } }
 
-.home-v2-stats-strip { display: grid; place-items: center; padding: 64px 20px; background: var(--mint); }
-.home-v2-stats-strip article { display: grid; width: min(100%, 400px); gap: 8px; border-radius: 24px; padding: 24px; background: var(--white); color: var(--ink-hero); }
-.home-v2-stats-strip__value { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -.02em; }
-.home-v2-stats-strip article > p:not(.home-v2-stats-strip__value) { margin: 0; font-size: 16px; line-height: 1.45; }
-.home-v2-stats-strip article > a { display: inline-flex; width: fit-content; min-height: 44px; align-items: center; gap: 8px; color: var(--pine); font-size: 14px; font-weight: 700; text-decoration: none; }
+.home-v2-numbers { padding: 80px max(20px, calc((100% - 1200px) / 2)) 40px; background: var(--pine); color: var(--white); text-align: center; }
+.home-v2-numbers__eyebrow { display: inline-flex; min-height: 36px; align-items: center; margin: 0 0 20px; border-radius: var(--r-pill); padding: 0 16px; background: rgb(255 255 255 / 8%); color: var(--lime); font-size: 13px; font-weight: 700; }
+.home-v2-numbers h2 { margin: 0 0 52px; color: var(--white); font-size: clamp(40px, 5vw, 64px); font-weight: 750; line-height: 1.08; letter-spacing: -.04em; }
+.home-v2-numbers h2 span { display: inline-block; border-radius: var(--r-pill); padding: 0 16px 4px; background: var(--lime); color: var(--ink-hero); }
+.home-v2-numbers__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.home-v2-numbers__grid article { display: grid; align-content: start; gap: 8px; min-width: 0; padding: 8px 24px; }
+.home-v2-numbers__grid article + article { border-left: 1px solid rgb(255 255 255 / 16%); }
+.home-v2-numbers__value { margin: 0; color: var(--white); font-size: clamp(64px, 6.7vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
+.home-v2-numbers__grid article > p:last-child { margin: 0; color: rgb(255 255 255 / 80%); font-size: 18px; line-height: 1.45; }
+.home-v2-numbers__note { margin: 44px 0 0; color: rgb(255 255 255 / 70%); font-size: 13px; }
+.home-v2-numbers__note a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; color: var(--white); text-underline-offset: 3px; }
 .home-v2-section-heading > p,
 .home-v2-eyebrow { margin: 0 0 12px; color: var(--pine); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
 .home-v2-section-heading h2 { max-width: 720px; margin: 0; color: var(--ink-hero); font-size: clamp(36px, 4.6vw, 56px); font-weight: 750; line-height: 1.08; letter-spacing: -.03em; }
@@ -203,7 +209,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-final-cta { display: grid; justify-items: center; gap: 28px; width: min(calc(100% - 40px), 1200px); margin: 0 auto 80px; border-radius: 32px; padding: 80px 32px; background: var(--mint); text-align: center; }
 .home-v2-final-cta h2 { max-width: 720px; margin: 0; color: var(--ink-hero); font-size: clamp(36px, 5vw, 60px); font-weight: 750; line-height: 1.08; letter-spacing: -.03em; }
 .home-v2-final-cta .home-v2-actions { margin: 0; }
-.home-v2-stats-strip a:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
+.home-v2-numbers a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
 
 @media (min-width: 768px) and (max-width: 1023px) {
   .home-v2-how-panel { gap: 24px; padding: 24px; }
@@ -212,7 +218,13 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 }
 
 @media (max-width: 767px) {
-  .home-v2-stats-strip { padding: 40px 20px; }
+  .home-v2-numbers { padding: 64px 20px 32px; }
+  .home-v2-numbers h2 { margin-bottom: 36px; }
+  .home-v2-numbers__grid { grid-template-columns: 1fr; gap: 24px; }
+  .home-v2-numbers__grid article { padding: 0 0 24px; }
+  .home-v2-numbers__grid article + article { border-top: 1px solid rgb(255 255 255 / 16%); border-left: 0; padding-top: 24px; }
+  .home-v2-numbers__value { font-size: 64px; }
+  .home-v2-numbers__note { margin-top: 20px; }
   .home-v2-section-heading h2 { font-size: clamp(34px, 9vw, 44px); }
   .home-v2-how { padding: 64px 20px; }
   .home-v2-tabs { width: 100%; gap: 4px; margin-top: 24px; }
