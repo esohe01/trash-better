@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Bell, Bookmark, Heart, ListChecks, LockKeyhole, MessageCircle, Recycle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bell, Bookmark, Boxes, Heart, ListChecks, LockKeyhole, MessageCircle, Recycle } from "lucide-react";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
@@ -16,6 +16,18 @@ const marketplaceSamples = [
   { title: "Clear glass bottles", category: "Glass bottles", image: "/images/sample-4.webp", quantity: "500 kg", price: "₦70 / kg", location: "Kano" },
   { title: "Clean plastic containers", category: "Plastic containers", image: "/images/cat-plastic-containers.webp", quantity: "250 kg", price: "₦150 / kg", location: "Lagos" },
   { title: "Sorted tin cans", category: "Tin cans", image: "/images/cat-tin-cans.webp", quantity: "200 kg", price: "₦110 / kg", location: "Port Harcourt" },
+];
+
+const materials = [
+  { name: "PET bottles", slug: "pet-bottles", image: "/images/cat-plastic-bottles.webp" },
+  { name: "Aluminium cans", slug: "aluminium-cans", image: "/images/cat-aluminium-cans.webp" },
+  { name: "Cardboard", slug: "cardboard", image: "/images/cat-paper-cardboard.webp" },
+  { name: "Glass bottles", slug: "glass-bottles", image: "/images/cat-glass-bottles.webp" },
+  { name: "Tin cans", slug: "tin-cans", image: "/images/cat-tin-cans.webp" },
+  { name: "Plastic containers", slug: "plastic-containers", image: "/images/cat-plastic-containers.webp" },
+  { name: "Jerrycans", slug: "jerrycans", icon: "jerrycan" },
+  { name: "Scrap metal", slug: "scrap-metal", icon: "metal" },
+  { name: "Paper", slug: "paper", image: "/images/cat-paper-cardboard.webp" },
 ];
 
 export default function Home() {
@@ -154,6 +166,28 @@ export default function Home() {
           <ol><li><span>01</span><p>Check the listing details and photos.</p></li><li><span>02</span><p>Ask questions before agreeing a price.</p></li><li><span>03</span><p>Agree weight and quality before handover.</p></li><li><span>04</span><p>Meet in a safe, public place or use a trusted collection arrangement.</p></li><li><span>05</span><p>Trash Better does not process payments or guarantee prices.</p></li></ol>
         </div>
         <HomeFaq />
+      </section>
+
+      <section className="home-v2-materials-marquee" aria-labelledby="materials-marquee-title">
+        <h2 id="materials-marquee-title">What can you list?</h2>
+        <div className="home-v2-materials-marquee__row" aria-label="Materials you can list">
+          <div className="home-v2-materials-marquee__track">
+            {[false, true].map((duplicate) => <div className="home-v2-materials-marquee__group" key={`row-one-${duplicate}`} aria-hidden={duplicate}>
+              {materials.map((material) => <Link className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined} key={material.slug}>
+                <span className="home-v2-material-pill__icon">{material.image ? <Image src={material.image} alt="" width={96} height={96} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
+              </Link>)}
+            </div>)}
+          </div>
+        </div>
+        <div className="home-v2-materials-marquee__row home-v2-materials-marquee__row--reverse" aria-label="More materials you can list">
+          <div className="home-v2-materials-marquee__track">
+            {[false, true].map((duplicate) => <div className="home-v2-materials-marquee__group" key={`row-two-${duplicate}`} aria-hidden={duplicate}>
+              {[...materials].reverse().map((material) => <Link className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined} key={material.slug}>
+                <span className="home-v2-material-pill__icon">{material.image ? <Image src={material.image} alt="" width={96} height={96} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
+              </Link>)}
+            </div>)}
+          </div>
+        </div>
       </section>
 
       <section className="home-v2-final-cta" aria-labelledby="final-cta-title"><h2 id="final-cta-title">Give your materials a better destination.</h2><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div></section>
