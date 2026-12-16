@@ -13,17 +13,17 @@ const questions = [
 ];
 
 export function HomeFaq() {
-  const [open, setOpen] = useState<number | null>(null);
+  const [open, setOpen] = useState<Set<number>>(() => new Set([0, 3]));
 
   return <div className="home-v2-faq" aria-label="Frequently asked questions">
     <p className="home-v2-eyebrow">FAQ</p>
     <h2>Good to know</h2>
     {questions.map((item, index) => {
-      const expanded = open === index;
+      const expanded = open.has(index);
       const questionId = `home-v2-faq-question-${index}`;
       const answerId = `home-v2-faq-answer-${index}`;
       return <article className="home-v2-faq__item" key={item.question}>
-        <h3><button id={questionId} type="button" aria-expanded={expanded} aria-controls={answerId} onClick={() => setOpen(expanded ? null : index)}>{item.question}<ChevronDown aria-hidden="true" /></button></h3>
+        <h3><button id={questionId} type="button" aria-expanded={expanded} aria-controls={answerId} onClick={() => setOpen((current) => { const next = new Set(current); if (expanded) next.delete(index); else next.add(index); return next; })}>{item.question}<ChevronDown aria-hidden="true" /></button></h3>
         <div className="home-v2-faq__answer" id={answerId} role="region" aria-labelledby={questionId} hidden={!expanded}>{item.answer}</div>
       </article>;
     })}
