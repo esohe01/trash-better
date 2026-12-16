@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Recycle } from "lucide-react";
 import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
@@ -28,6 +29,20 @@ export default function Home() {
           <h1 id="home-title"><span>Your Waste Deserves</span><span>A Better Destination</span></h1>
           <p className="home-v2-description">List bottles, cans, cardboard and scrap metal. Find buyers, aggregators and recyclers near you. <strong>Free to browse</strong>, contact sellers on WhatsApp.</p>
           <div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
+        </div>
+        <div className="home-v2-frame home-v2-frame--left" aria-label="Sample PET bottles listing">
+          <div className="home-v2-frame__neck" aria-hidden="true" />
+          <article className="home-v2-listing">
+            <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
+            <h2>PET bottles</h2><p>300 kg · Lagos</p><strong>₦180 / kg</strong><span>Sample</span>
+            <small>300 kg</small>
+          </article>
+          <div className="home-v2-frame__stub" aria-hidden="true" />
+        </div>
+        <div className="home-v2-frame home-v2-frame--right" aria-label="Recycling materials portrait">
+          <div className="home-v2-frame__neck" aria-hidden="true" />
+          <Image src="/images/hero-portrait.webp" alt="Woman photographing recyclables" width={480} height={640} sizes="170px" priority />
+          <div className="home-v2-frame__stub" aria-hidden="true" />
         </div>
       </section>
 

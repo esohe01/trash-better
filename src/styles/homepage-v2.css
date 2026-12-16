@@ -55,6 +55,21 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-button--secondary:hover { border-color: var(--pine); }
 .home-v2-button:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
 
+.home-v2-frame { position: absolute; z-index: 2; }
+.home-v2-frame::before { position: absolute; z-index: -1; top: 34px; right: 0; bottom: 26px; left: 0; border-radius: 28px; background: rgba(202,225,199,.6); content: ""; }
+.home-v2-frame__neck { position: absolute; z-index: -1; top: 0; left: 50%; width: 36px; height: 56px; transform: translateX(-50%); border-radius: 18px 18px 0 0; background: rgba(202,225,199,.6); }
+.home-v2-frame__stub { position: absolute; z-index: -1; bottom: 0; left: 50%; width: 36px; height: 36px; transform: translateX(-50%); border-radius: 0 0 18px 18px; background: rgba(202,225,199,.6); }
+.home-v2-frame--left { top: 12%; left: max(24px, calc((100% - 1240px) / 2)); width: 200px; height: 356px; }
+.home-v2-listing { position: relative; display: grid; grid-template-columns: 1fr; gap: 4px; height: 300px; margin-top: 56px; border-radius: 20px; padding: 12px; background: var(--white); box-shadow: 0 8px 24px rgba(10,34,24,.1); color: var(--ink-hero); }
+.home-v2-listing > img { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; object-fit: cover; }
+.home-v2-listing h2 { margin: 2px 0 0; font-size: 16px; font-weight: 700; line-height: 1.2; }
+.home-v2-listing p { margin: 0; color: rgba(10,34,24,.72); font-size: 13px; }
+.home-v2-listing strong { font-size: 18px; font-weight: 700; }
+.home-v2-listing > span { position: absolute; right: 12px; bottom: 12px; border-radius: var(--r-pill); padding: 4px 8px; background: var(--mint-tag); font-size: 11px; font-weight: 600; }
+.home-v2-listing small { position: absolute; top: -12px; right: -12px; display: grid; min-height: 36px; place-items: center; border-radius: var(--r-pill); padding: 0 12px; background: var(--white); box-shadow: 0 8px 24px rgba(10,34,24,.1); font-size: 14px; font-weight: 600; }
+.home-v2-frame--right { top: 21%; right: max(24px, calc((100% - 1240px) / 2)); width: 170px; height: 302px; }
+.home-v2-frame--right > img { width: 100%; height: 240px; margin-top: 56px; border-radius: 16px; object-fit: cover; }
+
 @media (max-width: 1023px) {
   .site-header--marketing { height: 76px; }
   .site-header--marketing .site-header__inner { width: calc(100% - 48px); gap: 24px; }
