@@ -88,6 +88,21 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-phone__details > div { display: flex; justify-content: space-between; font-size: 13px; }
 .home-v2-phone__details p { margin: 0; color: rgba(10,34,24,.72); font-size: 12px; }
 .home-v2-phone__contact { display: grid; min-height: 40px; place-items: center; border-radius: var(--r-pill); background: var(--pine); color: var(--white); font-size: 12px; font-weight: 700; }
+.home-v2-stat { position: absolute; z-index: 8; bottom: 40px; display: flex; align-items: center; color: var(--ink-hero); }
+.home-v2-stat--left { left: max(24px, calc((100% - 1240px) / 2)); gap: 16px; max-width: 370px; }
+.home-v2-stat__photos { display: flex; flex: 0 0 auto; padding-left: 0; }
+.home-v2-stat__photos img { width: 44px; height: 44px; margin-left: -12px; border: 2px solid var(--white); border-radius: 50%; object-fit: cover; }
+.home-v2-stat__photos img:first-child { margin-left: 0; }
+.home-v2-stat__value { margin: 0; font-size: 40px; font-weight: 500; line-height: 1.05; letter-spacing: -.02em; }
+.home-v2-stat__value sup { margin-left: 2px; font-size: 12px; vertical-align: top; }
+.home-v2-stat__value sup a { color: inherit; }
+.home-v2-stat__caption { max-width: 205px; margin: 6px 0 0; font-size: 17px; line-height: 1.4; }
+.home-v2-source-card { position: absolute; z-index: 8; right: max(24px, calc((100% - 1240px) / 2)); bottom: 0; display: grid; width: 300px; min-height: 144px; align-content: end; gap: 8px; border-radius: 24px 24px 0 0; padding: 24px; background: var(--white); color: var(--ink-hero); }
+.home-v2-source-card__icon { position: absolute; top: -26px; right: -14px; display: grid; width: 76px; height: 76px; place-items: center; border: 3px solid var(--pine); border-radius: 50%; background: var(--white); color: var(--pine); }
+.home-v2-source-card p { margin: 0; font-size: 15px; line-height: 1.45; }
+.home-v2-source-card a { display: inline-flex; width: fit-content; min-height: 44px; align-items: center; gap: 8px; color: var(--pine); font-size: 14px; font-weight: 700; text-decoration: none; }
+.home-v2-footnote { margin: 0; padding: 16px max(24px, calc((100% - 1240px) / 2)); background: var(--mint); color: rgba(10,34,24,.7); font-size: 13px; text-align: center; }
+.home-v2-footnote a { color: var(--pine); }
 
 @media (max-width: 1023px) {
   .site-header--marketing { height: 76px; }
