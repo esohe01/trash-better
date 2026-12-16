@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
+import { AggregationDiagram } from "@/components/sections/aggregation-diagram";
 import { ListingCard, MaterialPlaceholder } from "@/components/ui";
 
 const marketplaceSamples = [
@@ -124,8 +125,8 @@ export default function Home() {
       </section>
 
       <section className="home-v2-aggregation" id="for-aggregators" aria-labelledby="aggregation-title">
-        <div><p className="home-v2-eyebrow">FOR AGGREGATORS</p><h2 id="aggregation-title">Bring materials together and connect supply with demand.</h2></div>
-        <div className="home-v2-flow" aria-label="Individual sellers connect through an aggregator to a recycling company"><span>Individual sellers</span><i aria-hidden="true" /><b>Aggregator</b><i aria-hidden="true" /><span>Recycling company</span></div>
+        <div><p className="home-v2-eyebrow">FOR AGGREGATORS</p><h2 id="aggregation-title">Many small lots, <span>one bulk supply.</span></h2><p className="home-v2-aggregation__copy">Individual sellers have small quantities. Aggregators combine them. Recyclers get the volume they need.</p></div>
+        <AggregationDiagram />
       </section>
 
       <section className="home-v2-safety" id="safety" aria-labelledby="safety-title">
