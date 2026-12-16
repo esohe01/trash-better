@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Heart, Recycle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bell, Bookmark, Heart, ListChecks, LockKeyhole, MessageCircle, Recycle } from "lucide-react";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
@@ -127,6 +127,25 @@ export default function Home() {
       <section className="home-v2-aggregation" id="for-aggregators" aria-labelledby="aggregation-title">
         <div><p className="home-v2-eyebrow">FOR AGGREGATORS</p><h2 id="aggregation-title">Many small lots, <span>one bulk supply.</span></h2><p className="home-v2-aggregation__copy">Individual sellers have small quantities. Aggregators combine them. Recyclers get the volume they need.</p></div>
         <AggregationDiagram />
+      </section>
+
+      <section className="home-v2-signin" id="sign-in-benefits" aria-labelledby="signin-title">
+        <div className="home-v2-signin__copy"><p className="home-v2-eyebrow">YOUR ACCOUNT</p><h2 id="signin-title">Everything opens up when you <span>sign in.</span></h2>
+          <ul>
+            <li><MessageCircle aria-hidden="true" /><span>Message sellers and buyers</span><b>Coming soon</b></li>
+            <li><Bookmark aria-hidden="true" /><span>Save listings you like</span><b>Coming soon</b></li>
+            <li><Bell aria-hidden="true" /><span>Get alerts for materials near you</span><b>Coming soon</b></li>
+            <li><ListChecks aria-hidden="true" /><span>Track your own listings and enquiries</span><b>Coming soon</b></li>
+          </ul>
+          <div className="home-v2-signin__actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up">Create a free account <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-signin__existing" href="/sign-in">I already have an account</Link></div>
+        </div>
+        <div className="home-v2-signin-preview home-v2-float" aria-label="Sample home screen preview">
+          <div className="home-v2-signin-preview__header"><div><span>Sample</span><h3>Welcome back</h3><p>Your materials, in one place.</p></div><div className="home-v2-signin-preview__avatar">S</div></div>
+          <div className="home-v2-signin-preview__actions"><span><Recycle aria-hidden="true" /> List materials</span><span><Heart aria-hidden="true" /> Saved listings</span><span><MessageCircle aria-hidden="true" /> Enquiries</span></div>
+          <div className="home-v2-signin-preview__list"><div><span className="home-v2-signin-preview__thumb"><Image src="/images/sample-3.webp" alt="" width={120} height={100} /></span><div><b>Sample PET bottles</b><small>Sample listing</small></div><strong>›</strong></div><div><span className="home-v2-signin-preview__thumb"><Image src="/images/sample-2.webp" alt="" width={120} height={100} /></span><div><b>Sample cardboard</b><small>Sample listing</small></div><strong>›</strong></div></div>
+          <div className="home-v2-signin-preview__private"><span>Sample seller · Sample contact</span><span>Sample seller · Sample contact</span></div>
+          <div className="home-v2-signin-preview__lock"><LockKeyhole size={17} aria-hidden="true" /> Sign in to see seller contacts</div>
+        </div>
       </section>
 
       <section className="home-v2-safety" id="safety" aria-labelledby="safety-title">

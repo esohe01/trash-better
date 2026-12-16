@@ -14,6 +14,7 @@ const comingSoonPages: Record<string, string> = {
   terms: "Terms of service",
   privacy: "Privacy",
   "sign-in": "Sign in",
+  "sign-up": "Create your account",
   profile: "Your profile",
   settings: "Settings",
   dashboard: "Home",

@@ -6,7 +6,8 @@ export function HeroMotionObserver() {
   useEffect(() => {
     const hero = document.querySelector<HTMLElement>(".home-v2-hero");
     const marketplace = document.querySelector<HTMLElement>(".home-v2-marketplace__stage");
-    if (!hero && !marketplace) return;
+    const signInPreview = document.querySelector<HTMLElement>(".home-v2-signin-preview");
+    if (!hero && !marketplace && !signInPreview) return;
 
     const observers: IntersectionObserver[] = [];
     if (hero) {
@@ -17,13 +18,14 @@ export function HeroMotionObserver() {
       visibility.observe(hero);
       observers.push(visibility);
     }
-    if (marketplace) {
+    [marketplace, signInPreview].forEach((target) => {
+      if (!target) return;
       const visibility = new IntersectionObserver(([entry]) => {
-        marketplace.classList.toggle("is-in-view", entry.isIntersecting);
+        target.classList.toggle("is-in-view", entry.isIntersecting);
       });
-      visibility.observe(marketplace);
+      visibility.observe(target);
       observers.push(visibility);
-    }
+    });
 
     const heroNode = hero;
     const entrance = heroNode ? window.setTimeout(() => heroNode.classList.add("has-entered"), 1400) : undefined;
