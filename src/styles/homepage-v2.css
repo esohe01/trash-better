@@ -10,6 +10,9 @@
   --pine-deep: var(--marketing-pine-deep);
   --ink-hero: var(--marketing-ink);
   --amber: var(--marketing-amber);
+  --ring-inner: var(--marketing-ring-inner);
+  --ring-outer: var(--marketing-ring-outer);
+  --bezel: var(--marketing-bezel);
 }
 
 body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketing-ink); }
@@ -69,6 +72,22 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-listing small { position: absolute; top: -12px; right: -12px; display: grid; min-height: 36px; place-items: center; border-radius: var(--r-pill); padding: 0 12px; background: var(--white); box-shadow: 0 8px 24px rgba(10,34,24,.1); font-size: 14px; font-weight: 600; }
 .home-v2-frame--right { top: 21%; right: max(24px, calc((100% - 1240px) / 2)); width: 170px; height: 302px; }
 .home-v2-frame--right > img { width: 100%; height: 240px; margin-top: 56px; border-radius: 16px; object-fit: cover; }
+.home-v2-disc { position: absolute; top: 72%; left: 50%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; }
+.home-v2-disc--outer { z-index: 0; width: 896px; background: var(--ring-outer); }
+.home-v2-disc--inner { z-index: 1; width: 868px; background: var(--ring-inner); }
+.home-v2-disc--core { z-index: 2; width: 840px; background: var(--meadow); }
+.home-v2-phone { position: absolute; z-index: 4; top: 77%; left: 50%; width: 350px; aspect-ratio: 9 / 19.5; transform: translateX(-50%); overflow: hidden; border: 12px solid var(--bezel); border-radius: 44px; background: var(--bezel); box-shadow: 0 24px 60px rgba(10,34,24,.25); }
+.home-v2-phone__island { position: absolute; z-index: 2; top: 8px; left: 50%; width: 96px; height: 28px; transform: translateX(-50%); border-radius: var(--r-pill); background: var(--bezel); }
+.home-v2-phone__screen { height: 100%; overflow: hidden; border-radius: 32px; background: var(--white); color: var(--ink-hero); }
+.home-v2-phone__status { display: flex; height: 32px; align-items: center; justify-content: space-between; padding: 0 18px; font-size: 11px; font-weight: 700; }
+.home-v2-phone__bar { display: flex; height: 36px; align-items: center; justify-content: space-between; padding: 0 16px; font-size: 13px; }
+.home-v2-phone__screen > img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.home-v2-phone__details { display: grid; gap: 8px; padding: 12px 16px; }
+.home-v2-phone__sample { width: fit-content; border-radius: var(--r-pill); padding: 4px 8px; background: var(--mint-tag); font-size: 10px; font-weight: 600; }
+.home-v2-phone__details h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.home-v2-phone__details > div { display: flex; justify-content: space-between; font-size: 13px; }
+.home-v2-phone__details p { margin: 0; color: rgba(10,34,24,.72); font-size: 12px; }
+.home-v2-phone__contact { display: grid; min-height: 40px; place-items: center; border-radius: var(--r-pill); background: var(--pine); color: var(--white); font-size: 12px; font-weight: 700; }
 
 @media (max-width: 1023px) {
   .site-header--marketing { height: 76px; }

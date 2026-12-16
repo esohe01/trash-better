@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Recycle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Recycle } from "lucide-react";
 import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
 
@@ -43,6 +43,18 @@ export default function Home() {
           <div className="home-v2-frame__neck" aria-hidden="true" />
           <Image src="/images/hero-portrait.webp" alt="Woman photographing recyclables" width={480} height={640} sizes="170px" priority />
           <div className="home-v2-frame__stub" aria-hidden="true" />
+        </div>
+        <div className="home-v2-disc home-v2-disc--outer" aria-hidden="true" />
+        <div className="home-v2-disc home-v2-disc--inner" aria-hidden="true" />
+        <div className="home-v2-disc home-v2-disc--core" aria-hidden="true" />
+        <div className="home-v2-phone" aria-label="Sample listing preview">
+          <div className="home-v2-phone__island" aria-hidden="true" />
+          <div className="home-v2-phone__screen">
+            <div className="home-v2-phone__status"><span>9:41</span></div>
+            <div className="home-v2-phone__bar"><ArrowLeft size={18} aria-hidden="true" /><strong>Listing details</strong><Heart size={18} aria-hidden="true" /></div>
+            <Image src="/images/sample-2.webp" alt="Sample listing photo of baled cardboard" width={640} height={360} sizes="326px" priority />
+            <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample listing</span><h2>Baled cardboard</h2><div><strong>1,200 kg</strong><b>₦95 / kg</b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
+          </div>
         </div>
       </section>
 
