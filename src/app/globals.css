@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/homepage-v2.css";
 
 @theme inline {
   --color-white: var(--white);

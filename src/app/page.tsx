@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Recycle } from "lucide-react";
 import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
 
@@ -22,15 +21,14 @@ const steps = [
 
 export default function Home() {
   return <>
-    <main className="front-door">
-      <section className="front-door__hero" aria-labelledby="home-title">
-        <div className="front-door__copy">
-          <p className="front-door__eyebrow">A MARKETPLACE FOR REUSABLE MATERIALS</p>
-          <h1 id="home-title">Your waste deserves a <em className="hero-accent">better destination.</em></h1>
-          <p className="front-door__description">Give recyclable materials another chance. Find useful materials nearby or connect what you have with someone who needs it.</p>
-          <div className="front-door__actions"><Link className="ui-button ui-button--primary" href="/sell">List your materials <ArrowRight size={17} aria-hidden="true" /></Link><Link className="ui-button ui-button--secondary" href="/marketplace">Browse materials</Link></div>
+    <main className="front-door homepage-v2">
+      <section className="home-v2-hero" aria-labelledby="home-title">
+        <div className="home-v2-copy">
+          <div className="home-v2-chip"><span><Recycle size={22} aria-hidden="true" /></span><span>Marketplace for recyclable materials</span></div>
+          <h1 id="home-title"><span>Your Waste Deserves</span><span>A Better Destination</span></h1>
+          <p className="home-v2-description">List bottles, cans, cardboard and scrap metal. Find buyers, aggregators and recyclers near you. <strong>Free to browse</strong>, contact sellers on WhatsApp.</p>
+          <div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
         </div>
-        <div className="front-door__image-wrap"><div className="front-door__image-glow" aria-hidden="true" /><Image className="front-door__image" src="/images/hero-main.webp" alt="Clear PET bottles ready to be reused" width={1200} height={900} priority sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 560px" /></div>
       </section>
 
       <section className="front-door__materials" aria-labelledby="materials-title"><div className="front-door__section-heading"><div><p className="front-door__eyebrow">FIND A MATERIAL</p><h2 id="materials-title">Browse by category</h2></div><Link href="/marketplace">See all materials <ArrowRight size={16} aria-hidden="true" /></Link></div>
