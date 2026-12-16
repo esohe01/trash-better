@@ -106,13 +106,13 @@ button {
 .ui-badge--neutral { background: var(--pale); color: var(--forest); }
 .ui-badge--success { background: var(--pale); color: var(--success); }
 .ui-badge--sample { background: color-mix(in srgb, var(--ink) 80%, transparent); color: var(--white); }
-.ui-chip { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 6px; padding: 0 12px; background: var(--white); color: var(--ink); cursor: pointer; }
-.ui-chip.is-selected { border-color: var(--forest); background: var(--pale); color: var(--forest); }
+.ui-chip { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; gap: 4px; border: 0; border-radius: 0; padding: 0 4px; background: transparent; color: var(--ink); cursor: pointer; }
+.ui-chip__surface { display: inline-flex; min-height: 36px; align-items: center; border: 1px solid var(--border); border-radius: var(--r-pill); padding: 0 14px; background: var(--white); color: var(--ink); font-size: 14px; font-weight: 600; }
+.ui-chip.is-selected .ui-chip__surface { border-color: var(--deep); background: var(--deep); color: var(--white); }
 .ui-chip__remove { display: inline-flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: inherit; cursor: pointer; }
-.ui-tabs { display: flex; gap: 22px; border-bottom: 1px solid var(--border); }
-.ui-tabs__tab { position: relative; min-height: 48px; border: 0; padding: 0 2px; background: transparent; color: var(--slate); font: inherit; cursor: pointer; }
-.ui-tabs__tab[aria-selected="true"] { color: var(--forest); font-weight: 700; }
-.ui-tabs__tab[aria-selected="true"]::after { position: absolute; right: 0; bottom: -1px; left: 0; height: 2px; background: var(--forest); content: ""; }
+.ui-tabs { display: inline-flex; gap: 4px; border-radius: var(--r-pill); padding: 4px; background: var(--surface); }
+.ui-tabs__tab { position: relative; min-height: 40px; border: 0; border-radius: var(--r-pill); padding: 0 16px; background: transparent; color: var(--slate); font: inherit; cursor: pointer; }
+.ui-tabs__tab[aria-selected="true"] { background: var(--deep); color: var(--white); font-weight: 600; }
 .ui-skeleton { display: block; min-height: 14px; border-radius: 4px; background: var(--pale); animation: ui-pulse 1.6s ease-in-out infinite; }
 @keyframes ui-pulse { 50% { opacity: .55; } }
 .ui-toast { display: flex; max-width: 420px; min-height: 56px; align-items: center; gap: 12px; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px 12px; background: var(--white); box-shadow: var(--shadow-2); color: var(--ink); }

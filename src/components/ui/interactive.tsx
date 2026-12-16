@@ -36,8 +36,8 @@ export function QuantityField({ value, onChange, unit, onUnitChange, units }: { 
 }
 
 export function Chip({ children, selected = false, onRemove, onClick }: { children: ReactNode; selected?: boolean; onRemove?: () => void; onClick?: () => void }) {
-  if (onRemove) return <span className="ui-chip"><span>{children}</span><button type="button" className="ui-chip__remove" onClick={onRemove} aria-label="Remove chip"><X size={14} /></button></span>;
-  return <button type="button" aria-pressed={onClick ? selected : undefined} onClick={onClick} className={`ui-chip${selected ? " is-selected" : ""}`}>{children}</button>;
+  if (onRemove) return <span className="ui-chip"><span className="ui-chip__surface">{children}</span><button type="button" className="ui-chip__remove" onClick={onRemove} aria-label="Remove chip"><X size={14} /></button></span>;
+  return <button type="button" aria-pressed={onClick ? selected : undefined} onClick={onClick} className={`ui-chip${selected ? " is-selected" : ""}`}><span className="ui-chip__surface">{children}</span></button>;
 }
 
 export function Tabs({ items, value, onChange, label }: { items: { value: string; label: string }[]; value: string; onChange: (value: string) => void; label: string }) {
