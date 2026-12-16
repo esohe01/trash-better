@@ -38,7 +38,8 @@
 - Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
 
 ## Latest verification
-- Landing V2 addendum step 1: hero content now floats only after its 1.4-second entrance and pauses outside the viewport; bottle frames remain still; the H1 allows 900px and balances; the white estimate card is lifted 56px from the hero edge. Local checks and screenshots are pending in this step.
+- Landing V2 addendum step 1: hero content now floats only after its 1.4-second entrance and pauses outside the viewport; bottle frames remain still; the H1 allows 900px and balances; the white estimate card is lifted 56px from the hero edge. Lint, typecheck, and build pass; commit `5eec934` is pushed.
+- Landing V2 addendum step 2: the homepage category bento, heading, link, and unused styles are removed. Lint, typecheck, and build pass.
 - Phase 2 Task 1: lint, typecheck, and build pass. Playwright screenshots of `/dev/components` at 375, 768, 1280, and 1536px show no horizontal overflow or image failures; keyboard arrow navigation changes tabs. A prefetch request to `/marketplace` currently returns 404 and will be resolved in Task 7 by adding the Coming soon route.
 - Phase 2 Task 2: lint, typecheck, and build pass. Screenshots at all four widths plus app state at 375/1280 show the mobile bottom bar only below 1024px; the mobile app main content has 88px clearance. Mobile and avatar menus open, close with Escape, and return focus to their trigger.
 - Phase 2 Task 3: lint, typecheck, and build pass. Playwright screenshots at 375, 768, 1280, and 1536px show the footer at all sizes with `rgb(17, 23, 19)` background and no horizontal overflow.

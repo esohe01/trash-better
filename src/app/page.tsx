@@ -1,21 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Heart, Recycle } from "lucide-react";
-import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
-
-const categories = [
-  { title: "Plastic bottles", image: "/images/cat-plastic-bottles.webp", className: "front-door__tile--plastic" },
-  { title: "Aluminium cans", image: "/images/cat-aluminium-cans.webp", className: "front-door__tile--aluminium" },
-  { title: "Glass bottles", image: "/images/cat-glass-bottles.webp", className: "front-door__tile--glass" },
-  { title: "Plastic containers", image: "/images/cat-plastic-containers.webp", className: "front-door__tile--containers" },
-  { title: "Tin cans", image: "/images/cat-tin-cans.webp", className: "front-door__tile--tin" },
-  { title: "Paper & cardboard", image: "/images/cat-paper-cardboard.webp", className: "front-door__tile--paper" },
-  { title: "Scrap metal", missing: true, className: "front-door__tile--metal" },
-];
 
 export default function Home() {
   return <>
@@ -83,12 +72,6 @@ export default function Home() {
 
       <section className="home-v2-stats-strip" aria-label="Published waste estimate">
         <article><p className="home-v2-stats-strip__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /></p><p>tonnes of waste generated in Nigeria every year</p><a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Source: Africa Check <ArrowRight size={16} aria-hidden="true" /></a></article>
-      </section>
-
-      <section className="home-v2-materials" id="materials" aria-labelledby="materials-title">
-        <div className="home-v2-section-heading"><p>FIND A MATERIAL</p><h2 id="materials-title">Browse by category</h2></div>
-        <Link className="home-v2-materials__all" href="/marketplace">See all materials <ArrowRight size={16} aria-hidden="true" /></Link>
-        <div className="home-v2-category-grid">{categories.map((category) => <div className={category.className} key={category.title}><CategoryTile title={category.title} image={"image" in category ? category.image : undefined} missing={"missing" in category} /><span className="home-v2-browse-tag">Browse</span></div>)}</div>
       </section>
 
       <HomeHowItWorks />
