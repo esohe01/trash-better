@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
-import { ListingCard } from "@/components/ui";
+import { ListingCard, MaterialPlaceholder } from "@/components/ui";
 
 const marketplaceSamples = [
   { title: "PET bottles", category: "Plastic bottles", image: "/images/sample-3.webp", quantity: "300 kg", price: "₦180 / kg", location: "Lagos" },
@@ -91,19 +91,37 @@ export default function Home() {
         <p className="home-v2-numbers__note">Published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a> and <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
       </section>
 
+      <HomeHowItWorks />
+
       <section className="home-v2-marketplace" id="marketplace-preview" aria-labelledby="marketplace-preview-title">
         <div className="home-v2-section-heading"><p>THE MARKETPLACE</p><h2 id="marketplace-preview-title">See what’s on the <span>marketplace</span></h2><p className="home-v2-marketplace__sub">Browse listings by material, state and price, then contact the seller.</p></div>
         <div className="home-v2-marketplace__stage">
-          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--filter">← Filter by state</span>
-          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--details">See quantity and price at a glance ↙</span>
-          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--contact">Contact on WhatsApp ↗</span>
+          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--filter home-v2-float">← Filter by state</span>
+          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--details home-v2-float">See quantity and price at a glance ↙</span>
+          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--contact home-v2-float">Contact on WhatsApp ↗</span>
           <div className="home-v2-marketplace__browser"><div className="home-v2-marketplace__chrome" aria-hidden="true"><i /><i /><i /></div><div className="home-v2-marketplace__filters"><span>All materials</span><span>State</span><span>Price type</span><span>Quantity</span></div><div className="home-v2-marketplace__grid">{marketplaceSamples.map((listing) => <ListingCard key={listing.title} {...listing} />)}</div></div>
         </div>
         <p className="home-v2-marketplace__sample-note">Sample listings for demonstration.</p>
         <Link className="home-v2-button home-v2-button--primary" href="/marketplace">Browse the marketplace <ArrowRight size={20} aria-hidden="true" /></Link>
       </section>
 
-      <HomeHowItWorks />
+      <section className="home-v2-audiences" id="who-its-for" aria-labelledby="audiences-title">
+        <div className="home-v2-section-heading"><p>WHO IT’S FOR</p><h2 id="audiences-title">Built for everyone in the <span>chain.</span></h2></div>
+        <div className="home-v2-audience-grid">
+          <article className="home-v2-audience-card">
+            <div className="home-v2-audience-card__image"><Image src="/images/how-sellers.webp" alt="Seller photographing recyclable materials" width={960} height={720} sizes="(max-width: 767px) 90vw, 33vw" /></div>
+            <div className="home-v2-audience-card__body"><h3>Individual sellers</h3><ul><li>Turn clutter into cash. List in minutes from your phone.</li><li>Reach buyers beyond your street.</li><li>You set the price, or mark it negotiable.</li></ul><Link href="/how-it-works">For sellers <ArrowRight size={18} aria-hidden="true" /></Link></div>
+          </article>
+          <article className="home-v2-audience-card">
+            <div className="home-v2-audience-card__image"><MaterialPlaceholder label="Aggregator materials" className="home-v2-audience-card__placeholder" /></div>
+            <div className="home-v2-audience-card__body"><h3>Aggregators</h3><ul><li>Find small lots in one place.</li><li>Build bulk quantities faster.</li><li>Sell on to recyclers.</li></ul><Link href="/for-aggregators">For aggregators <ArrowRight size={18} aria-hidden="true" /></Link></div>
+          </article>
+          <article className="home-v2-audience-card">
+            <div className="home-v2-audience-card__image"><MaterialPlaceholder label="Recycler materials" className="home-v2-audience-card__placeholder" /></div>
+            <div className="home-v2-audience-card__body"><h3>Recyclers</h3><ul><li>Source material directly.</li><li>See quantities and locations clearly.</li><li>Work with aggregators at scale.</li></ul><Link href="/for-recyclers">For recyclers <ArrowRight size={18} aria-hidden="true" /></Link></div>
+          </article>
+        </div>
+      </section>
 
       <section className="home-v2-aggregation" id="for-aggregators" aria-labelledby="aggregation-title">
         <div><p className="home-v2-eyebrow">FOR AGGREGATORS</p><h2 id="aggregation-title">Bring materials together and connect supply with demand.</h2></div>
