@@ -3,6 +3,7 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, Heart, Recycle } from "lucide-react";
 import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
+import { StatCounter } from "@/components/sections/stat-counter";
 
 const categories = [
   { title: "Plastic bottles", image: "/images/cat-plastic-bottles.webp", className: "front-door__tile--plastic" },
@@ -31,18 +32,22 @@ export default function Home() {
           <div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
         </div>
         <div className="home-v2-frame home-v2-frame--left" aria-label="Sample PET bottles listing">
-          <div className="home-v2-frame__neck" aria-hidden="true" />
-          <article className="home-v2-listing">
-            <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
-            <h2>PET bottles</h2><p>300 kg · Lagos</p><strong>₦180 / kg</strong><span>Sample</span>
-            <small>300 kg</small>
-          </article>
-          <div className="home-v2-frame__stub" aria-hidden="true" />
+          <div className="home-v2-frame__art">
+            <div className="home-v2-frame__neck" aria-hidden="true" />
+            <article className="home-v2-listing">
+              <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
+              <h2>PET bottles</h2><p>300 kg · Lagos</p><strong>₦180 / kg</strong><span>Sample</span>
+              <small>300 kg</small>
+            </article>
+            <div className="home-v2-frame__stub" aria-hidden="true" />
+          </div>
         </div>
         <div className="home-v2-frame home-v2-frame--right" aria-label="Recycling materials portrait">
-          <div className="home-v2-frame__neck" aria-hidden="true" />
-          <Image src="/images/hero-portrait.webp" alt="Woman photographing recyclables" width={480} height={640} sizes="170px" priority />
-          <div className="home-v2-frame__stub" aria-hidden="true" />
+          <div className="home-v2-frame__art">
+            <div className="home-v2-frame__neck" aria-hidden="true" />
+            <Image src="/images/hero-portrait.webp" alt="Woman photographing recyclables" width={480} height={640} sizes="170px" priority />
+            <div className="home-v2-frame__stub" aria-hidden="true" />
+          </div>
         </div>
         <div className="home-v2-disc home-v2-disc--outer" aria-hidden="true" />
         <div className="home-v2-disc home-v2-disc--inner" aria-hidden="true" />
@@ -63,7 +68,7 @@ export default function Home() {
               <Image src="/images/cat-aluminium-cans.webp" alt="" width={88} height={88} sizes="44px" />
               <Image src="/images/cat-paper-cardboard.webp" alt="" width={88} height={88} sizes="44px" />
             </div>
-            <div><p className="home-v2-stat__value">~42M<sup><a href="#estimate-sources" aria-label="Source for the 42 million tonne estimate">1</a></sup></p><p className="home-v2-stat__caption">tonnes of waste generated in Nigeria every year</p></div>
+            <div><p className="home-v2-stat__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /><sup><a href="#estimate-sources" aria-label="Source for the 42 million tonne estimate">1</a></sup></p><p className="home-v2-stat__caption">tonnes of waste generated in Nigeria every year</p></div>
           </aside>
           <aside className="home-v2-source-card" aria-label="Published estimate source note">
             <span className="home-v2-source-card__icon" aria-hidden="true"><Recycle size={28} /></span>
