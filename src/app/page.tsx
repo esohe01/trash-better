@@ -56,19 +56,21 @@ export default function Home() {
             <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample listing</span><h2>Baled cardboard</h2><div><strong>1,200 kg</strong><b>₦95 / kg</b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
           </div>
         </div>
-        <aside className="home-v2-stat home-v2-stat--left" aria-label="Published Nigeria waste estimate">
-          <div className="home-v2-stat__photos" aria-hidden="true">
-            <Image src="/images/cat-plastic-bottles.webp" alt="" width={88} height={88} sizes="44px" />
-            <Image src="/images/cat-aluminium-cans.webp" alt="" width={88} height={88} sizes="44px" />
-            <Image src="/images/cat-paper-cardboard.webp" alt="" width={88} height={88} sizes="44px" />
-          </div>
-          <div><p className="home-v2-stat__value">~42M<sup><a href="#estimate-sources" aria-label="Source for the 42 million tonne estimate">1</a></sup></p><p className="home-v2-stat__caption">tonnes of waste generated in Nigeria every year</p></div>
-        </aside>
-        <aside className="home-v2-source-card" aria-label="Published estimate source note">
-          <span className="home-v2-source-card__icon" aria-hidden="true"><Recycle size={28} /></span>
-          <p>Figures are published estimates, not Trash Better data.</p>
-          <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation <ArrowRight size={16} aria-hidden="true" /></a>
-        </aside>
+        <div className="home-v2-stats">
+          <aside className="home-v2-stat home-v2-stat--left" aria-label="Published Nigeria waste estimate">
+            <div className="home-v2-stat__photos" aria-hidden="true">
+              <Image src="/images/cat-plastic-bottles.webp" alt="" width={88} height={88} sizes="44px" />
+              <Image src="/images/cat-aluminium-cans.webp" alt="" width={88} height={88} sizes="44px" />
+              <Image src="/images/cat-paper-cardboard.webp" alt="" width={88} height={88} sizes="44px" />
+            </div>
+            <div><p className="home-v2-stat__value">~42M<sup><a href="#estimate-sources" aria-label="Source for the 42 million tonne estimate">1</a></sup></p><p className="home-v2-stat__caption">tonnes of waste generated in Nigeria every year</p></div>
+          </aside>
+          <aside className="home-v2-source-card" aria-label="Published estimate source note">
+            <span className="home-v2-source-card__icon" aria-hidden="true"><Recycle size={28} /></span>
+            <p>Figures are published estimates, not Trash Better data.</p>
+            <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation <ArrowRight size={16} aria-hidden="true" /></a>
+          </aside>
+        </div>
       </section>
       <p className="home-v2-footnote" id="estimate-sources">Figures are published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a>, <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
 
