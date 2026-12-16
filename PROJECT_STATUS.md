@@ -2,8 +2,8 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete. Lighthouse mobile Performance is below its target; Vercel remains deferred pending owner review.  
-**Last updated:** 2026-12-15
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V2 addendum in progress (step 1 of 12). Lighthouse mobile Performance remains below its earlier target.
+**Last updated:** 2026-12-16
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -38,6 +38,7 @@
 - Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
 
 ## Latest verification
+- Landing V2 addendum step 1: hero content now floats only after its 1.4-second entrance and pauses outside the viewport; bottle frames remain still; the H1 allows 900px and balances; the white estimate card is lifted 56px from the hero edge. Local checks and screenshots are pending in this step.
 - Phase 2 Task 1: lint, typecheck, and build pass. Playwright screenshots of `/dev/components` at 375, 768, 1280, and 1536px show no horizontal overflow or image failures; keyboard arrow navigation changes tabs. A prefetch request to `/marketplace` currently returns 404 and will be resolved in Task 7 by adding the Coming soon route.
 - Phase 2 Task 2: lint, typecheck, and build pass. Screenshots at all four widths plus app state at 375/1280 show the mobile bottom bar only below 1024px; the mobile app main content has 88px clearance. Mobile and avatar menus open, close with Escape, and return focus to their trigger.
 - Phase 2 Task 3: lint, typecheck, and build pass. Playwright screenshots at 375, 768, 1280, and 1536px show the footer at all sizes with `rgb(17, 23, 19)` background and no horizontal overflow.
@@ -61,7 +62,7 @@
 - Branches `main` and `phase-1-foundation` are pushed and track `origin`.
 - Foundation commit: `2d5ce21` (`phase-1: initial project and docs`).
 - `phase-1-complete` points to the final Phase 1 commit. `main` was updated with the owner's explicit approval.
-- Vercel connection and preview verification are deferred. The owner will check the preview later.
+- On 2026-12-16, Vercel marked commit `f34385c` Ready, Current, and Production on `main`, with `trash-better.vercel.app` assigned. Chrome still timed out when opening the site in this environment.
 
 ## Next approved task
 Wait for owner review before further phase work. Phase 3 has not started.

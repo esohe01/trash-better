@@ -5,6 +5,7 @@ import { CategoryTile } from "@/components/ui";
 import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
+import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
 
 const categories = [
   { title: "Plastic bottles", image: "/images/cat-plastic-bottles.webp", className: "front-door__tile--plastic" },
@@ -19,6 +20,7 @@ const categories = [
 export default function Home() {
   return <>
     <main className="front-door homepage-v2">
+      <HeroMotionObserver />
       <section className="home-v2-hero" aria-labelledby="home-title">
         <div className="home-v2-copy">
           <div className="home-v2-chip"><span><Recycle size={22} aria-hidden="true" /></span><span>Marketplace for recyclable materials</span></div>
@@ -29,10 +31,11 @@ export default function Home() {
         <div className="home-v2-frame home-v2-frame--left" aria-label="Sample PET bottles listing">
           <div className="home-v2-frame__art">
             <div className="home-v2-frame__neck" aria-hidden="true" />
-            <article className="home-v2-listing">
+            <article className="home-v2-listing home-v2-float">
+              <span className="home-v2-float-shadow home-v2-float-shadow--listing" aria-hidden="true" />
               <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
               <h2>PET bottles</h2><p>300 kg · Lagos</p><strong>₦180 / kg</strong><span>Sample</span>
-              <small>300 kg</small>
+              <small className="home-v2-float">300 kg</small>
             </article>
             <div className="home-v2-frame__stub" aria-hidden="true" />
           </div>
@@ -40,14 +43,17 @@ export default function Home() {
         <div className="home-v2-frame home-v2-frame--right" aria-label="Recycling materials portrait">
           <div className="home-v2-frame__art">
             <div className="home-v2-frame__neck" aria-hidden="true" />
-            <Image src="/images/hero-portrait.webp" alt="Woman photographing recyclables" width={480} height={640} sizes="170px" priority />
+            <div className="home-v2-portrait-float home-v2-float">
+              <span className="home-v2-float-shadow home-v2-float-shadow--portrait" aria-hidden="true" />
+              <Image src="/images/hero-portrait.webp" alt="Woman photographing recyclables" width={480} height={640} sizes="170px" priority />
+            </div>
             <div className="home-v2-frame__stub" aria-hidden="true" />
           </div>
         </div>
         <div className="home-v2-disc home-v2-disc--outer" aria-hidden="true" />
         <div className="home-v2-disc home-v2-disc--inner" aria-hidden="true" />
         <div className="home-v2-disc home-v2-disc--core" aria-hidden="true" />
-        <div className="home-v2-phone" aria-label="Sample listing preview">
+        <div className="home-v2-phone home-v2-float" aria-label="Sample listing preview">
           <div className="home-v2-phone__island" aria-hidden="true" />
           <div className="home-v2-phone__screen">
             <div className="home-v2-phone__status"><span>9:41</span></div>
@@ -57,7 +63,7 @@ export default function Home() {
           </div>
         </div>
         <div className="home-v2-stats">
-          <aside className="home-v2-stat home-v2-stat--left" aria-label="Published Nigeria waste estimate">
+          <aside className="home-v2-stat home-v2-stat--left home-v2-float" aria-label="Published Nigeria waste estimate">
             <div className="home-v2-stat__photos" aria-hidden="true">
               <Image src="/images/cat-plastic-bottles.webp" alt="" width={88} height={88} sizes="44px" />
               <Image src="/images/cat-aluminium-cans.webp" alt="" width={88} height={88} sizes="44px" />
@@ -65,8 +71,9 @@ export default function Home() {
             </div>
             <div><p className="home-v2-stat__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /><sup><a href="#estimate-sources" aria-label="Source for the 42 million tonne estimate">1</a></sup></p><p className="home-v2-stat__caption">tonnes of waste generated in Nigeria every year</p></div>
           </aside>
-          <aside className="home-v2-source-card" aria-label="Published estimate source note">
-            <span className="home-v2-source-card__icon" aria-hidden="true"><Recycle size={28} /></span>
+          <aside className="home-v2-source-card home-v2-float" aria-label="Published estimate source note">
+            <span className="home-v2-float-shadow home-v2-float-shadow--source" aria-hidden="true" />
+            <span className="home-v2-source-card__icon home-v2-float" aria-hidden="true"><Recycle size={28} /></span>
             <p>Figures are published estimates, not Trash Better data.</p>
             <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation <ArrowRight size={16} aria-hidden="true" /></a>
           </aside>
