@@ -1,4 +1,14 @@
 :root {
+  /* Homepage V2 palette is mapped onto page-scoped names so app tokens stay stable. */
+  --marketing-mint: #E3F8D8;
+  --marketing-mint-deep: #CAE1C7;
+  --marketing-mint-tag: #CBECAE;
+  --marketing-meadow: #A6DD6F;
+  --marketing-lime: #BCF448;
+  --marketing-pine: #0E4A3E;
+  --marketing-pine-deep: #023B30;
+  --marketing-ink: #0A2218;
+  --marketing-amber: #F0930E;
   --footer: #111713;
   /* Canvas and text */
   --white: #FFFFFF;

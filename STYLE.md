@@ -1,5 +1,7 @@
 # STYLE.md — Trash Better Visual Specification
 
+For public homepage and marketing pages, HOMEPAGE_V2.md overrides STYLE.md; logged-in app screens remain governed by STYLE.md.
+
 **Version:** 2.0 (concrete spec; replaces the adjective-based v1)
 **Rule of this document:** every instruction is a number, a token, a layout, or a pass/fail check. If something here seems vague, pick the nearest concrete value, record the choice in `PROJECT_STATUS.md`, and move on. Do not stop to ask about taste.
 
