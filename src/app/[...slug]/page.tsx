@@ -11,6 +11,8 @@ const comingSoonPages: Record<string, string> = {
   "for-recyclers": "For recyclers",
   about: "About Trash Better",
   safety: "Safety",
+  terms: "Terms of service",
+  privacy: "Privacy",
   "sign-in": "Sign in",
   profile: "Your profile",
   settings: "Settings",
