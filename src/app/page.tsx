@@ -7,6 +7,7 @@ import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
 import { AggregationDiagram } from "@/components/sections/aggregation-diagram";
 import { HomeFaq } from "@/components/sections/home-faq";
+import { MobileHelperBar } from "@/components/sections/mobile-helper-bar";
 import { ListingCard, MaterialPlaceholder } from "@/components/ui";
 
 const marketplaceSamples = [
@@ -190,8 +191,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-v2-final-cta" aria-labelledby="final-cta-title"><h2 id="final-cta-title">Give your materials a better destination.</h2><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div></section>
+      <section className="home-v2-final-cta" aria-labelledby="final-cta-title">
+        <Image className="home-v2-final-cta__photo home-v2-final-cta__photo--left home-v2-float" src="/images/cat-plastic-bottles.webp" alt="" width={104} height={104} />
+        <Image className="home-v2-final-cta__photo home-v2-final-cta__photo--right home-v2-float" src="/images/cat-aluminium-cans.webp" alt="" width={104} height={104} />
+        <div className="home-v2-final-cta__card home-v2-float"><span>Sample</span><strong>PET bottles</strong><small>Ready for a better destination</small></div>
+        <h2 id="final-cta-title">Give your waste a <span>better destination.</span></h2><p>Find recyclable materials, contact sellers, and decide what happens next.</p><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
+      </section>
     </main>
     <SiteFooter />
+    <MobileHelperBar />
   </>;
 }

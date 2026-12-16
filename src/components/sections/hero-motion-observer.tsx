@@ -7,7 +7,8 @@ export function HeroMotionObserver() {
     const hero = document.querySelector<HTMLElement>(".home-v2-hero");
     const marketplace = document.querySelector<HTMLElement>(".home-v2-marketplace__stage");
     const signInPreview = document.querySelector<HTMLElement>(".home-v2-signin-preview");
-    if (!hero && !marketplace && !signInPreview) return;
+    const finalCta = document.querySelector<HTMLElement>(".home-v2-final-cta");
+    if (!hero && !marketplace && !signInPreview && !finalCta) return;
 
     const observers: IntersectionObserver[] = [];
     if (hero) {
@@ -18,7 +19,7 @@ export function HeroMotionObserver() {
       visibility.observe(hero);
       observers.push(visibility);
     }
-    [marketplace, signInPreview].forEach((target) => {
+    [marketplace, signInPreview, finalCta].forEach((target) => {
       if (!target) return;
       const visibility = new IntersectionObserver(([entry]) => {
         target.classList.toggle("is-in-view", entry.isIntersecting);
