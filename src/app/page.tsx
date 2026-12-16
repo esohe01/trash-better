@@ -5,6 +5,16 @@ import { SiteFooter } from "@/components/sections/site-footer";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
+import { ListingCard } from "@/components/ui";
+
+const marketplaceSamples = [
+  { title: "PET bottles", category: "Plastic bottles", image: "/images/sample-3.webp", quantity: "300 kg", price: "₦180 / kg", location: "Lagos" },
+  { title: "Baled cardboard", category: "Paper & cardboard", image: "/images/sample-2.webp", quantity: "1,200 kg", price: "₦95 / kg", location: "Ibadan" },
+  { title: "Sorted aluminium cans", category: "Aluminium cans", image: "/images/sample-1.webp", quantity: "180 kg", price: "₦420 / kg", location: "Abuja" },
+  { title: "Clear glass bottles", category: "Glass bottles", image: "/images/sample-4.webp", quantity: "500 kg", price: "₦70 / kg", location: "Kano" },
+  { title: "Clean plastic containers", category: "Plastic containers", image: "/images/cat-plastic-containers.webp", quantity: "250 kg", price: "₦150 / kg", location: "Lagos" },
+  { title: "Sorted tin cans", category: "Tin cans", image: "/images/cat-tin-cans.webp", quantity: "200 kg", price: "₦110 / kg", location: "Port Harcourt" },
+];
 
 export default function Home() {
   return <>
@@ -79,6 +89,18 @@ export default function Home() {
           <article><p className="home-v2-numbers__value"><StatCounter value={12} prefix="&lt;" suffix="%" label="Less than 12 percent" /></p><p>of plastic waste is recycled</p></article>
         </div>
         <p className="home-v2-numbers__note">Published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a> and <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
+      </section>
+
+      <section className="home-v2-marketplace" id="marketplace-preview" aria-labelledby="marketplace-preview-title">
+        <div className="home-v2-section-heading"><p>THE MARKETPLACE</p><h2 id="marketplace-preview-title">See what’s on the <span>marketplace</span></h2><p className="home-v2-marketplace__sub">Browse listings by material, state and price, then contact the seller.</p></div>
+        <div className="home-v2-marketplace__stage">
+          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--filter">← Filter by state</span>
+          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--details">See quantity and price at a glance ↙</span>
+          <span className="home-v2-marketplace__callout home-v2-marketplace__callout--contact">Contact on WhatsApp ↗</span>
+          <div className="home-v2-marketplace__browser"><div className="home-v2-marketplace__chrome" aria-hidden="true"><i /><i /><i /></div><div className="home-v2-marketplace__filters"><span>All materials</span><span>State</span><span>Price type</span><span>Quantity</span></div><div className="home-v2-marketplace__grid">{marketplaceSamples.map((listing) => <ListingCard key={listing.title} {...listing} />)}</div></div>
+        </div>
+        <p className="home-v2-marketplace__sample-note">Sample listings for demonstration.</p>
+        <Link className="home-v2-button home-v2-button--primary" href="/marketplace">Browse the marketplace <ArrowRight size={20} aria-hidden="true" /></Link>
       </section>
 
       <HomeHowItWorks />
