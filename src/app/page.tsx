@@ -37,10 +37,10 @@ export default function Home() {
       <HeroMotionObserver />
       <section className="home-v2-hero" aria-labelledby="home-title">
         <div className="home-v2-copy">
-          <div className="home-v2-chip"><span><Recycle size={22} aria-hidden="true" /></span><span>Marketplace for recyclable materials</span></div>
+          <div className="home-v2-chip"><span><Recycle size={22} aria-hidden="true" /></span><span>Sell recyclables. Get paid.</span></div>
           <h1 id="home-title"><span>Your Waste Deserves</span><span>A Better Destination</span></h1>
-          <p className="home-v2-description">List bottles, cans, cardboard and scrap metal. Find buyers, aggregators and recyclers near you. <strong>Free to browse</strong>, contact sellers on WhatsApp.</p>
-          <div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
+          <div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">Start earning <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
+          <p className="home-v2-free-note">Free to browse. Contact sellers on WhatsApp.</p>
         </div>
         <div className="home-v2-frame home-v2-frame--left" aria-label="Sample PET bottles listing">
           <div className="home-v2-frame__art">
