@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MaterialPlaceholder } from "@/components/ui";
+import { PhoneFrame } from "@/components/marketing/PhoneFrame";
 
 type Step = { title: string; text: string; soon?: boolean; screen: string };
 type Audience = { id: string; label: string; steps: Step[]; image?: string; alt?: string };
@@ -29,8 +30,7 @@ const audiences: Audience[] = [
 ];
 
 function MiniPhone({ audience, step }: { audience: Audience; step: Step }) {
-  return <div className="home-v2-step-phone" aria-label={`Sample ${audience.label.toLowerCase()} screen: ${step.screen}`}>
-    <div className="home-v2-step-phone__top"><span>Trash Better</span><i aria-hidden="true" /></div>
+  return <PhoneFrame className="home-v2-step-phone" ariaLabel={`Sample ${audience.label.toLowerCase()} screen: ${step.screen}`}>
     <div className="home-v2-step-phone__screen">
       <span className="home-v2-step-phone__sample">Sample</span>
       {audience.id === "sellers" && step.title === "Snap it" ? <div className="home-v2-step-phone__photo"><Image src="/images/sample-3.webp" alt="" width={640} height={480} sizes="280px" /></div> : null}
@@ -40,7 +40,7 @@ function MiniPhone({ audience, step }: { audience: Audience; step: Step }) {
       {step.title === "Get contacted" ? <div className="home-v2-step-phone__message">Sample: Is this available?</div> : null}
       <span className="home-v2-step-phone__action">{step.title === "Contact sellers" || step.title === "Get contacted" ? "Contact on WhatsApp" : step.title}</span>
     </div>
-  </div>;
+  </PhoneFrame>;
 }
 
 export function HomeHowItWorks() {

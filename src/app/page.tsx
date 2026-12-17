@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, Bell, Bookmark, Boxes, Heart, ListChecks, LockKeyhole, MessageCircle, Recycle } from "lucide-react";
+import { ArrowRight, Bell, Bookmark, Boxes, Heart, ListChecks, LockKeyhole, MessageCircle, Recycle } from "lucide-react";
 import { SiteFooter } from "@/components/sections/site-footer";
+import { PhoneFrame } from "@/components/marketing/PhoneFrame";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
@@ -48,7 +49,7 @@ export default function Home() {
             <article className="home-v2-listing home-v2-float">
               <span className="home-v2-float-shadow home-v2-float-shadow--listing" aria-hidden="true" />
               <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
-              <h2>PET bottles</h2><p>300 kg · Lagos</p><strong>₦180 / kg</strong><span>Sample</span>
+              <h2>Clear plastic bottles</h2><p>300 kg · Lagos</p><a className="home-v2-listing__price-source" href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample price: Nairametrics">₦250 / kg</a><span>Sample</span>
               <small className="home-v2-float">300 kg</small>
             </article>
             <div className="home-v2-frame__stub" aria-hidden="true" />
@@ -67,15 +68,11 @@ export default function Home() {
         <div className="home-v2-disc home-v2-disc--outer" aria-hidden="true" />
         <div className="home-v2-disc home-v2-disc--inner" aria-hidden="true" />
         <div className="home-v2-disc home-v2-disc--core" aria-hidden="true" />
-        <div className="home-v2-phone home-v2-float" aria-label="Sample listing preview">
-          <div className="home-v2-phone__island" aria-hidden="true" />
-          <div className="home-v2-phone__screen">
-            <div className="home-v2-phone__status"><span>9:41</span></div>
-            <div className="home-v2-phone__bar"><ArrowLeft size={18} aria-hidden="true" /><strong>Listing details</strong><Heart size={18} aria-hidden="true" /></div>
-            <Image src="/images/sample-2.webp" alt="Sample listing photo of baled cardboard" width={640} height={360} sizes="326px" priority />
-            <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample listing</span><h2>Baled cardboard</h2><div><strong>1,200 kg</strong><b>₦95 / kg</b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
-          </div>
-        </div>
+        <PhoneFrame className="home-v2-phone home-v2-float" ariaLabel="Sample listing preview">
+          <div className="home-v2-phone__bar"><strong>Listing details</strong><Heart size={18} aria-hidden="true" /></div>
+          <Image src="/images/sample-2.webp" alt="Sample listing photo of baled cardboard" width={640} height={360} sizes="326px" priority />
+          <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample</span><h2>Baled cardboard</h2><div><strong>1,200 kg</strong><b><a href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample cardboard price: Nairametrics">₦250 / kg</a></b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
+        </PhoneFrame>
         <div className="home-v2-stats">
           <aside className="home-v2-stat home-v2-stat--left home-v2-float" aria-label="Published Nigeria waste estimate">
             <span className="home-v2-float-shadow home-v2-float-shadow--stat" aria-hidden="true" />

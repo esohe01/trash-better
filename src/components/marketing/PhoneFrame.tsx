@@ -4,11 +4,12 @@ type PhoneFrameProps = {
   children: ReactNode;
   tone?: "light" | "dark";
   className?: string;
+  ariaLabel?: string;
 };
 
-export function PhoneFrame({ children, tone = "light", className = "" }: PhoneFrameProps) {
+export function PhoneFrame({ children, tone = "light", className = "", ariaLabel }: PhoneFrameProps) {
   return (
-    <div className={`tb-phone-frame tb-phone-frame--${tone} ${className}`.trim()}>
+    <div className={`tb-phone-frame tb-phone-frame--${tone} ${className}`.trim()} role={ariaLabel ? "group" : undefined} aria-label={ariaLabel}>
       <span className="tb-phone-frame__side tb-phone-frame__side--volume-one" aria-hidden="true" />
       <span className="tb-phone-frame__side tb-phone-frame__side--volume-two" aria-hidden="true" />
       <span className="tb-phone-frame__side tb-phone-frame__side--power" aria-hidden="true" />
