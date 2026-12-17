@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update in progress (step 4 of 9). Lighthouse mobile Performance remains below its earlier target.
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update in progress (step 5 of 9). Lighthouse mobile Performance remains below its earlier target.
 **Last updated:** 2026-12-17
 
 ## Confirmed decisions
@@ -38,6 +38,7 @@
 - Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
 
 ## Latest verification
+- Landing V3 step 5: updated the numbers strip headline and added the sourced Lagos earnings line; changed the required benefit-led section headings and spacing; removed unsupported sample prices/quantities and the extra floating listing chip. Checks pass.
 - Landing V3 step 4: replaced the hero and all “How it works” phone mockups with `PhoneFrame`; removed duplicated islands/status bars, and linked the displayed sample prices to Nairametrics. Playwright checks at 320, 240, and 180px phone widths confirm the time/icons stay clear of the island; screenshots are in ignored `qa/`. `npx playwright install chromium` stalled, so the check used the existing local Chromium 1254. Lint, typecheck, and build pass.
 - Landing V3 step 3: added the reusable `PhoneFrame` component with tone support, responsive status bar icons, dynamic island, clipped content slot, home indicator, metal edge, and side buttons. Checks pass.
 - Landing V3 step 2: the `~42M` stat is now a white 24px-radius card at all breakpoints with no avatar circles; replaced the excess source card with a floating, clearly Sample-tagged `₦6,250` example and a Nairametrics source link. Checks pass.

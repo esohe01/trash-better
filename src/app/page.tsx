@@ -12,12 +12,12 @@ import { MobileHelperBar } from "@/components/sections/mobile-helper-bar";
 import { ListingCard, MaterialPlaceholder } from "@/components/ui";
 
 const marketplaceSamples = [
-  { title: "PET bottles", category: "Plastic bottles", image: "/images/sample-3.webp", quantity: "300 kg", price: "₦180 / kg", location: "Lagos" },
-  { title: "Baled cardboard", category: "Paper & cardboard", image: "/images/sample-2.webp", quantity: "1,200 kg", price: "₦95 / kg", location: "Ibadan" },
-  { title: "Sorted aluminium cans", category: "Aluminium cans", image: "/images/sample-1.webp", quantity: "180 kg", price: "₦420 / kg", location: "Abuja" },
-  { title: "Clear glass bottles", category: "Glass bottles", image: "/images/sample-4.webp", quantity: "500 kg", price: "₦70 / kg", location: "Kano" },
-  { title: "Clean plastic containers", category: "Plastic containers", image: "/images/cat-plastic-containers.webp", quantity: "250 kg", price: "₦150 / kg", location: "Lagos" },
-  { title: "Sorted tin cans", category: "Tin cans", image: "/images/cat-tin-cans.webp", quantity: "200 kg", price: "₦110 / kg", location: "Port Harcourt" },
+  { title: "PET bottles", category: "Plastic bottles", image: "/images/sample-3.webp", quantity: "Sample quantity", negotiable: true, location: "Lagos" },
+  { title: "Baled cardboard", category: "Paper & cardboard", image: "/images/sample-2.webp", quantity: "Sample quantity", negotiable: true, location: "Ibadan" },
+  { title: "Sorted aluminium cans", category: "Aluminium cans", image: "/images/sample-1.webp", quantity: "Sample quantity", negotiable: true, location: "Abuja" },
+  { title: "Clear glass bottles", category: "Glass bottles", image: "/images/sample-4.webp", quantity: "Sample quantity", negotiable: true, location: "Kano" },
+  { title: "Clean plastic containers", category: "Plastic containers", image: "/images/cat-plastic-containers.webp", quantity: "Sample quantity", negotiable: true, location: "Lagos" },
+  { title: "Sorted tin cans", category: "Tin cans", image: "/images/cat-tin-cans.webp", quantity: "Sample quantity", negotiable: true, location: "Port Harcourt" },
 ];
 
 const materials = [
@@ -49,8 +49,7 @@ export default function Home() {
             <article className="home-v2-listing home-v2-float">
               <span className="home-v2-float-shadow home-v2-float-shadow--listing" aria-hidden="true" />
               <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
-              <h2>Clear plastic bottles</h2><p>300 kg · Lagos</p><a className="home-v2-listing__price-source" href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample price: Nairametrics">₦250 / kg</a><span>Sample</span>
-              <small className="home-v2-float">300 kg</small>
+              <h2>Clear plastic bottles</h2><p>25 kg · Lagos</p><a className="home-v2-listing__price-source" href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample price: Nairametrics">₦250 / kg</a><span>Sample</span>
             </article>
             <div className="home-v2-frame__stub" aria-hidden="true" />
           </div>
@@ -71,7 +70,7 @@ export default function Home() {
         <PhoneFrame className="home-v2-phone home-v2-float" ariaLabel="Sample listing preview">
           <div className="home-v2-phone__bar"><strong>Listing details</strong><Heart size={18} aria-hidden="true" /></div>
           <Image src="/images/sample-2.webp" alt="Sample listing photo of baled cardboard" width={640} height={360} sizes="326px" priority />
-          <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample</span><h2>Baled cardboard</h2><div><strong>1,200 kg</strong><b><a href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample cardboard price: Nairametrics">₦250 / kg</a></b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
+          <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample</span><h2>Baled cardboard</h2><div><strong>25 kg</strong><b><a href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample cardboard price: Nairametrics">₦250 / kg</a></b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
         </PhoneFrame>
         <div className="home-v2-stats">
           <aside className="home-v2-stat home-v2-stat--left home-v2-float" aria-label="Published Nigeria waste estimate">
@@ -93,19 +92,20 @@ export default function Home() {
 
       <section className="home-v2-numbers" id="numbers" aria-labelledby="numbers-title">
         <p className="home-v2-numbers__eyebrow">Nigeria today, published estimates</p>
-        <h2 id="numbers-title">That gap is a <span>market.</span></h2>
+        <h2 id="numbers-title">Most of it is thrown away. That is <span>money</span> left on the table.</h2>
         <div className="home-v2-numbers__grid">
           <article><p className="home-v2-numbers__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /></p><p>tonnes of waste generated every year</p></article>
           <article><p className="home-v2-numbers__value"><StatCounter value={2.5} prefix="~" suffix="M" decimals={1} label="Approximately 2.5 million tonnes" /></p><p>tonnes of that is plastic</p></article>
           <article><p className="home-v2-numbers__value"><StatCounter value={12} prefix="&lt;" suffix="%" label="Less than 12 percent" /></p><p>of plastic waste is recycled</p></article>
         </div>
+        <p className="home-v2-numbers__income">Collectors in Lagos report earning ₦5,000 to ₦11,000 a day. <a href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer">Source: Nairametrics, April 2026</a></p>
         <p className="home-v2-numbers__note">Published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a> and <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
       </section>
 
       <HomeHowItWorks />
 
       <section className="home-v2-marketplace" id="marketplace-preview" aria-labelledby="marketplace-preview-title">
-        <div className="home-v2-section-heading"><p>THE MARKETPLACE</p><h2 id="marketplace-preview-title">See what’s on the <span>marketplace</span></h2><p className="home-v2-marketplace__sub">Browse listings by material, state and price, then contact the seller.</p></div>
+        <div className="home-v2-section-heading"><h2 id="marketplace-preview-title">See who is buying, and at what price</h2><p className="home-v2-marketplace__sub">Browse listings by material, state and price, then contact the seller.</p></div>
         <div className="home-v2-marketplace__stage">
           <span className="home-v2-marketplace__callout home-v2-marketplace__callout--filter home-v2-float">← Filter by state</span>
           <span className="home-v2-marketplace__callout home-v2-marketplace__callout--details home-v2-float">See quantity and price at a glance ↙</span>
@@ -117,7 +117,7 @@ export default function Home() {
       </section>
 
       <section className="home-v2-audiences" id="who-its-for" aria-labelledby="audiences-title">
-        <div className="home-v2-section-heading"><p>WHO IT’S FOR</p><h2 id="audiences-title">Built for everyone in the <span>chain.</span></h2></div>
+        <div className="home-v2-section-heading"><h2 id="audiences-title">Whatever you collect, someone is buying</h2></div>
         <div className="home-v2-audience-grid">
           <article className="home-v2-audience-card">
             <div className="home-v2-audience-card__image"><Image src="/images/how-sellers.webp" alt="Seller photographing recyclable materials" width={960} height={720} sizes="(max-width: 767px) 90vw, 33vw" /></div>
@@ -135,12 +135,12 @@ export default function Home() {
       </section>
 
       <section className="home-v2-aggregation" id="for-aggregators" aria-labelledby="aggregation-title">
-        <div><p className="home-v2-eyebrow">FOR AGGREGATORS</p><h2 id="aggregation-title">Many small lots, <span>one bulk supply.</span></h2><p className="home-v2-aggregation__copy">Individual sellers have small quantities. Aggregators combine them. Recyclers get the volume they need.</p></div>
+        <div><h2 id="aggregation-title">Small lots add up to big orders</h2><p className="home-v2-aggregation__copy">Individual sellers have small quantities. Aggregators combine them. Recyclers get the volume they need.</p></div>
         <AggregationDiagram />
       </section>
 
       <section className="home-v2-signin" id="sign-in-benefits" aria-labelledby="signin-title">
-        <div className="home-v2-signin__copy"><p className="home-v2-eyebrow">YOUR ACCOUNT</p><h2 id="signin-title">Everything opens up when you <span>sign in.</span></h2>
+        <div className="home-v2-signin__copy"><h2 id="signin-title">Create a free account to see prices and contact buyers</h2>
           <ul>
             <li><MessageCircle aria-hidden="true" /><span>Message sellers and buyers</span><b>Coming soon</b></li>
             <li><Bookmark aria-hidden="true" /><span>Save listings you like</span><b>Coming soon</b></li>
@@ -159,7 +159,7 @@ export default function Home() {
       </section>
 
       <section className="home-v2-safety" id="safety" aria-labelledby="safety-title">
-        <div className="home-v2-safety-copy"><div className="home-v2-section-heading"><p>SAFETY</p><h2 id="safety-title">Trade <span>carefully.</span></h2></div><p className="home-v2-safety-copy__intro">Keep each agreement clear, and take time to check the details before handover.</p>
+        <div className="home-v2-safety-copy"><div className="home-v2-section-heading"><h2 id="safety-title">Trade <span>carefully.</span></h2></div><p className="home-v2-safety-copy__intro">Keep each agreement clear, and take time to check the details before handover.</p>
           <ol><li><span>01</span><p>Check the listing details and photos.</p></li><li><span>02</span><p>Ask questions before agreeing a price.</p></li><li><span>03</span><p>Agree weight and quality before handover.</p></li><li><span>04</span><p>Meet in a safe, public place or use a trusted collection arrangement.</p></li><li><span>05</span><p>Trash Better does not process payments or guarantee prices.</p></li></ol>
         </div>
         <HomeFaq />
@@ -191,7 +191,7 @@ export default function Home() {
         <Image className="home-v2-final-cta__photo home-v2-final-cta__photo--left home-v2-float" src="/images/cat-plastic-bottles.webp" alt="" width={104} height={104} />
         <Image className="home-v2-final-cta__photo home-v2-final-cta__photo--right home-v2-float" src="/images/cat-aluminium-cans.webp" alt="" width={104} height={104} />
         <div className="home-v2-final-cta__card home-v2-float"><span>Sample</span><strong>PET bottles</strong><small>Ready for a better destination</small></div>
-        <h2 id="final-cta-title">Give your waste a <span>better destination.</span></h2><p>Find recyclable materials, contact sellers, and decide what happens next.</p><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">List your materials <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
+        <h2 id="final-cta-title">Your next ₦ is in that pile. <span>List it today.</span></h2><p>Start with what you have, then agree the price directly with your buyer.</p><div className="home-v2-actions"><Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">Start earning <ArrowRight size={20} aria-hidden="true" /></Link><Link className="home-v2-button home-v2-button--secondary" href="/marketplace">Browse materials</Link></div>
       </section>
     </main>
     <SiteFooter />

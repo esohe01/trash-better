@@ -75,7 +75,7 @@ export function HomeHowItWorks() {
   };
 
   return <section className="home-v2-how" id="how-it-works" aria-labelledby="home-v2-how-title">
-    <div className="home-v2-section-heading"><p>HOW IT WORKS</p><h2 id="home-v2-how-title">How Trash Better <span>works</span></h2></div>
+    <div className="home-v2-section-heading"><h2 id="home-v2-how-title">From pile to payment in four steps</h2></div>
     <div className="home-v2-tabs" role="tablist" aria-label="Choose your role">
       {audiences.map((item, index) => <button key={item.id} ref={(node) => { tabRefs.current[index] = node; }} className="home-v2-tab" id={`home-v2-tab-${item.id}`} type="button" role="tab" aria-selected={activeAudience === index} aria-controls="home-v2-panel" tabIndex={activeAudience === index ? 0 : -1} onKeyDown={moveTab} onClick={() => changeAudience(index)}>{item.label}</button>)}
     </div>
