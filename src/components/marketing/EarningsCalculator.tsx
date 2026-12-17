@@ -15,6 +15,7 @@ export function EarningsCalculator() {
   const [kilograms, setKilograms] = useState(25);
   const material = materials[selected];
   const amounts = useMemo(() => material.price.map((price) => price * kilograms), [material, kilograms]);
+  const isRange = material.price[0] !== material.price[1];
   const [displayAmounts, setDisplayAmounts] = useState(amounts);
   useEffect(() => {
     const start = displayAmounts;
@@ -54,7 +55,7 @@ export function EarningsCalculator() {
         </div>
         <label className="home-v3-calculator__slider" htmlFor="earnings-weight">Kilograms collected <output htmlFor="earnings-weight">{kilograms} kg</output></label>
         <input id="earnings-weight" type="range" min="5" max="100" step="1" value={kilograms} onChange={(event) => setKilograms(Number(event.currentTarget.value))} />
-        <p className="home-v3-calculator__result" aria-live="polite">{displayAmounts.length > 1 ? `${format(displayAmounts[0])} to ${format(displayAmounts[1])}` : format(displayAmounts[0])}</p>
+        <p className="home-v3-calculator__result" aria-live="polite">{isRange ? `${format(displayAmounts[0])} to ${format(displayAmounts[1])}` : format(displayAmounts[0])}</p>
         <p className="home-v3-calculator__disclaimer">Estimate only. Based on prices reported in Lagos in 2026. Your buyer sets the real price.</p>
         <p className="home-v3-calculator__source">Price basis: <a href={nairametrics} target="_blank" rel="noreferrer">Nairametrics, April 2026</a></p>
       </div>

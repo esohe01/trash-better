@@ -604,7 +604,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
   .home-v2-stat--left { align-items: flex-start; gap: 0; }
   .home-v2-stat__value { font-size: 28px; }
   .home-v2-stat__caption { margin-top: 6px; font-size: 13px; }
-  .home-v2-cash-chip { top: 52%; left: 50%; width: min(calc(100% - 40px), 280px); transform: translateX(-50%); }
+  .home-v2-cash-chip { top: 46%; left: 50%; width: min(calc(100% - 40px), 280px); transform: translateX(-50%); }
   .home-v2-cash-chip.home-v2-float { --float-x: -50%; --float-travel: 10.8px; }
   .home-v2-footnote { padding-inline: 20px; text-align: left; }
 }
