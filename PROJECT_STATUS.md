@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update in progress (step 5 of 9). Lighthouse mobile Performance remains below its earlier target.
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update in progress (step 6 of 9). Lighthouse mobile Performance remains below its earlier target.
 **Last updated:** 2026-12-17
 
 ## Confirmed decisions
@@ -16,6 +16,7 @@
 - Phase 1 defaults: Lagos State launch area, NGN, `kg`/`tonne`/`piece`/`bag`/`bundle`, negotiable or fixed per-unit pricing, no payments or delivery service.
 
 ## Current implementation
+- Landing V3 Step 6: added collector earnings copy with Nairametrics source, a sourced material selector and keyboard-operable weight slider, an estimate calculator with reduced-motion-aware 150 ms count-up, and a clear non-guarantee disclaimer.
 - Next.js App Router project with `src/app`, `src/components/ui`, `src/components/sections`, `src/lib`, `src/data`, `src/styles`, and `public/images`.
 - Design tokens mapped into Tailwind theme colors and radii; body uses Plus Jakarta Sans and the display sample uses Instrument Serif.
 - Phase 2 Task 1 complete: reusable UI primitives and the `/dev/components` showcase are implemented; Lucide is the single icon set.
