@@ -4,6 +4,7 @@ import { ArrowRight, Bell, Bookmark, Boxes, Heart, ListChecks, LockKeyhole, Mess
 import { SiteFooter } from "@/components/sections/site-footer";
 import { PhoneFrame } from "@/components/marketing/PhoneFrame";
 import { EarningsCalculator } from "@/components/marketing/EarningsCalculator";
+import { PriceGuide } from "@/components/marketing/PriceGuide";
 import { StatCounter } from "@/components/sections/stat-counter";
 import { HomeHowItWorks } from "@/components/sections/home-how-it-works";
 import { HeroMotionObserver } from "@/components/sections/hero-motion-observer";
@@ -106,6 +107,7 @@ export default function Home() {
       <HomeHowItWorks />
 
       <EarningsCalculator />
+      <PriceGuide />
 
       <section className="home-v2-marketplace" id="marketplace-preview" aria-labelledby="marketplace-preview-title">
         <div className="home-v2-section-heading"><h2 id="marketplace-preview-title">See who is buying, and at what price</h2><p className="home-v2-marketplace__sub">Browse listings by material, state and price, then contact the seller.</p></div>
