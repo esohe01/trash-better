@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { MaterialPlaceholder } from "@/components/ui";
+import { PhoneFrame } from "@/components/marketing/PhoneFrame";
 
 type Step = { title: string; text: string; soon?: boolean; screen: string };
 type Audience = { id: string; label: string; steps: Step[]; image?: string; alt?: string };
@@ -29,8 +30,7 @@ const audiences: Audience[] = [
 ];
 
 function MiniPhone({ audience, step }: { audience: Audience; step: Step }) {
-  return <div className="home-v2-step-phone" aria-label={`Sample ${audience.label.toLowerCase()} screen: ${step.screen}`}>
-    <div className="home-v2-step-phone__top"><span>Trash Better</span><i aria-hidden="true" /></div>
+  return <PhoneFrame className="home-v2-step-phone" ariaLabel={`Sample ${audience.label.toLowerCase()} screen: ${step.screen}`}>
     <div className="home-v2-step-phone__screen">
       <span className="home-v2-step-phone__sample">Sample</span>
       {audience.id === "sellers" && step.title === "Snap it" ? <div className="home-v2-step-phone__photo"><Image src="/images/sample-3.webp" alt="" width={640} height={480} sizes="280px" /></div> : null}
@@ -40,7 +40,7 @@ function MiniPhone({ audience, step }: { audience: Audience; step: Step }) {
       {step.title === "Get contacted" ? <div className="home-v2-step-phone__message">Sample: Is this available?</div> : null}
       <span className="home-v2-step-phone__action">{step.title === "Contact sellers" || step.title === "Get contacted" ? "Contact on WhatsApp" : step.title}</span>
     </div>
-  </div>;
+  </PhoneFrame>;
 }
 
 export function HomeHowItWorks() {
@@ -75,7 +75,7 @@ export function HomeHowItWorks() {
   };
 
   return <section className="home-v2-how" id="how-it-works" aria-labelledby="home-v2-how-title">
-    <div className="home-v2-section-heading"><p>HOW IT WORKS</p><h2 id="home-v2-how-title">How Trash Better <span>works</span></h2></div>
+    <div className="home-v2-section-heading"><h2 id="home-v2-how-title">From pile to payment in four steps</h2></div>
     <div className="home-v2-tabs" role="tablist" aria-label="Choose your role">
       {audiences.map((item, index) => <button key={item.id} ref={(node) => { tabRefs.current[index] = node; }} className="home-v2-tab" id={`home-v2-tab-${item.id}`} type="button" role="tab" aria-selected={activeAudience === index} aria-controls="home-v2-panel" tabIndex={activeAudience === index ? 0 : -1} onKeyDown={moveTab} onClick={() => changeAudience(index)}>{item.label}</button>)}
     </div>

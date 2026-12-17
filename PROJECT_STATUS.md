@@ -2,8 +2,8 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V2 addendum in progress (step 1 of 12). Lighthouse mobile Performance remains below its earlier target.
-**Last updated:** 2026-12-16
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update steps 1–9 complete, awaiting owner approval. Lighthouse mobile Performance remains below its earlier target.
+**Last updated:** 2026-12-17
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -16,6 +16,10 @@
 - Phase 1 defaults: Lagos State launch area, NGN, `kg`/`tonne`/`piece`/`bag`/`bundle`, negotiable or fixed per-unit pricing, no payments or delivery service.
 
 ## Current implementation
+- Landing V3 Step 9: Playwright visual QA passed at 1440, 1024, 768 and 375px. No horizontal overflow, network failures or console errors; all six phones show their frame details, three calculator examples match the supplied prices, source links and owner placeholders are visible. Adjusted the mobile hero payout card position after screenshot review so it no longer sits under the white estimate card. Screenshots are in ignored `qa/`.
+- Landing V3 Step 8: added the four supplied earnings and payment questions first in the FAQ, with calculator/price-guide links and visible owner wording placeholder; retained the existing FAQ questions and owner placeholders.
+- Landing V3 Step 7: added responsive news-reported price guide with linked sources and dashed, visible owner-confirmation placeholders for materials without supplied prices.
+- Landing V3 Step 6: added collector earnings copy with Nairametrics source, a sourced material selector and keyboard-operable weight slider, an estimate calculator with reduced-motion-aware 150 ms count-up, and a clear non-guarantee disclaimer.
 - Next.js App Router project with `src/app`, `src/components/ui`, `src/components/sections`, `src/lib`, `src/data`, `src/styles`, and `public/images`.
 - Design tokens mapped into Tailwind theme colors and radii; body uses Plus Jakarta Sans and the display sample uses Instrument Serif.
 - Phase 2 Task 1 complete: reusable UI primitives and the `/dev/components` showcase are implemented; Lucide is the single icon set.
@@ -38,6 +42,11 @@
 - Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
 
 ## Latest verification
+- Landing V3 step 5: updated the numbers strip headline and added the sourced Lagos earnings line; changed the required benefit-led section headings and spacing; removed unsupported sample prices/quantities and the extra floating listing chip. Checks pass.
+- Landing V3 step 4: replaced the hero and all “How it works” phone mockups with `PhoneFrame`; removed duplicated islands/status bars, and linked the displayed sample prices to Nairametrics. Playwright checks at 320, 240, and 180px phone widths confirm the time/icons stay clear of the island; screenshots are in ignored `qa/`. `npx playwright install chromium` stalled, so the check used the existing local Chromium 1254. Lint, typecheck, and build pass.
+- Landing V3 step 3: added the reusable `PhoneFrame` component with tone support, responsive status bar icons, dynamic island, clipped content slot, home indicator, metal edge, and side buttons. Checks pass.
+- Landing V3 step 2: the `~42M` stat is now a white 24px-radius card at all breakpoints with no avatar circles; replaced the excess source card with a floating, clearly Sample-tagged `₦6,250` example and a Nairametrics source link. Checks pass.
+- Landing V3 step 1: removed the supporting hero paragraph and its lime pill, changed the chip and primary CTA to the money-first copy, added the short note below the buttons, and updated hero float travel/timing with reduced travel below 768px. `npm run lint`, `npm run typecheck`, and `npm run build` pass.
 - Landing V2 addendum step 1: hero content now floats only after its 1.4-second entrance and pauses outside the viewport; bottle frames remain still; the H1 allows 900px and balances; the white estimate card is lifted 56px from the hero edge. Lint, typecheck, and build pass; commit `5eec934` is pushed.
 - Landing V2 addendum step 2: the homepage category bento, heading, link, and unused styles are removed. Lint, typecheck, and build pass; commit `e7c90f7` is pushed.
 - Landing V2 addendum step 3: a sourced three-column estimates band replaces the single-stat strip; the animated counter supports decimal estimates. Lint, typecheck, and build pass; commit `e43a9c4` is pushed.
