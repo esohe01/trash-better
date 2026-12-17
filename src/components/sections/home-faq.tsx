@@ -5,6 +5,10 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 
 const questions = [
+  { question: "How much will I get paid?", answer: <>Buyers pay by weight. Reported prices in Lagos in 2026 were about ₦200 per kg for coloured plastic bottles, about ₦250 per kg for clear ones, and ₦250 to ₦300 per kg for cardboard. See the <Link href="#price-guide">price guide</Link>. Your buyer sets the final price.</> },
+  { question: "How much is one bottle worth?", answer: <>Buyers do not price single bottles; they price by weight (per kg). A kilogram holds many bottles, so collect in bulk. Try the <Link href="#earnings">calculator</Link>.</> },
+  { question: "Does the price change?", answer: <>Yes. Prices move with demand, quality and location. Always agree the price with the buyer before you hand over materials.</> },
+  { question: "Is the money guaranteed?", answer: <>No. Trash Better is a marketplace. You agree price and payment directly with the buyer. No payments run through Trash Better in this version. <strong>[OWNER TO CONFIRM wording]</strong></> },
   { question: "Is it free to use?", answer: <>Browsing is free. <strong>[OWNER TO CONFIRM: listing fees, if any]</strong></> },
   { question: "How does payment work?", answer: <>Payment is arranged directly between buyer and seller. Trash Better does not process payments.</> },
   { question: "What quantities can I list?", answer: <>From a single bag to bulk loads, in kilograms, tonnes, pieces, bags or bundles.</> },
