@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update steps 1–9 complete, awaiting owner approval. Lighthouse mobile Performance remains below its earlier target.
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update steps 1–9 complete and approved for production. Lighthouse mobile Performance remains below its earlier target.
 **Last updated:** 2026-12-17
 
 ## Confirmed decisions
@@ -17,6 +17,7 @@
 
 ## Current implementation
 - Landing V3 Step 9: Playwright visual QA passed at 1440, 1024, 768 and 375px. No horizontal overflow, network failures or console errors; all six phones show their frame details, three calculator examples match the supplied prices, source links and owner placeholders are visible. Adjusted the mobile hero payout card position after screenshot review so it no longer sits under the white estimate card. Screenshots are in ignored `qa/`.
+- Owner approved the merge on 2026-12-17. Merge commit `ebbf28e` is on `main`; Vercel marked it Ready in Production. The latest production domain is shown in the Vercel project deployments.
 - Landing V3 Step 8: added the four supplied earnings and payment questions first in the FAQ, with calculator/price-guide links and visible owner wording placeholder; retained the existing FAQ questions and owner placeholders.
 - Landing V3 Step 7: added responsive news-reported price guide with linked sources and dashed, visible owner-confirmation placeholders for materials without supplied prices.
 - Landing V3 Step 6: added collector earnings copy with Nairametrics source, a sourced material selector and keyboard-operable weight slider, an estimate calculator with reduced-motion-aware 150 ms count-up, and a clear non-guarantee disclaimer.
