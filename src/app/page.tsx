@@ -78,20 +78,19 @@ export default function Home() {
         </div>
         <div className="home-v2-stats">
           <aside className="home-v2-stat home-v2-stat--left home-v2-float" aria-label="Published Nigeria waste estimate">
-            <div className="home-v2-stat__photos" aria-hidden="true">
-              <Image src="/images/cat-plastic-bottles.webp" alt="" width={88} height={88} sizes="44px" />
-              <Image src="/images/cat-aluminium-cans.webp" alt="" width={88} height={88} sizes="44px" />
-              <Image src="/images/cat-paper-cardboard.webp" alt="" width={88} height={88} sizes="44px" />
-            </div>
+            <span className="home-v2-float-shadow home-v2-float-shadow--stat" aria-hidden="true" />
             <div><p className="home-v2-stat__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /><sup><a href="#estimate-sources" aria-label="Source for the 42 million tonne estimate">1</a></sup></p><p className="home-v2-stat__caption">tonnes of waste generated in Nigeria every year</p></div>
           </aside>
-          <aside className="home-v2-source-card home-v2-float" aria-label="Published estimate source note">
-            <span className="home-v2-float-shadow home-v2-float-shadow--source" aria-hidden="true" />
-            <span className="home-v2-source-card__icon home-v2-float" aria-hidden="true"><Recycle size={28} /></span>
-            <p>Figures are published estimates, not Trash Better data.</p>
-            <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation <ArrowRight size={16} aria-hidden="true" /></a>
-          </aside>
         </div>
+        <aside className="home-v2-cash-chip home-v2-float" aria-label="Sample payout estimate">
+          <span className="home-v2-float-shadow home-v2-float-shadow--cash" aria-hidden="true" />
+          <svg className="home-v2-cash-chip__coin" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" /><text x="20" y="26" textAnchor="middle">₦</text></svg>
+          <span className="home-v2-cash-chip__sample">Sample</span>
+          <span className="home-v2-cash-chip__label">Sample payout</span>
+          <strong>₦6,250</strong>
+          <span className="home-v2-cash-chip__detail">25 kg of plastic bottles at ₦250/kg</span>
+          <a className="home-v2-cash-chip__source" href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer">Nairametrics · 7 Apr 2026</a>
+        </aside>
       </section>
       <p className="home-v2-footnote" id="estimate-sources">Figures are published estimates, not Trash Better data. Sources: <a href="https://africacheck.org/infofinder/explore-facts/how-many-tonnes-solid-waste-does-nigeria-produce-each-year" target="_blank" rel="noreferrer">Africa Check</a>, <a href="https://theconversation.com/plastic-pollution-in-nigeria-is-poorly-studied-but-enough-is-known-to-urge-action-184591" target="_blank" rel="noreferrer">The Conversation</a>.</p>
 

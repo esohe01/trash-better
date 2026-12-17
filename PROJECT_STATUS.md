@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update in progress (step 1 of 9). Lighthouse mobile Performance remains below its earlier target.
+**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update in progress (step 2 of 9). Lighthouse mobile Performance remains below its earlier target.
 **Last updated:** 2026-12-16
 
 ## Confirmed decisions
@@ -38,6 +38,7 @@
 - Vercel connection and preview verification are deferred by the owner. Do not spend more time on deployment checks.
 
 ## Latest verification
+- Landing V3 step 2: the `~42M` stat is now a white 24px-radius card at all breakpoints with no avatar circles; replaced the excess source card with a floating, clearly Sample-tagged `₦6,250` example and a Nairametrics source link. Checks pass.
 - Landing V3 step 1: removed the supporting hero paragraph and its lime pill, changed the chip and primary CTA to the money-first copy, added the short note below the buttons, and updated hero float travel/timing with reduced travel below 768px. `npm run lint`, `npm run typecheck`, and `npm run build` pass.
 - Landing V2 addendum step 1: hero content now floats only after its 1.4-second entrance and pauses outside the viewport; bottle frames remain still; the H1 allows 900px and balances; the white estimate card is lifted 56px from the hero edge. Lint, typecheck, and build pass; commit `5eec934` is pushed.
 - Landing V2 addendum step 2: the homepage category bento, heading, link, and unused styles are removed. Lint, typecheck, and build pass; commit `e7c90f7` is pushed.
