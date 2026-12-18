@@ -49,7 +49,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 }
 .site-header.site-header--marketing.site-header--scrolled {
   border-bottom: 1px solid rgba(10,34,24,.08);
-  background: rgba(227,248,216,.92);
+  background: var(--mint);
 }
 .site-header--marketing .site-header__inner { width: min(calc(100% - 96px), 1240px); height: 100%; gap: 48px; }
 .site-header--marketing .site-header__brand { flex: 0 0 auto; color: var(--pine); font-family: var(--font-display), serif; }
