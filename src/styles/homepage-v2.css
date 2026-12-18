@@ -705,6 +705,13 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
   .home-v2-numbers__income { margin-top: 20px; font-size: 15px; }
 }
 
+@media (max-width: 767px) {
+  .home-v2-copy .home-v2-button { flex: 1 1 auto; padding: 0 8px; white-space: nowrap; }
+  .home-v2-copy .home-v2-button svg { flex-shrink: 0; }
+  .home-v2-phone { translate: 0 0; }
+  .home-v2-frame { z-index: 3; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .homepage-v2 *,
   .homepage-v2 *::before,
