@@ -17,8 +17,9 @@
 
 body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketing-ink); }
 
-.tb-phone-frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 19.5; container-type: inline-size; isolation: isolate; border: 10px solid var(--marketing-bezel); border-radius: 14%; background: var(--marketing-bezel); box-shadow: 0 0 0 1px var(--marketing-phone-edge), 0 24px 60px rgba(10,34,24,.25); }
-.tb-phone-frame__screen { position: relative; display: flex; width: 100%; height: 100%; flex-direction: column; overflow: hidden; border-radius: 12%; background: var(--white); color: var(--ink-hero); }
+.tb-phone-frame { position: relative; display: block; width: 100%; aspect-ratio: 9 / 19.5; container-type: inline-size; isolation: isolate; }
+.tb-phone-frame::before { position: absolute; z-index: 0; inset: 0; border: clamp(2px, 1.0256cqw, 4px) solid var(--marketing-bezel); border-radius: 14% / 6.5%; box-shadow: 0 0 0 1px var(--marketing-phone-edge), 0 24px 60px rgba(10,34,24,.25); content: ""; pointer-events: none; }
+.tb-phone-frame__screen { position: absolute; z-index: 1; inset: clamp(2px, 1.0256cqw, 4px); display: flex; flex-direction: column; overflow: hidden; border-radius: 13.2% / 6.1%; background: var(--white); color: var(--ink-hero); }
 .tb-phone-frame--dark .tb-phone-frame__screen { background: var(--ink-hero); color: var(--white); }
 .tb-phone-frame__island { position: absolute; z-index: 3; top: 12px; left: 50%; width: 30%; height: 3.2%; transform: translateX(-50%); border-radius: var(--r-pill); background: var(--marketing-bezel); }
 .tb-phone-frame__status { position: relative; z-index: 2; display: flex; height: 11.3cqw; flex: 0 0 11.3cqw; align-items: center; justify-content: space-between; padding: 0 4.5%; color: inherit; }
@@ -33,10 +34,10 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .tb-phone-frame__battery-nub { stroke: currentColor; stroke-linecap: round; stroke-width: 2; }
 .tb-phone-frame__content { position: relative; min-height: 0; flex: 1 1 auto; overflow: hidden; }
 .tb-phone-frame__home-indicator { position: absolute; z-index: 2; bottom: 8px; left: 50%; width: 36%; height: 4px; transform: translateX(-50%); border-radius: var(--r-pill); background: currentColor; }
-.tb-phone-frame__side { position: absolute; z-index: -1; width: 2px; border-radius: var(--r-pill); background: var(--marketing-bezel); }
-.tb-phone-frame__side--volume-one { top: 24%; left: -4px; height: 6%; }
-.tb-phone-frame__side--volume-two { top: 33%; left: -4px; height: 6%; }
-.tb-phone-frame__side--power { top: 29%; right: -4px; height: 8%; }
+.tb-phone-frame__side { position: absolute; z-index: 2; width: 2px; border-radius: var(--r-pill); background: var(--marketing-bezel); }
+.tb-phone-frame__side--volume-one { top: 24%; left: calc(0px - clamp(2px, 1.0256cqw, 4px)); height: 6%; }
+.tb-phone-frame__side--volume-two { top: 33%; left: calc(0px - clamp(2px, 1.0256cqw, 4px)); height: 6%; }
+.tb-phone-frame__side--power { top: 29%; right: calc(0px - clamp(2px, 1.0256cqw, 4px)); height: 8%; }
 
 .site-header.site-header--marketing {
   position: sticky;
@@ -48,7 +49,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 }
 .site-header.site-header--marketing.site-header--scrolled {
   border-bottom: 1px solid rgba(10,34,24,.08);
-  background: rgba(227,248,216,.92);
+  background: var(--mint);
 }
 .site-header--marketing .site-header__inner { width: min(calc(100% - 96px), 1240px); height: 100%; gap: 48px; }
 .site-header--marketing .site-header__brand { flex: 0 0 auto; color: var(--pine); font-family: var(--font-display), serif; }
@@ -200,28 +201,18 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v3-earnings__cash { position: absolute; z-index: 2; top: -6px; right: -22px; display: grid; gap: 3px; border-radius: 14px; padding: 12px 18px; background: var(--white); box-shadow: 0 12px 35px rgb(10 34 24 / 14%); transform: rotate(3deg); }
 .home-v3-earnings__cash span { font-size: 10px; font-weight: 700; text-transform: uppercase; }
 .home-v3-earnings__cash strong { font-size: 20px; }
-.home-v3-price-guide { padding: 96px max(24px, calc((100vw - 1180px) / 2)); background: var(--white); color: var(--ink-hero); }
-.home-v3-price-guide .home-v2-section-heading { margin: 0 auto 40px; text-align: center; }
-.home-v3-price-guide .home-v2-section-heading p { margin: 16px 0 0; color: rgb(10 34 24 / 72%); font-size: 18px; }
-.home-v3-price-guide__table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 20px; }
-.home-v3-price-guide__table { width: 100%; border-collapse: collapse; text-align: left; }
-.home-v3-price-guide__table th, .home-v3-price-guide__table td { border-bottom: 1px solid var(--border); padding: 18px 16px; vertical-align: top; line-height: 1.5; }
-.home-v3-price-guide__table thead { background: var(--mint); }
-.home-v3-price-guide__table thead th { font-size: 13px; }
-.home-v3-price-guide__table tbody th { width: 24%; font-size: 14px; }
-.home-v3-price-guide__table td { font-size: 14px; }
-.home-v3-price-guide__table td a, .home-v3-price-guide__card a { color: var(--ink-hero); text-underline-offset: 3px; }
-.home-v3-price-guide__placeholder { display: inline-block; border: 1px dashed currentColor; border-radius: 8px; padding: 8px 10px; font-weight: 700; }
-.home-v3-price-guide__footnote { margin: 20px 0 0; color: rgb(10 34 24 / 72%); font-size: 13px; line-height: 1.55; }
-.home-v3-price-guide__cards { display: none; }
+.home-v3-price-guide { padding: 40px max(24px, calc((100vw - 1180px) / 2)); background: var(--white); color: var(--ink-hero); }
+.home-v3-price-guide .home-v2-section-heading { margin: 0 auto 24px; text-align: center; }
+.home-v3-price-guide .home-v2-section-heading p { margin: 12px 0 0; color: rgb(10 34 24 / 72%); font-size: 18px; }
+.home-v3-price-guide__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-v3-price-guide__card { display: grid; align-content: start; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: var(--white); }
+.home-v3-price-guide__visual { position: relative; display: grid; min-height: 112px; place-items: center; overflow: hidden; background: var(--mint); color: var(--pine); }
+.home-v3-price-guide__visual img { object-fit: cover; }
+.home-v3-price-guide__card h3 { margin: 16px 18px 4px; font-size: 18px; }
+.home-v3-price-guide__card p { margin: 0 18px 18px; font-size: 15px; line-height: 1.5; }
 @media (max-width: 767px) {
-  .home-v3-price-guide { padding: 64px 20px; }
-  .home-v3-price-guide__table-wrap { display: none; }
-  .home-v3-price-guide__cards { display: grid; gap: 12px; }
-  .home-v3-price-guide__card { border: 1px solid var(--border); border-radius: 18px; padding: 18px; background: var(--white); }
-  .home-v3-price-guide__card h3 { margin: 0 0 14px; font-size: 18px; }
-  .home-v3-price-guide__card p { display: grid; gap: 5px; margin: 12px 0 0; font-size: 14px; line-height: 1.5; }
-  .home-v3-price-guide__card p strong { font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+  .home-v3-price-guide { padding: 48px 20px; }
+  .home-v3-price-guide__cards { grid-template-columns: 1fr; gap: 12px; }
 }
 @media (max-width: 767px) {
   .home-v3-earnings { grid-template-columns: 1fr; gap: 40px; padding: 64px 20px; }
@@ -250,7 +241,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-numbers__grid article + article { border-left: 1px solid rgb(255 255 255 / 16%); }
 .home-v2-numbers__value { margin: 0; color: var(--white); font-size: clamp(64px, 6.7vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .home-v2-numbers__grid article > p:last-child { margin: 0; color: rgb(255 255 255 / 80%); font-size: 18px; line-height: 1.45; }
-.home-v2-numbers__income { margin: 28px 0 0; color: var(--white); font-size: 17px; line-height: 1.5; }
+.home-v2-numbers__income { margin: 28px 0 0; color: var(--white); font-size: 20px; line-height: 1.5; }
 .home-v2-numbers__income a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 4px; color: var(--white); font-size: 14px; text-underline-offset: 3px; }
 .home-v2-numbers__note { margin: 44px 0 0; color: rgb(255 255 255 / 70%); font-size: 13px; }
 .home-v2-numbers__note a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; color: var(--white); text-underline-offset: 3px; }
