@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-const nairametrics = "https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/";
 const materials = [
   { label: "Plastic bottles (coloured)", price: [200, 200] },
   { label: "Plastic bottles (clear)", price: [250, 250] },
@@ -40,10 +39,7 @@ export function EarningsCalculator() {
 
   return <section className="home-v3-earnings" id="earnings" aria-labelledby="earnings-title">
     <div className="home-v3-earnings__copy">
-      <span className="home-v3-earnings__chip">Reported by collectors in Lagos</span>
       <h2 id="earnings-title">Collect it. List it. Get paid.</h2>
-      <p>Collectors in Lagos report ₦5,000 to ₦8,000 on weekdays and up to ₦11,000 at weekends from plastic bottles and cartons.</p>
-      <p className="home-v3-earnings__note">Reported earnings, not a promise. Prices change daily and vary by area and buyer. <a href={nairametrics} target="_blank" rel="noreferrer">Source: Nairametrics, 7 April 2026.</a></p>
       <Link className="home-v2-button home-v2-button--primary" href="/sign-up?next=/sell">Start earning</Link>
     </div>
     <div className="home-v3-calculator-wrap">
@@ -56,8 +52,7 @@ export function EarningsCalculator() {
         <label className="home-v3-calculator__slider" htmlFor="earnings-weight">Kilograms collected <output htmlFor="earnings-weight">{kilograms} kg</output></label>
         <input id="earnings-weight" type="range" min="5" max="100" step="1" value={kilograms} onChange={(event) => setKilograms(Number(event.currentTarget.value))} />
         <p className="home-v3-calculator__result" aria-live="polite">{isRange ? `${format(displayAmounts[0])} to ${format(displayAmounts[1])}` : format(displayAmounts[0])}</p>
-        <p className="home-v3-calculator__disclaimer">Estimate only. Based on prices reported in Lagos in 2026. Your buyer sets the real price.</p>
-        <p className="home-v3-calculator__source">Price basis: <a href={nairametrics} target="_blank" rel="noreferrer">Nairametrics, April 2026</a></p>
+        <p className="home-v3-calculator__disclaimer">Estimate only. Your buyer sets the real price.</p>
       </div>
     </div>
   </section>;
