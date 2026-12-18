@@ -3,7 +3,7 @@
 **Project:** Trash Better  
 **Current phase:** Phase 2 — Design system, app shell, front door  
 **Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update steps 1–9 complete and approved for production. Lighthouse mobile Performance remains below its earlier target.
-**Last updated:** 2026-12-17
+**Last updated:** 2026-12-18
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -87,6 +87,9 @@
 
 ## Next approved task
 Wait for owner review before further phase work. Phase 3 has not started.
+
+## Owner to confirm later
+- Prices for aluminium cans, glass, plastic containers, and tin cans.
 
 ## Known limitations
 - The Vercel preview is not verified; owner will check it later.
