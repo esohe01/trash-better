@@ -500,7 +500,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
   .home-v2-how-steps { gap: 20px; }
   .home-v2-step-card { min-height: auto; border-radius: 28px; padding: 20px; opacity: 1; }
   .home-v2-step-card__mobile-phone { display: block; width: min(240px, 100%); margin: 0 auto 24px; }
-  .home-v2-step-card__mobile-phone .home-v2-step-phone { width: 100%; border-width: 8px; }
+  .home-v2-step-card__mobile-phone .home-v2-step-phone { width: 100%; border: 0; }
   .home-v2-step-card__mobile-phone .home-v2-step-phone__screen { gap: 12px; padding: 14px 8px 22px; }
   .home-v2-step-card__mobile-phone .home-v2-step-phone__photo { max-height: 150px; }
   .home-v2-step-card__number { font-size: 48px; }
