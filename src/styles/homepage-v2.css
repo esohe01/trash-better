@@ -647,6 +647,14 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
   .home-v2-free-note { margin-top: 8px; font-size: 12px; }
 }
 
+@media (max-width: 767px) {
+  .home-v2-hero { height: 560px; min-height: 0; max-height: 600px; overflow: hidden; }
+  .home-v2-disc--outer,
+  .home-v2-disc--inner { display: none; }
+  .home-v2-disc--core { top: auto; bottom: max(-65vw, -280px); width: min(130%, 560px); }
+  .home-v2-phone { top: auto; bottom: -117px; left: 50%; width: 120px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .homepage-v2 *,
   .homepage-v2 *::before,
