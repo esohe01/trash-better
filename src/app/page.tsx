@@ -91,7 +91,6 @@ export default function Home() {
         </aside>
       </section>
       <section className="home-v2-numbers" id="numbers" aria-labelledby="numbers-title">
-        <p className="home-v2-numbers__eyebrow">Nigeria today, published estimates</p>
         <h2 id="numbers-title">Most of it is thrown away. That is <span>money</span> left on the table.</h2>
         <div className="home-v2-numbers__grid">
           <article><p className="home-v2-numbers__value"><StatCounter value={42} prefix="~" suffix="M" label="Approximately 42 million tonnes" /></p><p>tonnes of waste generated every year</p></article>

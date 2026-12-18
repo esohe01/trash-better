@@ -34,7 +34,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .tb-phone-frame__battery-nub { stroke: currentColor; stroke-linecap: round; stroke-width: 2; }
 .tb-phone-frame__content { position: relative; min-height: 0; flex: 1 1 auto; overflow: hidden; }
 .tb-phone-frame__home-indicator { position: absolute; z-index: 2; bottom: 8px; left: 50%; width: 36%; height: 4px; transform: translateX(-50%); border-radius: var(--r-pill); background: currentColor; }
-.tb-phone-frame__side { position: absolute; z-index: 2; width: clamp(1px, .5128cqw, 2px); border-radius: var(--r-pill); background: var(--marketing-bezel); }
+.tb-phone-frame__side { position: absolute; z-index: 2; width: 2px; border-radius: var(--r-pill); background: var(--marketing-bezel); }
 .tb-phone-frame__side--volume-one { top: 24%; left: calc(0px - clamp(2px, 1.0256cqw, 4px)); height: 6%; }
 .tb-phone-frame__side--volume-two { top: 33%; left: calc(0px - clamp(2px, 1.0256cqw, 4px)); height: 6%; }
 .tb-phone-frame__side--power { top: 29%; right: calc(0px - clamp(2px, 1.0256cqw, 4px)); height: 8%; }
@@ -201,7 +201,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v3-earnings__cash { position: absolute; z-index: 2; top: -6px; right: -22px; display: grid; gap: 3px; border-radius: 14px; padding: 12px 18px; background: var(--white); box-shadow: 0 12px 35px rgb(10 34 24 / 14%); transform: rotate(3deg); }
 .home-v3-earnings__cash span { font-size: 10px; font-weight: 700; text-transform: uppercase; }
 .home-v3-earnings__cash strong { font-size: 20px; }
-.home-v3-price-guide { padding: 48px max(24px, calc((100vw - 1180px) / 2)); background: var(--white); color: var(--ink-hero); }
+.home-v3-price-guide { padding: 40px max(24px, calc((100vw - 1180px) / 2)); background: var(--white); color: var(--ink-hero); }
 .home-v3-price-guide .home-v2-section-heading { margin: 0 auto 24px; text-align: center; }
 .home-v3-price-guide .home-v2-section-heading p { margin: 12px 0 0; color: rgb(10 34 24 / 72%); font-size: 18px; }
 .home-v3-price-guide__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
