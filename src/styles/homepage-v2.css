@@ -687,6 +687,12 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
   .home-v2-cash-chip__source { min-height: 0; }
 }
 
+@media (max-width: 767px) {
+  .home-v2-phone .home-v2-phone__details,
+  .home-v2-phone .home-v2-phone__bar svg { display: none; }
+  .home-v2-phone .home-v2-phone__bar { height: 24px; padding: 0 8px; font-size: 10px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .homepage-v2 *,
   .homepage-v2 *::before,
