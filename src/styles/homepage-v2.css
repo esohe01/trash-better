@@ -710,6 +710,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
   .home-v2-copy .home-v2-button svg { flex-shrink: 0; }
   .home-v2-phone { translate: 0 0; }
   .home-v2-frame { z-index: 3; }
+  .home-v2-phone > .tb-phone-frame__screen > .tb-phone-frame__content > img { height: 112px; aspect-ratio: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
