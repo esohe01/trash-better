@@ -250,7 +250,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-numbers__grid article + article { border-left: 1px solid rgb(255 255 255 / 16%); }
 .home-v2-numbers__value { margin: 0; color: var(--white); font-size: clamp(64px, 6.7vw, 96px); font-weight: 700; line-height: 1; letter-spacing: -.04em; }
 .home-v2-numbers__grid article > p:last-child { margin: 0; color: rgb(255 255 255 / 80%); font-size: 18px; line-height: 1.45; }
-.home-v2-numbers__income { margin: 28px 0 0; color: var(--white); font-size: 17px; line-height: 1.5; }
+.home-v2-numbers__income { margin: 28px 0 0; color: var(--white); font-size: 20px; line-height: 1.5; }
 .home-v2-numbers__income a { display: inline-flex; min-height: 44px; align-items: center; padding: 0 4px; color: var(--white); font-size: 14px; text-underline-offset: 3px; }
 .home-v2-numbers__note { margin: 44px 0 0; color: rgb(255 255 255 / 70%); font-size: 13px; }
 .home-v2-numbers__note a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; color: var(--white); text-underline-offset: 3px; }
