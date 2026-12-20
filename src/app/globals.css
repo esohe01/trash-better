@@ -150,6 +150,14 @@ button {
 .ui-category-tile__scrim { position: absolute; inset: 0; background: var(--scrim-tile); }
 .ui-category-tile__title { position: relative; z-index: 1; max-width: 75%; padding: 20px; font-size: 20px; font-weight: 600; }
 .ui-category-tile__arrow { position: absolute; z-index: 1; right: 20px; bottom: 20px; display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: var(--white); color: var(--forest); transition: transform 150ms ease-out; }
+.ui-category-tile--missing .ui-category-tile__title { max-width: 100%; color: var(--deep); }
+.ui-category-tile--missing .ui-material-placeholder small { top: 12px; bottom: auto; }
+.ui-category-tile--missing .ui-material-placeholder__icon { width: 40px; height: 40px; }
+@media (max-width: 640px) {
+  .ui-category-tile:not(.ui-category-tile--missing) .ui-category-tile__title { max-width: 100%; padding: 12px 12px 52px; font-size: 16px; }
+  .ui-category-tile__arrow { right: 12px; bottom: 12px; }
+  .ui-category-tile--missing .ui-category-tile__title { padding: 12px; font-size: 16px; }
+}
 .ui-category-tile:hover .ui-category-tile__arrow { transform: translateX(4px); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
 .components-page { width: min(calc(100% - 40px), var(--container)); margin: 0 auto; padding: 48px 0 96px; }
