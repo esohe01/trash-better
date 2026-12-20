@@ -12,6 +12,10 @@ export type ListingCategory = (typeof listingCategories)[number];
 export type ListingUnit = "kg" | "tonne" | "piece" | "bag" | "bundle";
 export type SellerType = "Individual" | "Aggregator" | "Recycler";
 
+export const nigerianStates = [
+  "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno", "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara", "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers", "Sokoto", "Taraba", "Yobe", "Zamfara", "Abuja Federal Capital Territory",
+] as const;
+
 export type SampleListing = {
   id: string;
   title: string;
