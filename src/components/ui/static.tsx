@@ -7,14 +7,14 @@ export function Badge({ children, tone = "neutral" }: { children: ReactNode; ton
 
 export function MaterialPlaceholder({ label, className = "" }: { label: string; className?: string }) { return <div className={`ui-material-placeholder ${className}`} role="img" aria-label={`${label}: photo coming soon`}><Recycle className="ui-material-placeholder__icon" size={64} strokeWidth={1.75} aria-hidden="true" /><small>Photo coming soon</small></div>; }
 
-export function ListingCard({ title, category, image, href = "/marketplace", sample = true, quantity = "250 kg", availability = "Available", price = "₦180 / kg", negotiable = true, location = "Lagos", sellerType = "Individual" }: { title: string; category: string; image?: string; href?: string; sample?: boolean; quantity?: string; availability?: string; price?: string; negotiable?: boolean; location?: string; sellerType?: "Individual" | "Aggregator" | "Recycler" }) {
+export function ListingCard({ title, category, image, href = "/marketplace", sample = true, quantity = "250 kg", availability = "Available", price = "₦180 / kg", negotiable = true, location = "Lagos", sellerType = "Individual", sellerName }: { title: string; category: string; image?: string; href?: string; sample?: boolean; quantity?: string; availability?: string; price?: string; negotiable?: boolean; location?: string; sellerType?: "Individual" | "Aggregator" | "Recycler"; sellerName?: string }) {
   const SellerIcon = sellerType === "Aggregator" ? Boxes : sellerType === "Recycler" ? Recycle : UserRound;
   return <Link className="ui-listing-card" href={href}>
     <div className="ui-listing-card__image">{image ? <Image src={image} alt={`${category} available in this listing`} fill sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px" /> : <MaterialPlaceholder label={category} />}{sample ? <Badge tone="sample">Sample</Badge> : null}</div>
     <div className="ui-listing-card__body"><span className="ui-listing-card__category">{category}</span><h3>{title}</h3>
       <div className="ui-listing-card__quantity"><strong>{quantity}</strong><span>{availability}</span></div>
       <div className="ui-listing-card__price">{negotiable ? <span className="ui-listing-card__negotiable">Negotiable</span> : <strong>{price}</strong>}</div>
-      <div className="ui-listing-card__footer"><span><MapPin size={16} aria-hidden="true" />{location}</span><span><SellerIcon size={16} aria-hidden="true" />{sellerType}</span></div>
+      <div className="ui-listing-card__footer"><span><MapPin size={16} aria-hidden="true" />{location}</span><span><SellerIcon size={16} aria-hidden="true" />{sellerName ? `${sellerName} · ` : ""}{sellerType}</span></div>
     </div>
   </Link>;
 }

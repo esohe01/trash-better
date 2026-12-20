@@ -114,3 +114,8 @@ Wait for owner review before further phase work. Phase 3 has not started.
 
 - The owner approved Phase 2 on 2026-12-20. The local audit and its Lighthouse performance shortfall remain documented above.
 - Phase 3 marketplace UI is approved to begin after the Phase 2 merge and tag.
+
+## Phase 3 progress
+
+- Phase 2 was merged into `main` with merge commit `c0e2319`; tag `phase-2-complete` points to final Phase 2 commit `583f209`. `phase-3-marketplace-ui` was created from `main` and pushed.
+- Task 1 implemented: added 28 clearly labelled sample listings covering all seven categories and a 12-per-page `/marketplace` results page. `npm run lint`, `npm run typecheck` and `npm run build` pass. The required `PRODUCT_BRIEF.md` is absent from the repository, so task 6 content must use approved copy already present in repository guidance.
