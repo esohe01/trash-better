@@ -109,3 +109,8 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - Visual fixes included mobile header overflow and footer clearance, low-contrast homepage text, undersized component tabs, and overlapping category tile labels. The last tile fix was verified in `qa/audit-phase2-tiles-375.png`.
 - Fixes were committed and pushed as `31c4115`, `3ea7c54`, `bc92fe4`, `9ed78da`, `3da7439`, `dda23d8`, `4673bd3` and `41e2475`. Lint, typecheck and build passed before each commit.
 - Phase 2 remains awaiting owner review. The performance threshold is still unmet. No merge, tag or Phase 3 work was performed in this audit.
+
+## Phase 2 owner acceptance
+
+- The owner approved Phase 2 on 2026-12-20. The local audit and its Lighthouse performance shortfall remain documented above.
+- Phase 3 marketplace UI is approved to begin after the Phase 2 merge and tag.
