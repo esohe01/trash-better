@@ -34,6 +34,18 @@ const materials = [
   { name: "Paper", slug: "paper", image: "/images/cat-paper-cardboard.webp" },
 ];
 
+function MaterialPill({ material, duplicate }: { material: (typeof materials)[number]; duplicate: boolean }) {
+  return <a className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined}>
+    <span className="home-v2-material-pill__icon">{material.image ? <MaterialPillImage src={material.image} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
+  </a>;
+}
+
+function MaterialPillImage({ src }: { src: string }) {
+  // These small local WebP thumbnails are already sized for the marquee.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={96} height={96} loading="lazy" decoding="async" />;
+}
+
 export default function Home() {
   return <>
     <main className="front-door homepage-v2">
@@ -171,18 +183,14 @@ export default function Home() {
         <div className="home-v2-materials-marquee__row" aria-label="Materials you can list">
           <div className="home-v2-materials-marquee__track">
             {[false, true].map((duplicate) => <div className="home-v2-materials-marquee__group" key={`row-one-${duplicate}`} aria-hidden={duplicate}>
-              {materials.map((material) => <Link prefetch={false} className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined} key={material.slug}>
-                <span className="home-v2-material-pill__icon">{material.image ? <Image src={material.image} alt="" width={96} height={96} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
-              </Link>)}
+              {materials.map((material) => <MaterialPill material={material} duplicate={duplicate} key={material.slug} />)}
             </div>)}
           </div>
         </div>
         <div className="home-v2-materials-marquee__row home-v2-materials-marquee__row--reverse" aria-label="More materials you can list">
           <div className="home-v2-materials-marquee__track">
             {[false, true].map((duplicate) => <div className="home-v2-materials-marquee__group" key={`row-two-${duplicate}`} aria-hidden={duplicate}>
-              {[...materials].reverse().map((material) => <Link prefetch={false} className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined} key={material.slug}>
-                <span className="home-v2-material-pill__icon">{material.image ? <Image src={material.image} alt="" width={96} height={96} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
-              </Link>)}
+              {[...materials].reverse().map((material) => <MaterialPill material={material} duplicate={duplicate} key={material.slug} />)}
             </div>)}
           </div>
         </div>
