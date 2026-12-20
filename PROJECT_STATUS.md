@@ -98,3 +98,19 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - The Vercel preview is not verified; owner will check it later.
 - The supplied project photos are present but are not used on the Phase 1 sample page.
 - Any Phase 2 exit criterion requiring the Vercel preview URL is deferred.
+
+## Phase 2 exit audit — 2026-12-20
+
+- Local production build and Playwright checks passed at 375, 768, 1280 and 1536px for `/` and `/dev/components`. Screenshots are in ignored `qa/audit-phase2-*`. Both fonts loaded, the footer is `#111713`, and no horizontal overflow, broken images or console errors were observed. All visible buttons measured at least 44px tall after the fixes.
+- The app header is present at 375 and 1280px. At 375px the five-item bottom bar has a raised Sell button and 88px content/footer clearance. At 1280px the mobile bar is hidden as specified by the responsive layout.
+- Keyboard checks passed for opening and closing the menu, returning focus, changing tabs with arrow keys, and opening an FAQ with Enter. Local destination routes returned 200 and unbuilt routes show Coming soon. External source availability was not verified. Title, description and Open Graph metadata are present.
+- Lighthouse mobile on the local production server scored **59 performance** and **100 accessibility**. Performance remains below the required 90. Lighthouse reported a slow test CPU, 15,050ms total blocking time and 1.7s LCP. The report is in `qa/lighthouse-phase2-final.json`. Scores can vary with the device.
+- The public homepage uses the approved HOMEPAGE_V2 marketing overrides for the mint background, sans headline, centered headings and pill buttons. These differ from literal STYLE.md §3/§10 rules; the app and component styles remain governed by STYLE.md.
+- Visual fixes included mobile header overflow and footer clearance, low-contrast homepage text, undersized component tabs, and overlapping category tile labels. The last tile fix was verified in `qa/audit-phase2-tiles-375.png`.
+- Fixes were committed and pushed as `31c4115`, `3ea7c54`, `bc92fe4`, `9ed78da`, `3da7439`, `dda23d8`, `4673bd3` and `41e2475`. Lint, typecheck and build passed before each commit.
+- Phase 2 remains awaiting owner review. The performance threshold is still unmet. No merge, tag or Phase 3 work was performed in this audit.
+
+## Phase 2 owner acceptance
+
+- The owner approved Phase 2 on 2026-12-20. The local audit and its Lighthouse performance shortfall remain documented above.
+- Phase 3 marketplace UI is approved to begin after the Phase 2 merge and tag.

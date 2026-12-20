@@ -34,6 +34,18 @@ const materials = [
   { name: "Paper", slug: "paper", image: "/images/cat-paper-cardboard.webp" },
 ];
 
+function MaterialPill({ material, duplicate }: { material: (typeof materials)[number]; duplicate: boolean }) {
+  return <a className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined}>
+    <span className="home-v2-material-pill__icon">{material.image ? <MaterialPillImage src={material.image} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
+  </a>;
+}
+
+function MaterialPillImage({ src }: { src: string }) {
+  // These small local WebP thumbnails are already sized for the marquee.
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={96} height={96} loading="lazy" decoding="async" />;
+}
+
 export default function Home() {
   return <>
     <main className="front-door homepage-v2">
@@ -51,7 +63,7 @@ export default function Home() {
             <article className="home-v2-listing home-v2-float">
               <span className="home-v2-float-shadow home-v2-float-shadow--listing" aria-hidden="true" />
               <Image src="/images/sample-3.webp" alt="Sample listing photo of PET bottles" width={640} height={480} sizes="200px" priority />
-              <h2>Clear plastic bottles</h2><p>25 kg · Lagos</p><a className="home-v2-listing__price-source" href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample price: Nairametrics">₦250 / kg</a><span>Sample</span>
+              <h2>Clear plastic bottles</h2><p>25 kg · Lagos</p><a className="home-v2-listing__price-source" href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="₦250 / kg, source: Nairametrics">₦250 / kg</a><span>Sample</span>
             </article>
             <div className="home-v2-frame__stub" aria-hidden="true" />
           </div>
@@ -72,7 +84,7 @@ export default function Home() {
         <PhoneFrame className="home-v2-phone home-v2-float" ariaLabel="Sample listing preview">
           <div className="home-v2-phone__bar"><strong>Listing details</strong><Heart size={18} aria-hidden="true" /></div>
           <Image src="/images/sample-2.webp" alt="Sample listing photo of baled cardboard" width={640} height={360} sizes="326px" priority />
-          <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample</span><h2>Baled cardboard</h2><div><strong>25 kg</strong><b><a href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="Source for this sample cardboard price: Nairametrics">₦250 / kg</a></b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
+          <div className="home-v2-phone__details"><span className="home-v2-phone__sample">Sample</span><h2>Baled cardboard</h2><div><strong>25 kg</strong><b><a href="https://nairametrics.com/2026/04/07/scavengers-earn-n400000-monthly-as-recycling-business-grows-in-nigeria/" target="_blank" rel="noreferrer" aria-label="₦250 / kg, source: Nairametrics">₦250 / kg</a></b></div><p>Ibadan, Oyo</p><span className="home-v2-phone__contact">Contact on WhatsApp</span></div>
         </PhoneFrame>
         <div className="home-v2-stats">
           <aside className="home-v2-stat home-v2-stat--left home-v2-float" aria-label="Published Nigeria waste estimate">
@@ -171,18 +183,14 @@ export default function Home() {
         <div className="home-v2-materials-marquee__row" aria-label="Materials you can list">
           <div className="home-v2-materials-marquee__track">
             {[false, true].map((duplicate) => <div className="home-v2-materials-marquee__group" key={`row-one-${duplicate}`} aria-hidden={duplicate}>
-              {materials.map((material) => <Link className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined} key={material.slug}>
-                <span className="home-v2-material-pill__icon">{material.image ? <Image src={material.image} alt="" width={96} height={96} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
-              </Link>)}
+              {materials.map((material) => <MaterialPill material={material} duplicate={duplicate} key={material.slug} />)}
             </div>)}
           </div>
         </div>
         <div className="home-v2-materials-marquee__row home-v2-materials-marquee__row--reverse" aria-label="More materials you can list">
           <div className="home-v2-materials-marquee__track">
             {[false, true].map((duplicate) => <div className="home-v2-materials-marquee__group" key={`row-two-${duplicate}`} aria-hidden={duplicate}>
-              {[...materials].reverse().map((material) => <Link className="home-v2-material-pill" href={`/marketplace?category=${material.slug}`} tabIndex={duplicate ? -1 : undefined} key={material.slug}>
-                <span className="home-v2-material-pill__icon">{material.image ? <Image src={material.image} alt="" width={96} height={96} /> : material.icon === "jerrycan" ? <Recycle size={24} aria-hidden="true" /> : <Boxes size={24} aria-hidden="true" />}</span><span>{material.name}</span>
-              </Link>)}
+              {[...materials].reverse().map((material) => <MaterialPill material={material} duplicate={duplicate} key={material.slug} />)}
             </div>)}
           </div>
         </div>

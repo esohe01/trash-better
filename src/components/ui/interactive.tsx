@@ -41,8 +41,13 @@ export function Chip({ children, selected = false, onRemove, onClick }: { childr
 }
 
 export function Tabs({ items, value, onChange, label }: { items: { value: string; label: string }[]; value: string; onChange: (value: string) => void; label: string }) {
-  const choose = (index: number) => onChange(items[(index + items.length) % items.length].value);
-  return <div className="ui-tabs" role="tablist" aria-label={label}>{items.map((item, index) => <button key={item.value} className="ui-tabs__tab" role="tab" id={`tab-${item.value}`} aria-selected={value === item.value} aria-controls={`panel-${item.value}`} tabIndex={value === item.value ? 0 : -1} onClick={() => onChange(item.value)} onKeyDown={(event) => { if (event.key === "ArrowRight") { event.preventDefault(); choose(index + 1); } if (event.key === "ArrowLeft") { event.preventDefault(); choose(index - 1); } }}>{item.label}</button>)}</div>;
+  return <div className="ui-tabs" role="tablist" aria-label={label}>{items.map((item, index) => <button key={item.value} className="ui-tabs__tab" role="tab" id={`tab-${item.value}`} aria-selected={value === item.value} aria-controls={`panel-${item.value}`} tabIndex={value === item.value ? 0 : -1} onClick={() => onChange(item.value)} onKeyDown={(event) => {
+    const next = event.key === "ArrowRight" ? (index + 1) % items.length : event.key === "ArrowLeft" ? (index + items.length - 1) % items.length : event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : null;
+    if (next === null) return;
+    event.preventDefault();
+    onChange(items[next].value);
+    event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("[role=tab]")[next]?.focus();
+  }}>{item.label}</button>)}</div>;
 }
 
 export function Skeleton({ className = "" }: { className?: string }) { return <span aria-hidden="true" className={`ui-skeleton ${className}`} />; }

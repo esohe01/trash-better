@@ -71,7 +71,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-copy h1 { display: grid; max-width: 900px; margin: 28px 0 0; color: var(--ink-hero); font-size: clamp(40px, 6vw, 80px); font-weight: 800; line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
 .home-v2-copy h1 span { display: block; }
 .home-v2-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
-.home-v2-free-note { margin: 12px 0 0; color: rgb(14 74 62 / 70%); font-size: 14px; line-height: 1.4; white-space: nowrap; }
+.home-v2-free-note { margin: 12px 0 0; color: var(--pine); font-size: 14px; line-height: 1.4; white-space: nowrap; }
 .home-v2-button { display: inline-flex; min-width: 190px; min-height: 60px; align-items: center; justify-content: center; gap: 10px; border: 1px solid transparent; border-radius: var(--r-pill); padding: 0 24px; font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out, transform 150ms ease-out; }
 .home-v2-button--primary { background: var(--pine); color: var(--white); }
 .home-v2-button--primary:hover { background: var(--pine-deep); transform: translateY(-1px); }
@@ -306,7 +306,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-how-steps { display: grid; gap: 24px; }
 .home-v2-step-card { display: flex; min-height: 62vh; flex-direction: column; align-items: flex-start; justify-content: center; border: 1px solid transparent; border-radius: 32px; padding: 40px; opacity: .45; transition: opacity 250ms ease, background-color 250ms ease; }
 .home-v2-step-card.is-active { background: var(--mint); opacity: 1; }
-.home-v2-step-card__number { color: var(--meadow); font-size: 56px; font-weight: 800; line-height: 1; }
+.home-v2-step-card__number { color: var(--forest); font-size: 56px; font-weight: 800; line-height: 1; }
 .home-v2-step-card h3 { margin: 20px 0 8px; color: var(--ink-hero); font-size: 28px; font-weight: 800; }
 .home-v2-step-card > p { max-width: 520px; margin: 0; color: rgb(10 34 24 / 80%); font-size: 18px; line-height: 1.6; }
 .home-v2-step-card__soon { margin-top: 20px; border-radius: var(--r-pill); padding: 8px 14px; background: var(--mint-tag); color: var(--pine); font-size: 13px; font-weight: 700; }
@@ -375,7 +375,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-signin-preview__list b,
 .home-v2-signin-preview__list small { display: block; }
 .home-v2-signin-preview__list b { font-size: 13px; }
-.home-v2-signin-preview__list small { margin-top: 4px; color: rgb(10 34 24 / 60%); font-size: 11px; }
+.home-v2-signin-preview__list small { margin-top: 4px; color: var(--slate); font-size: 11px; }
 .home-v2-signin-preview__list > div > strong { color: var(--pine); font-size: 22px; }
 .home-v2-signin-preview__private { display: grid; gap: 8px; filter: blur(6px); opacity: .7; }
 .home-v2-signin-preview__private span { border-radius: 12px; padding: 10px 12px; background: var(--surface); font-size: 12px; }
@@ -399,7 +399,7 @@ body:has(.homepage-v2) { background: var(--marketing-mint); color: var(--marketi
 .home-v2-faq__item button:focus-visible { outline: 3px solid var(--pine); outline-offset: 3px; }
 .home-v2-faq__answer { padding: 0 36px 20px 0; color: rgb(10 34 24 / 78%); font-size: 15px; line-height: 1.55; }
 .home-v2-faq__answer[hidden] { display: none; }
-.home-v2-faq__answer a { color: var(--pine); text-underline-offset: 3px; }
+.home-v2-faq__answer a { color: var(--pine); text-decoration: underline; text-underline-offset: 3px; }
 .home-v2-materials-marquee { overflow: hidden; padding: 96px 0; background: var(--white); }
 .home-v2-materials-marquee > h2 { margin: 0 20px 28px; color: var(--ink-hero); font-size: 18px; font-weight: 700; text-align: center; }
 .home-v2-materials-marquee__row { overflow: hidden; margin: 16px 0; mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
