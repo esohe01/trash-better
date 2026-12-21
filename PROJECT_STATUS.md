@@ -108,7 +108,7 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - The public homepage uses the approved HOMEPAGE_V2 marketing overrides for the mint background, sans headline, centered headings and pill buttons. These differ from literal STYLE.md §3/§10 rules; the app and component styles remain governed by STYLE.md.
 - Visual fixes included mobile header overflow and footer clearance, low-contrast homepage text, undersized component tabs, and overlapping category tile labels. The last tile fix was verified in `qa/audit-phase2-tiles-375.png`.
 - Fixes were committed and pushed as `31c4115`, `3ea7c54`, `bc92fe4`, `9ed78da`, `3da7439`, `dda23d8`, `4673bd3` and `41e2475`. Lint, typecheck and build passed before each commit.
-- Phase 2 remains awaiting owner review. The performance threshold is still unmet. No merge, tag or Phase 3 work was performed in this audit.
+- Phase 2 was accepted by the owner. The performance threshold remains below target as recorded above. Phase 2 is merged and tagged.
 
 ## Phase 2 owner acceptance
 
@@ -123,3 +123,4 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - Task 3 implemented: filters use a 280px desktop sidebar and a mobile bottom sheet; active filters are removable above results. Lint, typecheck, all 9 unit tests and build pass.
 - Task 4 implemented: `/marketplace/[id]` shows the sampled listing fields, swipeable sample gallery (or `MaterialPlaceholder` for scrap metal), Sample seller and disabled contact action. Wrapped the shared pathname-aware header in Suspense so the detail route builds. Lint, typecheck, all 9 unit tests and build pass.
 - Task 5 implemented: marketplace empty, listing-not-found empty, route-specific loading skeletons and a shared retryable marketplace error state are implemented. Lint, typecheck, all 9 unit tests and build pass.
+- Task 6 implemented: `/about`, `/how-it-works`, `/safety`, `/for-aggregators` and `/for-recyclers` use the standard app layout and approved marketplace rules. Missing aggregator and recycler images use `MaterialPlaceholder`. `PRODUCT_BRIEF.md` is absent, so no text from it was used. Lint, typecheck, all 9 unit tests and build pass.

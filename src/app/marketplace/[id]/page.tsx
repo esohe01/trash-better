@@ -2,16 +2,17 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ArrowLeft, Boxes, MapPin, MessageCircle, Recycle, UserRound } from "lucide-react";
 import { ListingGallery } from "@/components/marketplace/listing-gallery";
+import { SiteFooter } from "@/components/sections/site-footer";
 import { sampleListings } from "@/data/sample-listings";
 
 async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const listing = sampleListings.find((item) => item.id === id);
-  if (!listing) return <main className="listing-detail"><section className="listing-empty"><div className="marketplace-empty__icon" aria-hidden="true"><Boxes size={52} /></div><h1>Sample listing unavailable</h1><p>This listing is not part of the current sample set.</p><Link className="ui-button ui-button--primary" href="/marketplace">Browse sample materials</Link></section></main>;
+  if (!listing) return <><main className="listing-detail"><section className="listing-empty"><div className="marketplace-empty__icon" aria-hidden="true"><Boxes size={52} /></div><h1>Sample listing unavailable</h1><p>This listing is not part of the current sample set.</p><Link className="ui-button ui-button--primary" href="/marketplace">Browse sample materials</Link></section></main><SiteFooter /></>;
   const SellerIcon = listing.sellerType === "Aggregator" ? Boxes : listing.sellerType === "Recycler" ? Recycle : UserRound;
   const displayPrice = listing.priceType === "negotiable" ? "Negotiable" : `₦${listing.pricePerUnit?.toLocaleString("en-NG")} / ${listing.unit}`;
 
-  return <main className="listing-detail">
+  return <><main className="listing-detail">
     <Link className="listing-detail__back" href="/marketplace"><ArrowLeft size={18} aria-hidden="true" />Back to sample listings</Link>
     <div className="listing-detail__layout">
       <ListingGallery title={listing.title} category={listing.category} missing={listing.category === "Scrap metal"} />
@@ -30,9 +31,9 @@ async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
         <p className="listing-detail__safety" id="safety-note">Agree on price, material quality and handover details before making arrangements. <Link href="/safety">Read the safety guidance</Link>.</p>
       </article>
     </div>
-  </main>;
+  </main><SiteFooter /></>;
 }
 
 export default function ListingPage({ params }: { params: Promise<{ id: string }> }) {
-  return <Suspense fallback={<main className="listing-detail"><div className="listing-detail-loading" role="status">Loading sample listing…</div></main>}><ListingDetail params={params} /></Suspense>;
+  return <Suspense fallback={<><main className="listing-detail"><div className="listing-detail-loading" role="status">Loading sample listing…</div></main><SiteFooter /></>}><ListingDetail params={params} /></Suspense>;
 }

@@ -415,6 +415,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .marketplace-loading-back { display: block; width: 170px; height: 44px; border-radius: var(--r-sm); }
 .marketplace-error { display: grid; min-height: 520px; justify-items: center; align-content: center; text-align: center; }
 .marketplace-error h1 { font-family: var(--font-display-source), Georgia, serif; font-size: 44px; font-weight: 400; }
+.standard-info-page { width: min(100% - 40px, 920px); margin-inline: auto; padding-block: 64px 96px; color: var(--ink); }
+.standard-info-page__eyebrow { margin: 0 0 12px; color: var(--forest); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
+.standard-info-page h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 56px; font-weight: 400; line-height: 1.05; }
+.standard-info-page__intro { max-width: 68ch; margin: 16px 0 0; color: var(--slate); font-size: 19px; line-height: 1.6; }
+.standard-info-page__image { width: min(100%, 480px); overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); margin-top: 36px; }
+.standard-info-page__image .ui-material-placeholder { min-height: 0; }
+.standard-info-page__sections { display: grid; gap: 24px; margin-top: 40px; }
+.standard-info-page__sections section { border-top: 1px solid var(--border); padding-top: 20px; }
+.standard-info-page__sections h2 { margin: 0; font-size: 22px; }
+.standard-info-page__sections p { max-width: 70ch; margin: 8px 0 0; color: var(--slate); font-size: 16px; line-height: 1.65; }
+.standard-info-page__browse { display: inline-flex; min-height: 48px; align-items: center; gap: 8px; border-radius: var(--r-sm); margin-top: 40px; padding-inline: 20px; background: var(--forest); color: var(--white); font-size: 14px; font-weight: 600; text-decoration: none; }
 .marketplace-results-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
 .marketplace-results-heading h2 { margin: 0; font-size: 24px; }
 .marketplace-results-heading p { margin: 0; color: var(--slate); font-size: 14px; }
@@ -423,6 +434,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .marketplace-pagination .ui-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; border-radius: var(--r-sm); padding-inline: 20px; text-decoration: none; }
 @media (max-width: 1279px) { .marketplace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
+  .standard-info-page { width: min(100% - 32px, 920px); padding-block: 40px 64px; }
+  .standard-info-page h1 { font-size: 42px; }
+  .standard-info-page__intro { font-size: 17px; }
   .marketplace-page { width: min(100% - 32px, var(--container)); padding-block: 32px 64px; }
   .marketplace-heading h1 { font-size: 38px; }
   .marketplace-layout { display: block; }

@@ -5,6 +5,7 @@ import { ListingCard } from "@/components/ui";
 import { sampleListings, type ListingUnit } from "@/data/sample-listings";
 import { filterListings, type ListingSort } from "@/lib/filter-listings";
 import { MarketplaceActiveFilters, MarketplaceFilters, type MarketplaceFilterValues } from "@/components/marketplace/marketplace-filters";
+import { SiteFooter } from "@/components/sections/site-footer";
 
 const pageSize = 12;
 
@@ -49,7 +50,7 @@ async function MarketplaceActiveFilterBar({ searchParams }: { searchParams: Sear
 }
 
 export default function MarketplacePage({ searchParams }: { searchParams: SearchParams }) {
-  return <main className="marketplace-page">
+  return <><main className="marketplace-page">
     <header className="marketplace-heading">
       <p className="marketplace-eyebrow">Browse sample listings</p>
       <h1>Find materials to give a better destination.</h1>
@@ -61,5 +62,5 @@ export default function MarketplacePage({ searchParams }: { searchParams: Search
         <section className="marketplace-content" aria-label="Marketplace results"><MarketplaceActiveFilterBar searchParams={searchParams} /><MarketplaceResults searchParams={searchParams} /></section>
       </div>
     </Suspense>
-  </main>;
+  </main><SiteFooter /></>;
 }
