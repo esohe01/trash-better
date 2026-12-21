@@ -362,6 +362,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .marketplace-eyebrow { margin: 0 0 8px; color: var(--forest); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .marketplace-heading h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 48px; font-weight: 400; line-height: 1.05; }
 .marketplace-heading > p:last-child { margin: 12px 0 0; color: var(--slate); font-size: 16px; line-height: 1.6; }
+.marketplace-category-strip { display: flex; overflow-x: auto; gap: 12px; margin-block: 32px 40px; padding: 2px 0 12px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.marketplace-category-strip .ui-category-tile { width: 168px; min-width: 168px; height: 112px; min-height: 112px; flex: 0 0 168px; scroll-snap-align: start; }
+.marketplace-category-strip .ui-category-tile:not(.ui-category-tile--missing) .ui-category-tile__title { max-width: calc(100% - 36px); padding: 12px; font-size: 14px; }
+.marketplace-category-strip .ui-category-tile__arrow { right: 8px; bottom: 8px; width: 32px; height: 32px; }
+.marketplace-category-strip .ui-category-tile--missing .ui-material-placeholder__icon { width: 36px; height: 36px; }
+.marketplace-category-strip .ui-category-tile--missing .ui-material-placeholder small { top: 8px; left: 8px; font-size: 10px; }
+.marketplace-category-strip .ui-category-tile--missing .ui-category-tile__title { max-width: 100%; padding: 8px; font-size: 13px; }
 .marketplace-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 32px; }
 .marketplace-sidebar, .marketplace-content { min-width: 0; }
 .marketplace-filter-trigger { display: none; }
@@ -439,6 +446,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .standard-info-page__intro { font-size: 17px; }
   .marketplace-page { width: min(100% - 32px, var(--container)); padding-block: 32px 64px; }
   .marketplace-heading h1 { font-size: 38px; }
+  .marketplace-category-strip { margin-block: 24px 28px; }
   .marketplace-layout { display: block; }
   .marketplace-filter-trigger { display: inline-flex; min-height: 48px; align-items: center; margin: 0 0 16px; }
   .marketplace-filter-backdrop { position: fixed; inset: 0; display: none; padding: 0; background: rgba(0,0,0,.48); }
