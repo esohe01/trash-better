@@ -3,12 +3,11 @@ import { Suspense } from "react";
 import { ArrowLeft, Boxes, MapPin, MessageCircle, Recycle, UserRound } from "lucide-react";
 import { ListingGallery } from "@/components/marketplace/listing-gallery";
 import { sampleListings } from "@/data/sample-listings";
-import { notFound } from "next/navigation";
 
 async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const listing = sampleListings.find((item) => item.id === id);
-  if (!listing) notFound();
+  if (!listing) return <main className="listing-detail"><section className="listing-empty"><div className="marketplace-empty__icon" aria-hidden="true"><Boxes size={52} /></div><h1>Sample listing unavailable</h1><p>This listing is not part of the current sample set.</p><Link className="ui-button ui-button--primary" href="/marketplace">Browse sample materials</Link></section></main>;
   const SellerIcon = listing.sellerType === "Aggregator" ? Boxes : listing.sellerType === "Recycler" ? Recycle : UserRound;
   const displayPrice = listing.priceType === "negotiable" ? "Negotiable" : `₦${listing.pricePerUnit?.toLocaleString("en-NG")} / ${listing.unit}`;
 
