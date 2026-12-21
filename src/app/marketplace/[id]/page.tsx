@@ -1,0 +1,39 @@
+import Link from "next/link";
+import { Suspense } from "react";
+import { ArrowLeft, Boxes, MapPin, MessageCircle, Recycle, UserRound } from "lucide-react";
+import { ListingGallery } from "@/components/marketplace/listing-gallery";
+import { sampleListings } from "@/data/sample-listings";
+import { notFound } from "next/navigation";
+
+async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const listing = sampleListings.find((item) => item.id === id);
+  if (!listing) notFound();
+  const SellerIcon = listing.sellerType === "Aggregator" ? Boxes : listing.sellerType === "Recycler" ? Recycle : UserRound;
+  const displayPrice = listing.priceType === "negotiable" ? "Negotiable" : `₦${listing.pricePerUnit?.toLocaleString("en-NG")} / ${listing.unit}`;
+
+  return <main className="listing-detail">
+    <Link className="listing-detail__back" href="/marketplace"><ArrowLeft size={18} aria-hidden="true" />Back to sample listings</Link>
+    <div className="listing-detail__layout">
+      <ListingGallery title={listing.title} category={listing.category} missing={listing.category === "Scrap metal"} />
+      <article className="listing-detail__information">
+        <p className="marketplace-eyebrow">{listing.category}</p>
+        <div className="listing-detail__title-row"><h1>{listing.title}</h1><span className="ui-badge ui-badge--sample">Sample</span></div>
+        <p className="listing-detail__sample-note">Demonstration listing</p>
+        <div className="listing-detail__facts">
+          <div><span>Sample quantity</span><strong>{listing.quantity} {listing.unit}</strong></div>
+          <div><span>Sample asking price</span><strong>{displayPrice}</strong></div>
+          <div><span>Location</span><strong><MapPin size={17} aria-hidden="true" />{listing.city}, {listing.state}</strong></div>
+        </div>
+        <section className="listing-detail__description"><h2>About this material</h2><p>{listing.description}</p></section>
+        <section className="listing-seller"><div className="listing-seller__icon"><SellerIcon size={22} aria-hidden="true" /></div><div><p>Sample seller</p><strong>{listing.sellerType}</strong><span>{listing.city}, {listing.state}</span></div><span className="ui-badge">Sample seller</span></section>
+        <div className="listing-detail__contact"><button className="ui-button ui-button--primary" type="button" disabled aria-describedby="contact-sign-in-note"><MessageCircle size={18} aria-hidden="true" />Contact seller</button><p id="contact-sign-in-note">Sign in to contact sellers</p></div>
+        <p className="listing-detail__safety" id="safety-note">Agree on price, material quality and handover details before making arrangements. <Link href="/safety">Read the safety guidance</Link>.</p>
+      </article>
+    </div>
+  </main>;
+}
+
+export default function ListingPage({ params }: { params: Promise<{ id: string }> }) {
+  return <Suspense fallback={<main className="listing-detail"><div className="listing-detail-loading" role="status">Loading sample listing…</div></main>}><ListingDetail params={params} /></Suspense>;
+}
