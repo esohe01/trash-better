@@ -26,8 +26,8 @@ async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
           <div><span>Location</span><strong><MapPin size={17} aria-hidden="true" />{listing.city}, {listing.state}</strong></div>
         </div>
         <section className="listing-detail__description"><h2>About this material</h2><p>{listing.description}</p></section>
-        <section className="listing-seller"><div className="listing-seller__icon"><SellerIcon size={22} aria-hidden="true" /></div><div><p>Sample seller</p><strong>{listing.sellerType}</strong><span>{listing.city}, {listing.state}</span></div><span className="ui-badge">Sample seller</span></section>
-        <div className="listing-detail__contact"><button className="ui-button ui-button--primary" type="button" disabled aria-describedby="contact-sign-in-note"><MessageCircle size={18} aria-hidden="true" />Contact seller</button><p id="contact-sign-in-note">Sign in to contact sellers</p></div>
+        <section className="listing-seller"><div className="listing-seller__icon"><SellerIcon size={22} aria-hidden="true" /></div><div><p>{listing.sellerName}</p><strong>{listing.sellerType}</strong><span>{listing.city}, {listing.state}</span></div></section>
+        <div className="listing-detail__contact"><button className="ui-button ui-button--primary" type="button" disabled aria-describedby="contact-sign-in-note"><MessageCircle size={18} aria-hidden="true" />Contact on WhatsApp</button><p id="contact-sign-in-note">Sign in to contact sellers</p></div>
         <p className="listing-detail__safety" id="safety-note">Agree on price, material quality and handover details before making arrangements. <Link href="/safety">Read the safety guidance</Link>.</p>
       </article>
     </div>
