@@ -360,7 +360,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .marketplace-page { width: min(100% - 40px, var(--container)); margin-inline: auto; padding-block: 48px 80px; }
 .marketplace-heading { max-width: 760px; }
 .marketplace-eyebrow { margin: 0 0 8px; color: var(--forest); font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-.marketplace-heading h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 48px; font-weight: 400; line-height: 1.05; }
+.marketplace-heading h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.02; letter-spacing: -.015em; }
 .marketplace-heading > p:last-child { margin: 12px 0 0; color: var(--slate); font-size: 16px; line-height: 1.6; }
 .marketplace-category-strip { display: flex; overflow-x: auto; gap: 12px; margin-block: 32px 40px; padding: 2px 0 12px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .marketplace-category-strip .ui-category-tile { width: 168px; min-width: 168px; height: 112px; min-height: 112px; flex: 0 0 168px; scroll-snap-align: start; }
@@ -420,11 +420,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .marketplace-loading-facts { display: grid; gap: 8px; margin: 20px 0; }
 .marketplace-loading-facts span { height: 52px; border-radius: var(--r-sm); }
 .marketplace-loading-back { display: block; width: 170px; height: 44px; border-radius: var(--r-sm); }
-.marketplace-error { display: grid; min-height: 520px; justify-items: center; align-content: center; text-align: center; }
-.marketplace-error h1 { font-family: var(--font-display-source), Georgia, serif; font-size: 44px; font-weight: 400; }
+.marketplace-error { display: grid; min-height: 400px; justify-items: center; align-content: center; border: 1px solid var(--danger); border-radius: var(--r-md); margin-block: 32px 80px; padding: 16px; text-align: center; }
+.marketplace-error__icon { background: var(--surface); color: var(--danger); }
+.marketplace-error h1 { font-family: var(--font-display-source), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.02; }
 .standard-info-page { width: min(100% - 40px, 920px); margin-inline: auto; padding-block: 64px 96px; color: var(--ink); }
 .standard-info-page__eyebrow { margin: 0 0 12px; color: var(--forest); font-size: 13px; font-weight: 600; letter-spacing: .06em; }
-.standard-info-page h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 56px; font-weight: 400; line-height: 1.05; }
+.standard-info-page h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.02; letter-spacing: -.015em; }
 .standard-info-page__intro { max-width: 68ch; margin: 16px 0 0; color: var(--slate); font-size: 19px; line-height: 1.6; }
 .standard-info-page__image { width: min(100%, 480px); overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); margin-top: 36px; }
 .standard-info-page__image .ui-material-placeholder { min-height: 0; }
@@ -442,10 +443,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (max-width: 1279px) { .marketplace-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 767px) {
   .standard-info-page { width: min(100% - 32px, 920px); padding-block: 40px 64px; }
-  .standard-info-page h1 { font-size: 42px; }
   .standard-info-page__intro { font-size: 17px; }
   .marketplace-page { width: min(100% - 32px, var(--container)); padding-block: 32px 64px; }
-  .marketplace-heading h1 { font-size: 38px; }
   .marketplace-category-strip { margin-block: 24px 28px; }
   .marketplace-layout { display: block; }
   .marketplace-filter-trigger { display: inline-flex; min-height: 48px; align-items: center; margin: 0 0 16px; }
@@ -463,7 +462,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .marketplace-loading-layout > aside { display: none; }
   .marketplace-loading-layout .marketplace-grid { grid-template-columns: 1fr; }
   .marketplace-loading-image.listing-loading-image { aspect-ratio: 4 / 3; }
-  .marketplace-error h1 { font-size: 36px; }
 }
 .listing-detail { width: min(100% - 40px, var(--container)); margin-inline: auto; padding-block: 32px 80px; }
 .listing-detail__back { display: inline-flex; min-height: 44px; align-items: center; gap: 8px; color: var(--forest); font-size: 14px; font-weight: 600; text-decoration: none; }
@@ -479,7 +477,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .listing-gallery__note { margin: 12px 0 0; color: var(--slate); font-size: 13px; }
 .listing-detail__information { min-width: 0; }
 .listing-detail__title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-.listing-detail__title-row h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 48px; font-weight: 400; line-height: 1.05; }
+.listing-detail__title-row h1 { margin: 0; font-family: var(--font-display-source), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.02; letter-spacing: -.015em; }
 .listing-detail__title-row .ui-badge { flex: 0 0 auto; }
 .listing-detail__sample-note { margin: 10px 0 24px; color: var(--muted); font-size: 13px; }
 .listing-detail__facts { display: grid; gap: 0; border: 1px solid var(--border); border-radius: var(--r-md); padding: 0 16px; }
@@ -509,8 +507,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .listing-detail { width: min(100% - 32px, var(--container)); padding-block: 16px 64px; }
   .listing-detail__layout { display: flex; align-items: stretch; flex-direction: column; gap: 24px; margin-top: 12px; }
   .listing-gallery { width: 100%; }
-  .listing-detail__title-row h1 { font-size: 38px; }
   .listing-detail__facts > div { grid-template-columns: 1fr 1fr; }
   .listing-seller { flex-wrap: wrap; }
   .listing-seller > span { margin-left: 56px; }
+}
+@media (min-width: 1024px) {
+  .marketplace-heading h1, .listing-detail__title-row h1, .standard-info-page h1, .marketplace-error h1 { font-size: 56px; }
 }

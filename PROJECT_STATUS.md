@@ -127,3 +127,4 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - Task 7 implemented: added a seven-category horizontal strip with `cat-*` photos, a scrap-metal placeholder, and pagination that preserves active URL filters. Lint, typecheck, all 9 unit tests and build pass.
 - Final browser QA found and fixed a mobile detail gallery width collapse and mismatched sample imagery. Listings without a matching sample photo show `MaterialPlaceholder`; gallery reference images are labelled. Lint, typecheck, all 9 unit tests and build pass after the fix.
 - The detail contact action explicitly names WhatsApp and remains disabled with “Sign in to contact sellers.” The seller block displays the sample seller label once.
+- Browser flow checks passed for applying and reloading combined filters, removing a filter, all 28 Sample badges, and a missing-image detail. Page headings now follow the app type sizes and the error panel uses the specified danger border.
