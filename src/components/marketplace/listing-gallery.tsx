@@ -4,23 +4,22 @@ import Image from "next/image";
 import { useState, type TouchEvent } from "react";
 import { MaterialPlaceholder } from "@/components/ui";
 
-const samplePhotos = ["/images/sample-1.webp", "/images/sample-2.webp", "/images/sample-3.webp", "/images/sample-4.webp"];
-
-export function ListingGallery({ title, category, missing = false }: { title: string; category: string; missing?: boolean }) {
+export function ListingGallery({ title, category, primaryImage, referenceImage }: { title: string; category: string; primaryImage?: string; referenceImage?: string }) {
   const [active, setActive] = useState(0);
   const [touchStart, setTouchStart] = useState<number | null>(null);
+  const photos = primaryImage ? [primaryImage, referenceImage].filter((photo): photo is string => Boolean(photo)) : [];
   function onTouchEnd(event: TouchEvent<HTMLDivElement>) {
-    if (touchStart === null || missing) return;
+    if (touchStart === null || photos.length < 2) return;
     const distance = event.changedTouches[0].clientX - touchStart;
-    if (Math.abs(distance) > 40) setActive((current) => (current + (distance < 0 ? 1 : samplePhotos.length - 1)) % samplePhotos.length);
+    if (Math.abs(distance) > 40) setActive((current) => (current + (distance < 0 ? 1 : photos.length - 1)) % photos.length);
     setTouchStart(null);
   }
 
   return <div className="listing-gallery">
     <div className="listing-gallery__main" onTouchStart={(event) => setTouchStart(event.touches[0].clientX)} onTouchEnd={onTouchEnd}>
-      {missing ? <MaterialPlaceholder label={category} /> : <Image src={samplePhotos[active]} alt={`${title} sample photo ${active + 1}`} fill priority sizes="(max-width: 767px) 100vw, 58vw" />}
-      <span className="listing-gallery__sample">Sample photo</span>
+      {photos.length ? <Image src={photos[active]} alt={`${title} sample photo ${active + 1}`} fill priority sizes="(max-width: 767px) 100vw, 58vw" /> : <MaterialPlaceholder label={category} />}
+      {photos.length ? <span className="listing-gallery__sample">{active === 0 ? "Sample photo" : "Category reference"}</span> : null}
     </div>
-    {!missing ? <div className="listing-gallery__thumbs" aria-label="Listing sample photos">{samplePhotos.map((photo, index) => <button key={photo} type="button" aria-label={`Show sample photo ${index + 1}`} aria-pressed={active === index} onClick={() => setActive(index)}><Image src={photo} alt="" fill sizes="96px" /></button>)}</div> : <p className="listing-gallery__note">A listing photo was not supplied for this material.</p>}
+    {photos.length ? <div className="listing-gallery__thumbs" aria-label="Listing sample photos">{photos.map((photo, index) => <button key={photo} type="button" aria-label={index === 0 ? "Show sample listing photo" : "Show category reference photo"} aria-pressed={active === index} onClick={() => setActive(index)}><Image src={photo} alt="" fill sizes="96px" /></button>)}</div> : <p className="listing-gallery__note">A listing photo was not supplied for this material.</p>}
   </div>;
 }

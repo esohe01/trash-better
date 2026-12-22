@@ -2,22 +2,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SearchX } from "lucide-react";
 import { ListingCard } from "@/components/ui";
-import { listingCategories, sampleListings, type ListingCategory, type ListingUnit } from "@/data/sample-listings";
+import { categoryReferenceImages, listingCategories, sampleListings, type ListingUnit } from "@/data/sample-listings";
 import { filterListings, type ListingSort } from "@/lib/filter-listings";
 import { CategoryTile } from "@/components/ui";
 import { MarketplaceActiveFilters, MarketplaceFilters, type MarketplaceFilterValues } from "@/components/marketplace/marketplace-filters";
 import { SiteFooter } from "@/components/sections/site-footer";
 
 const pageSize = 12;
-const categoryImages: Record<ListingCategory, string | undefined> = {
-  "Plastic bottles": "/images/cat-plastic-bottles.webp",
-  "Aluminium cans": "/images/cat-aluminium-cans.webp",
-  "Paper & cardboard": "/images/cat-paper-cardboard.webp",
-  "Glass bottles": "/images/cat-glass-bottles.webp",
-  "Plastic containers": "/images/cat-plastic-containers.webp",
-  "Tin cans": "/images/cat-tin-cans.webp",
-  "Scrap metal": undefined,
-};
 
 type SearchParams = Promise<{ page?: string; category?: string | string[]; state?: string; priceType?: "fixed" | "negotiable"; minQuantity?: string; minUnit?: string; q?: string; sort?: ListingSort }>;
 
@@ -78,7 +69,7 @@ export default function MarketplacePage({ searchParams }: { searchParams: Search
       <h1>Find materials to give a better destination.</h1>
       <p>Compare sample materials, quantities and asking prices. Contact the seller to discuss details.</p>
     </header>
-    <section className="marketplace-category-strip" aria-label="Browse by material category">{listingCategories.map((category) => <CategoryTile key={category} title={category} image={categoryImages[category]} missing={!categoryImages[category]} href={`/marketplace?category=${encodeURIComponent(category)}`} />)}</section>
+    <section className="marketplace-category-strip" aria-label="Browse by material category">{listingCategories.map((category) => <CategoryTile key={category} title={category} image={categoryReferenceImages[category]} missing={!categoryReferenceImages[category]} href={`/marketplace?category=${encodeURIComponent(category)}`} />)}</section>
     <Suspense fallback={<div className="marketplace-results-loading" role="status">Loading filters and sample listings…</div>}>
       <div className="marketplace-layout">
         <MarketplaceControls searchParams={searchParams} />

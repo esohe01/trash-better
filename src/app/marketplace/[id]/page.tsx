@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { ArrowLeft, Boxes, MapPin, MessageCircle, Recycle, UserRound } from "lucide-react";
 import { ListingGallery } from "@/components/marketplace/listing-gallery";
 import { SiteFooter } from "@/components/sections/site-footer";
-import { sampleListings } from "@/data/sample-listings";
+import { categoryReferenceImages, sampleListings } from "@/data/sample-listings";
 
 async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -15,7 +15,7 @@ async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   return <><main className="listing-detail">
     <Link className="listing-detail__back" href="/marketplace"><ArrowLeft size={18} aria-hidden="true" />Back to sample listings</Link>
     <div className="listing-detail__layout">
-      <ListingGallery title={listing.title} category={listing.category} missing={listing.category === "Scrap metal"} />
+      <ListingGallery key={listing.id} title={listing.title} category={listing.category} primaryImage={listing.image} referenceImage={categoryReferenceImages[listing.category]} />
       <article className="listing-detail__information">
         <p className="marketplace-eyebrow">{listing.category}</p>
         <div className="listing-detail__title-row"><h1>{listing.title}</h1><span className="ui-badge ui-badge--sample">Sample</span></div>

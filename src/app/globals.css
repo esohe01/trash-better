@@ -472,8 +472,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .listing-gallery__main { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: var(--surface); }
 .listing-gallery__main > img { object-fit: cover; }
 .listing-gallery__sample { position: absolute; top: 16px; left: 16px; z-index: 2; display: inline-flex; min-height: 24px; align-items: center; border-radius: var(--r-pill); padding-inline: 10px; background: var(--ink); color: var(--white); font-size: 12px; font-weight: 600; }
-.listing-gallery__thumbs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
-.listing-gallery__thumbs button { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border: 2px solid transparent; border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }
+.listing-gallery__thumbs { display: grid; grid-template-columns: repeat(2, minmax(0, 96px)); gap: 12px; margin-top: 12px; }
+.listing-gallery__thumbs button { position: relative; width: 100%; min-height: 56px; overflow: hidden; aspect-ratio: 4 / 3; border: 2px solid transparent; border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }
 .listing-gallery__thumbs button[aria-pressed="true"] { border-color: var(--forest); }
 .listing-gallery__thumbs img { object-fit: cover; }
 .listing-gallery__note { margin: 12px 0 0; color: var(--slate); font-size: 13px; }
@@ -507,7 +507,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 @media (min-width: 1024px) { .site-header-suspense { height: 72px; } }
 @media (max-width: 767px) {
   .listing-detail { width: min(100% - 32px, var(--container)); padding-block: 16px 64px; }
-  .listing-detail__layout { display: flex; flex-direction: column; gap: 24px; margin-top: 12px; }
+  .listing-detail__layout { display: flex; align-items: stretch; flex-direction: column; gap: 24px; margin-top: 12px; }
+  .listing-gallery { width: 100%; }
   .listing-detail__title-row h1 { font-size: 38px; }
   .listing-detail__facts > div { grid-template-columns: 1fr 1fr; }
   .listing-seller { flex-wrap: wrap; }
