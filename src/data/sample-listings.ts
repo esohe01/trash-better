@@ -102,7 +102,7 @@ export const sampleListings: SampleListing[] = [
   listing(8, "Washed PET bottle flakes", "Plastic bottles", 500, "kg", "negotiable", undefined, "Kaduna", "Kaduna", "Aggregator", "/images/sample-pet-bottles-cage.webp", "Plastic bottles stacked in a wire cage", "center 40%"),
   listing(9, "Aluminium drink cans", "Aluminium cans", 75, "kg", "fixed", 900, "Ondo", "Akure", "Individual"),
   listing(10, "Flattened paper cartons", "Paper & cardboard", 1, "tonne", "negotiable", undefined, "Delta", "Asaba", "Recycler"),
-  listing(11, "Reusable glass bottles", "Glass bottles", 240, "piece", "fixed", 150, "Plateau", "Jos", "Individual"),
+  listing(11, "Reusable glass bottles", "Glass bottles", 240, "piece", "fixed", 150, "Plateau", "Jos", "Individual", "/images/sample-glass-bottles-reusable.webp", "Glass jars and bottles in clear plastic boxes", "center 65%"),
   listing(12, "Clean water jugs", "Plastic containers", 40, "bag", "negotiable", undefined, "Anambra", "Awka", "Aggregator"),
   listing(13, "Mixed steel food tins", "Tin cans", 140, "kg", "fixed", 350, "Osun", "Osogbo", "Individual"),
   listing(14, "Sorted copper offcuts", "Scrap metal", 60, "kg", "negotiable", undefined, "Kwara", "Ilorin", "Recycler"),
