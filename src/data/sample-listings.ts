@@ -30,6 +30,8 @@ export type SampleListing = {
   sellerName: "Sample seller";
   sellerType: SellerType;
   image?: string;
+  imageAlt?: string;
+  imageObjectPosition?: string;
   createdAt: string;
   isSample: true;
 };
@@ -63,8 +65,11 @@ function listing(
   state: string,
   city: string,
   sellerType: SellerType,
+  imageOverride?: string,
+  imageAlt?: string,
+  imageObjectPosition?: string,
 ): SampleListing {
-  const image = sampleImageByCategory[category];
+  const image = imageOverride ?? sampleImageByCategory[category];
   return {
     id: `sample-${String(index).padStart(2, "0")}`,
     title,
@@ -79,6 +84,8 @@ function listing(
     sellerName: "Sample seller",
     sellerType,
     ...(image ? { image } : {}),
+    ...(imageAlt ? { imageAlt } : {}),
+    ...(imageObjectPosition ? { imageObjectPosition } : {}),
     createdAt: new Date(Date.UTC(2026, 11, 20 - index)).toISOString(),
     isSample: true,
   };
@@ -88,11 +95,11 @@ export const sampleListings: SampleListing[] = [
   listing(1, "Clear PET bottles", "Plastic bottles", 250, "kg", "fixed", 250, "Lagos", "Ikeja", "Individual"),
   listing(2, "Pressed aluminium cans", "Aluminium cans", 180, "kg", "negotiable", undefined, "Oyo", "Ibadan", "Aggregator"),
   listing(3, "Sorted cardboard bundles", "Paper & cardboard", 35, "bundle", "fixed", 5000, "Abuja Federal Capital Territory", "Garki", "Individual"),
-  listing(4, "Mixed glass bottles", "Glass bottles", 12, "bag", "negotiable", undefined, "Rivers", "Port Harcourt", "Recycler"),
+  listing(4, "Mixed glass bottles", "Glass bottles", 12, "bag", "negotiable", undefined, "Rivers", "Port Harcourt", "Recycler", "/images/sample-glass-bottles-mixed.webp", "Mixed glass bottles in a bin", "center"),
   listing(5, "HDPE containers", "Plastic containers", 90, "kg", "fixed", 300, "Kano", "Kano", "Individual"),
   listing(6, "Sorted tin cans", "Tin cans", 8, "bundle", "negotiable", undefined, "Enugu", "Enugu", "Aggregator"),
-  listing(7, "Mixed scrap metal", "Scrap metal", 2, "tonne", "fixed", 180000, "Ogun", "Abeokuta", "Recycler"),
-  listing(8, "Washed PET bottle flakes", "Plastic bottles", 500, "kg", "negotiable", undefined, "Kaduna", "Kaduna", "Aggregator"),
+  listing(7, "Mixed scrap metal", "Scrap metal", 2, "tonne", "fixed", 180000, "Ogun", "Abeokuta", "Recycler", "/images/sample-scrap-metal-mixed.webp", "Pile of mixed scrap metal", "center"),
+  listing(8, "Washed PET bottle flakes", "Plastic bottles", 500, "kg", "negotiable", undefined, "Kaduna", "Kaduna", "Aggregator", "/images/sample-pet-bottles-cage.webp", "Plastic bottles stacked in a wire cage", "center 40%"),
   listing(9, "Aluminium drink cans", "Aluminium cans", 75, "kg", "fixed", 900, "Ondo", "Akure", "Individual"),
   listing(10, "Flattened paper cartons", "Paper & cardboard", 1, "tonne", "negotiable", undefined, "Delta", "Asaba", "Recycler"),
   listing(11, "Reusable glass bottles", "Glass bottles", 240, "piece", "fixed", 150, "Plateau", "Jos", "Individual"),

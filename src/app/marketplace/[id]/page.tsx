@@ -15,7 +15,7 @@ async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   return <><main className="listing-detail">
     <Link className="listing-detail__back" href="/marketplace"><ArrowLeft size={18} aria-hidden="true" />Back to sample listings</Link>
     <div className="listing-detail__layout">
-      <ListingGallery key={listing.id} title={listing.title} category={listing.category} primaryImage={listing.image} referenceImage={categoryReferenceImages[listing.category]} />
+      <ListingGallery key={listing.id} title={listing.title} category={listing.category} primaryImage={listing.image} primaryImageAlt={listing.imageAlt} primaryImageObjectPosition={listing.imageObjectPosition} referenceImage={categoryReferenceImages[listing.category]} />
       <article className="listing-detail__information">
         <p className="marketplace-eyebrow">{listing.category}</p>
         <div className="listing-detail__title-row"><h1>{listing.title}</h1><span className="ui-badge ui-badge--sample">Sample</span></div>
