@@ -12,6 +12,8 @@
     "qa:shots": "node scripts/qa-shots.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "lucide-react": "1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",

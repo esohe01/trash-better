@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import type { ReactNode } from "react";
-import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SiteHeader } from "@/components/sections/site-header";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
+const instrumentSerif = localFont({
+  src: [
+    {
+      path: "../fonts/instrument-serif-latin-400-normal.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../fonts/instrument-serif-latin-400-italic.woff2",
+      weight: "400",
+      style: "italic",
+    },
+  ],
   variable: "--font-display-source",
-  subsets: ["latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const plusJakartaSans = localFont({
+  src: "../fonts/plus-jakarta-sans-latin-wght-normal.woff2",
   variable: "--font-ui-source",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "400 800",
   display: "swap",
 });
 
@@ -37,7 +47,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={`${instrumentSerif.variable} ${plusJakartaSans.variable}`}>
-      <body><SiteHeader />{children}</body>
+      <body><Suspense fallback={<div className="site-header-suspense" aria-hidden="true" />}><SiteHeader /></Suspense>{children}</body>
     </html>
   );
 }
