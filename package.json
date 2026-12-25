@@ -9,6 +9,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "db:seed": "tsx scripts/db-seed.ts",
     "qa:shots": "node scripts/qa-shots.mjs"
   },
   "dependencies": {
@@ -32,6 +33,7 @@
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^4.1.12"
   }
