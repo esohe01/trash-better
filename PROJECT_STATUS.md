@@ -154,3 +154,4 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - Task 5 verification: lint, typecheck, the 9 existing Vitest tests, and production build pass. A safe local Neon read check and the updated seed both failed with a network/connectivity error, so database-backed page rendering and the added image rows could not be verified from this environment.
 - Task 5 was committed and pushed as `6f3dcfb` (`phase-4: read marketplace listings from database`).
 - Task 6 implementation: added `db:generate` and `db:migrate` package scripts for Drizzle Kit. `db:seed` was added in task 4.
+- Added an opt-in Neon/Vitest integration test for the fixed-price plus negotiable CHECK constraint. The standard test run skips this one integration test unless `RUN_DATABASE_INTEGRATION=true`; it could not be executed here because Neon is unreachable.
