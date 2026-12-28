@@ -1,4 +1,16 @@
-import type { SampleListing, ListingUnit } from "@/data/sample-listings";
+import type { ListingUnit } from "@/data/sample-listings";
+
+export type FilterableListing = {
+  id: string;
+  title: string;
+  category: string;
+  quantity: number;
+  unit: ListingUnit;
+  priceType: "fixed" | "negotiable";
+  pricePerUnit?: number;
+  state: string;
+  createdAt: string;
+};
 
 export type ListingSort = "newest" | "quantity-desc" | "price-asc";
 
@@ -12,7 +24,7 @@ export type ListingFilters = {
   sort?: ListingSort;
 };
 
-export function filterListings(listings: readonly SampleListing[], filters: ListingFilters): SampleListing[] {
+export function filterListings<T extends FilterableListing>(listings: readonly T[], filters: ListingFilters): T[] {
   const search = filters.q?.trim().toLocaleLowerCase();
   const filtered = listings.filter((item) => {
     if (filters.categories?.length && !filters.categories.includes(item.category)) return false;

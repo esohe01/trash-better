@@ -2,8 +2,9 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { SearchX } from "lucide-react";
 import { ListingCard } from "@/components/ui";
-import { categoryReferenceImages, listingCategories, sampleListings, type ListingUnit } from "@/data/sample-listings";
-import { filterListings, type ListingSort } from "@/lib/filter-listings";
+import { categoryReferenceImages, listingCategories, type ListingUnit } from "@/data/sample-listings";
+import type { ListingSort } from "@/lib/filter-listings";
+import { getListings } from "@/lib/listings";
 import { CategoryTile } from "@/components/ui";
 import { MarketplaceActiveFilters, MarketplaceFilters, type MarketplaceFilterValues } from "@/components/marketplace/marketplace-filters";
 import { SiteFooter } from "@/components/sections/site-footer";
@@ -19,7 +20,7 @@ async function MarketplaceResults({ searchParams }: { searchParams: SearchParams
   const units: ListingUnit[] = ["kg", "tonne", "piece", "bag", "bundle"];
   const minQuantity = params.minQuantity && Number.isFinite(Number(params.minQuantity)) ? Number(params.minQuantity) : undefined;
   const filters = { categories, state: params.state || undefined, priceType: params.priceType, minQuantity, minUnit: units.find((unit) => unit === params.minUnit), q: params.q, sort: params.sort } as const;
-  const filteredListings = filterListings(sampleListings, filters);
+  const filteredListings = await getListings(filters);
   const listings = filteredListings.slice((currentPage - 1) * pageSize, currentPage * pageSize);
   const pageCount = Math.max(1, Math.ceil(filteredListings.length / pageSize));
   const pageHref = (page: number) => {
@@ -36,9 +37,9 @@ async function MarketplaceResults({ searchParams }: { searchParams: SearchParams
   };
 
   return <>
-    <div className="marketplace-results-heading"><h2>Sample materials</h2><p>{filteredListings.length} sample listings · Page {currentPage} of {pageCount}</p></div>
+    <div className="marketplace-results-heading"><h2>Marketplace listings</h2><p>{filteredListings.length} listings · Page {currentPage} of {pageCount}</p></div>
     {filteredListings.length ? <div className="marketplace-grid">{listings.map((item) => <ListingCard key={item.id} title={item.title} category={item.category} image={item.image} imageAlt={item.imageAlt} imageObjectPosition={item.imageObjectPosition} href={`/marketplace/${item.id}`} sample={item.isSample} quantity={`${item.quantity} ${item.unit}`} negotiable={item.priceType === "negotiable"} price={item.pricePerUnit ? `₦${item.pricePerUnit.toLocaleString("en-NG")} / ${item.unit}` : "Negotiable"} location={item.city} sellerType={item.sellerType} sellerName={item.sellerName} />)}</div> : <section className="marketplace-empty" aria-labelledby="marketplace-empty-title"><div className="marketplace-empty__icon" aria-hidden="true"><SearchX size={56} /></div><h2 id="marketplace-empty-title">No materials match these filters</h2><p>Try clearing a filter or searching for another material.</p><Link className="ui-button ui-button--primary" href="/marketplace">Clear filters</Link></section>}
-    {filteredListings.length ? <nav className="marketplace-pagination" aria-label="Sample listings pages">
+    {filteredListings.length ? <nav className="marketplace-pagination" aria-label="Marketplace listing pages">
       {currentPage > 1 ? <Link className="ui-button ui-button--secondary" href={pageHref(currentPage - 1)}>Previous</Link> : <span />}
       <span>Page {currentPage} of {pageCount}</span>
       {currentPage < pageCount ? <Link className="ui-button ui-button--primary" href={pageHref(currentPage + 1)}>Load more listings</Link> : <span />}

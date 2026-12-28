@@ -5,7 +5,7 @@ import { drizzle } from "drizzle-orm/neon-http";
 import { sql } from "drizzle-orm";
 import { z } from "zod";
 import { listingCategories, sampleListings } from "../src/data/sample-listings";
-import { listings, materialCategories, users } from "../src/db/schema";
+import { listingImages, listings, materialCategories, users } from "../src/db/schema";
 
 loadEnvConfig(process.cwd());
 
@@ -111,7 +111,33 @@ async function seed(): Promise<void> {
       },
     });
 
-  console.info(`Seed complete: ${listingCategories.length} categories, ${listingRows.length} sample listings.`);
+  const imageRows = sampleListings.flatMap((listing) =>
+    listing.image
+      ? [{
+          id: stableUuid(`listing-image:${listing.id}:0`),
+          listingId: stableUuid(`listing:${listing.id}`),
+          storageKey: listing.image,
+          altText: listing.imageAlt ?? `${listing.title} sample photo`,
+          position: 0,
+        }]
+      : [],
+  );
+  if (imageRows.length) {
+    await db
+      .insert(listingImages)
+      .values(imageRows)
+      .onConflictDoUpdate({
+        target: listingImages.id,
+        set: {
+          listingId: sql`excluded.listing_id`,
+          storageKey: sql`excluded.storage_key`,
+          altText: sql`excluded.alt_text`,
+          position: sql`excluded.position`,
+        },
+      });
+  }
+
+  console.info(`Seed complete: ${listingCategories.length} categories, ${listingRows.length} sample listings, ${imageRows.length} sample listing images.`);
 }
 
 void seed().catch(() => {
