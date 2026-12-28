@@ -3,12 +3,13 @@ import { Suspense } from "react";
 import { ArrowLeft, Boxes, MapPin, MessageCircle, Recycle, UserRound } from "lucide-react";
 import { ListingGallery } from "@/components/marketplace/listing-gallery";
 import { SiteFooter } from "@/components/sections/site-footer";
-import { categoryReferenceImages, sampleListings } from "@/data/sample-listings";
+import { categoryReferenceImages } from "@/data/sample-listings";
+import { getListingById } from "@/lib/listings";
 
 async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const listing = sampleListings.find((item) => item.id === id);
-  if (!listing) return <><main className="listing-detail"><section className="listing-empty"><div className="marketplace-empty__icon" aria-hidden="true"><Boxes size={52} /></div><h1>Sample listing unavailable</h1><p>This listing is not part of the current sample set.</p><Link className="ui-button ui-button--primary" href="/marketplace">Browse sample materials</Link></section></main><SiteFooter /></>;
+  const listing = await getListingById(id);
+  if (!listing) return <><main className="listing-detail"><section className="listing-empty"><div className="marketplace-empty__icon" aria-hidden="true"><Boxes size={52} /></div><h1>Listing unavailable</h1><p>This listing could not be found in the marketplace.</p><Link className="ui-button ui-button--primary" href="/marketplace">Browse materials</Link></section></main><SiteFooter /></>;
   const SellerIcon = listing.sellerType === "Aggregator" ? Boxes : listing.sellerType === "Recycler" ? Recycle : UserRound;
   const displayPrice = listing.priceType === "negotiable" ? "Negotiable" : `₦${listing.pricePerUnit?.toLocaleString("en-NG")} / ${listing.unit}`;
 
@@ -18,11 +19,11 @@ async function ListingDetail({ params }: { params: Promise<{ id: string }> }) {
       <ListingGallery key={listing.id} title={listing.title} category={listing.category} primaryImage={listing.image} primaryImageAlt={listing.imageAlt} primaryImageObjectPosition={listing.imageObjectPosition} referenceImage={categoryReferenceImages[listing.category]} />
       <article className="listing-detail__information">
         <p className="marketplace-eyebrow">{listing.category}</p>
-        <div className="listing-detail__title-row"><h1>{listing.title}</h1><span className="ui-badge ui-badge--sample">Sample</span></div>
-        <p className="listing-detail__sample-note">Demonstration listing</p>
+        <div className="listing-detail__title-row"><h1>{listing.title}</h1>{listing.isSample ? <span className="ui-badge ui-badge--sample">Sample</span> : null}</div>
+        {listing.isSample ? <p className="listing-detail__sample-note">Demonstration listing</p> : null}
         <div className="listing-detail__facts">
-          <div><span>Sample quantity</span><strong>{listing.quantity} {listing.unit}</strong></div>
-          <div><span>Sample asking price</span><strong>{displayPrice}</strong></div>
+          <div><span>{listing.isSample ? "Sample quantity" : "Quantity"}</span><strong>{listing.quantity} {listing.unit}</strong></div>
+          <div><span>{listing.isSample ? "Sample asking price" : "Asking price"}</span><strong>{displayPrice}</strong></div>
           <div><span>Location</span><strong><MapPin size={17} aria-hidden="true" />{listing.city}, {listing.state}</strong></div>
         </div>
         <section className="listing-detail__description"><h2>About this material</h2><p>{listing.description}</p></section>
