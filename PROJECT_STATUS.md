@@ -1,9 +1,9 @@
 # PROJECT_STATUS.md
 
 **Project:** Trash Better  
-**Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update steps 1–9 complete and approved for production. Lighthouse mobile Performance remains below its earlier target.
-**Last updated:** 2026-12-18
+**Current phase:** Phase 5 — Authentication, profiles, Home v1
+**Overall status:** Phase 4 is merged into `main` at `bc80bd0` and tagged `phase-4-complete`. Phase 5 Task 1 is recorded; auth implementation is waiting for owner-provided environment variable setup.
+**Last updated:** 2026-12-28
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -155,3 +155,9 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - Task 5 was committed and pushed as `6f3dcfb` (`phase-4: read marketplace listings from database`).
 - Task 6 implementation: added `db:generate` and `db:migrate` package scripts for Drizzle Kit. `db:seed` was added in task 4.
 - Added an opt-in Neon/Vitest integration test for the fixed-price plus negotiable CHECK constraint. The standard test run skips this one integration test unless `RUN_DATABASE_INTEGRATION=true`; it could not be executed here because Neon is unreachable.
+
+## Phase 5 progress
+
+- `phase-4-complete` points to Phase 4 merge commit `bc80bd0` and is pushed. Branch `phase-5-auth-profiles` was created from `main` and pushed.
+- Task 1: reviewed the current official Better Auth and Auth.js docs against Next.js 16.5.1 and the existing Drizzle/Neon HTTP setup. Chose Better Auth: its current docs explicitly support Next.js 16, its Drizzle adapter accepts PostgreSQL, and its built-in email/password flow plus Google social provider cover the Phase 5 requirements. Neon documents Drizzle support with `@neondatabase/serverless` for serverless runtimes. Auth.js supports a Drizzle adapter too, but its Credentials provider does not persist users by default and would require custom password storage, rate limiting, and reset logic. No auth code has been written.
+- Before Task 2, owner setup is needed for `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` in `.env.local` and Vercel Preview/Production. Google sign-in will also need `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`. The forgot-password email provider remains a separate owner decision; no provider has been wired.
