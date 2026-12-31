@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Input } from "@/components/ui/interactive";
 import { authClient } from "@/lib/auth-client";
 import { signInFormSchema, signUpFormSchema } from "@/lib/auth-schemas";
@@ -15,7 +15,17 @@ export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<"name" | "phone" | "email" | "password", string>>>({});
   const [showPassword, setShowPassword] = useState(false);
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
   const isSignUp = mode === "sign-up";
+
+  useEffect(() => {
+    if (!isSignUp || !window.visualViewport) return;
+    const viewport = window.visualViewport;
+    const updateKeyboardState = () => setKeyboardOpen(viewport.height < window.innerHeight - 140);
+    viewport.addEventListener("resize", updateKeyboardState);
+    updateKeyboardState();
+    return () => viewport.removeEventListener("resize", updateKeyboardState);
+  }, [isSignUp]);
 
   async function submit(formData: FormData) {
     setPending(true);
@@ -83,7 +93,7 @@ export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
     router.refresh();
   }
 
-  return <form className="auth-form" action={submit}>
+  return <form className={`auth-form${isSignUp ? " auth-form--signup" : ""}${keyboardOpen ? " auth-form--keyboard-open" : ""}`} action={submit}>
     {error ? <p className="auth-form__summary" role="alert" aria-live="polite">{error}</p> : null}
     {isSignUp ? <>
       <Input label="Full name" name="name" autoComplete="name" required minLength={2} error={fieldErrors.name} />
