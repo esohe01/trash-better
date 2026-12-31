@@ -15,14 +15,17 @@
     "qa:shots": "node scripts/qa-shots.mjs"
   },
   "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.7.32",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
     "@neondatabase/serverless": "^1.2.2",
+    "better-auth": "^1.7.32",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "resend": "^6.51.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
