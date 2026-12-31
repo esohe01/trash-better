@@ -2,7 +2,7 @@
 
 **Project:** Trash Better  
 **Current phase:** Phase 5 — Authentication, profiles, Home v1
-**Overall status:** Phase 4 is merged into `main` at `bc80bd0` and tagged `phase-4-complete`. Phase 5 Task 1 is recorded; auth implementation is waiting for owner-provided environment variable setup.
+**Overall status:** Phase 4 is merged into `main` at `bc80bd0` and tagged `phase-4-complete`. Phase 5 Task 1 is recorded; Tasks 2–9 are in progress on `phase-5-auth-profiles`.
 **Last updated:** 2026-12-28
 
 ## Confirmed decisions
@@ -161,5 +161,6 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - `phase-4-complete` points to Phase 4 merge commit `bc80bd0` and is pushed. Branch `phase-5-auth-profiles` was created from `main` and pushed.
 - Task 1: reviewed the current official Better Auth and Auth.js docs against Next.js 16.5.1 and the existing Drizzle/Neon HTTP setup. Chose Better Auth: its current docs explicitly support Next.js 16, its Drizzle adapter accepts PostgreSQL, and its built-in email/password flow covers the Phase 5 requirements. Neon documents Drizzle support with `@neondatabase/serverless` for serverless runtimes. Auth.js supports a Drizzle adapter too, but its Credentials provider does not persist users by default and would require custom password storage, rate limiting, and reset logic. No auth code has been written.
 - Owner approved Better Auth, Resend for password-reset email, and email/password only; Google sign-in is out of scope for this phase.
-- Owner is setting `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `RESEND_API_KEY`, and `EMAIL_FROM`. Preview deployments will derive the auth base URL from Vercel's deployment URL; `BETTER_AUTH_URL` is used locally and in Production. No values are stored in this repository.
-- Resend's free-plan sending is limited to the owner's own email until a sending domain is verified. Sending password-reset email to other people requires a verified domain; there is no custom domain yet. Until the owner confirms variables are set, Phase 5 Tasks 2–9 remain paused.
+- Owner confirmed all four auth and email variables are non-empty in local `.env.local` and Vercel Production and Preview; values are not recorded here. Preview deployments derive the auth base URL from Vercel's deployment URL; `BETTER_AUTH_URL` is used locally and in Production.
+- Resend password-reset email sending is enabled. Resend's free-plan sending is limited to the owner's own email until a sending domain is verified. Sending to other people requires a verified domain.
+- Phase 5 additive migration `0001_better_auth_tables` adds Better Auth session/account/verification tables and `users.email_verified`. It has not yet been applied to Neon. Apply it with `npm run db:migrate` from the project root after pulling the commit and confirming `.env.local` has the configured `DATABASE_URL`. The migration is additive and preserves existing users/listings.
