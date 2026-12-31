@@ -6,9 +6,9 @@ import { useState } from "react";
 import { Input } from "@/components/ui/interactive";
 import { authClient } from "@/lib/auth-client";
 
-type AuthFormProps = { mode: "sign-in" | "sign-up" };
+type AuthFormProps = { mode: "sign-in" | "sign-up"; redirectTo?: string };
 
-export function AuthForm({ mode }: AuthFormProps) {
+export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
@@ -25,9 +25,9 @@ export function AuthForm({ mode }: AuthFormProps) {
           name: String(formData.get("name") ?? "").trim(),
           email,
           password,
-          callbackURL: "/home",
+          callbackURL: redirectTo,
         })
-      : await authClient.signIn.email({ email, password, callbackURL: "/home" });
+      : await authClient.signIn.email({ email, password, callbackURL: redirectTo });
 
     setPending(false);
     if (result.error) {
@@ -52,7 +52,7 @@ export function AuthForm({ mode }: AuthFormProps) {
         return;
       }
     }
-    router.push("/home");
+    router.push(redirectTo);
     router.refresh();
   }
 
