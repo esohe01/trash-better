@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Input } from "@/components/ui/interactive";
 import { authClient } from "@/lib/auth-client";
+import { signInFormSchema, signUpFormSchema } from "@/lib/auth-schemas";
 
 type AuthFormProps = { mode: "sign-in" | "sign-up"; redirectTo?: string };
 
@@ -12,17 +13,43 @@ export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<"name" | "phone" | "email" | "password", string>>>({});
   const [showPassword, setShowPassword] = useState(false);
   const isSignUp = mode === "sign-up";
 
   async function submit(formData: FormData) {
     setPending(true);
     setError("");
+    setFieldErrors({});
     const email = String(formData.get("email") ?? "").trim();
     const password = String(formData.get("password") ?? "");
+    const name = String(formData.get("name") ?? "").trim();
+    const phone = String(formData.get("phone") ?? "").trim();
+    const validation = isSignUp
+      ? signUpFormSchema.safeParse({ name, email, phone, password })
+      : signInFormSchema.safeParse({ email, password });
+    if (!validation.success) {
+      setFieldErrors(Object.fromEntries(validation.error.issues.map((issue) => [String(issue.path[0]), issue.message])));
+      setPending(false);
+      return;
+    }
+    if (isSignUp) {
+      const response = await fetch("/api/auth/validate-sign-up", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ name, email, phone, password }),
+      });
+      const validationResult: { fields?: Partial<Record<"name" | "phone" | "email" | "password", string[]>> } = await response.json();
+      if (!response.ok) {
+        setFieldErrors(Object.fromEntries(Object.entries(validationResult.fields ?? {}).map(([field, messages]) => [field, messages?.[0] ?? "Check this field."])));
+        setError("Check the highlighted fields and try again.");
+        setPending(false);
+        return;
+      }
+    }
     const result = isSignUp
       ? await authClient.signUp.email({
-          name: String(formData.get("name") ?? "").trim(),
+          name,
           email,
           password,
           callbackURL: redirectTo,
@@ -39,8 +66,8 @@ export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
         method: "PATCH",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
-          fullName: String(formData.get("name") ?? "").trim(),
-          phone: String(formData.get("phone") ?? "").trim(),
+          fullName: name,
+          phone,
           state: "",
           city: "",
           avatarUrl: "",
@@ -59,12 +86,12 @@ export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
   return <form className="auth-form" action={submit}>
     {error ? <p className="auth-form__summary" role="alert" aria-live="polite">{error}</p> : null}
     {isSignUp ? <>
-      <Input label="Full name" name="name" autoComplete="name" required minLength={2} />
-      <Input label="Phone / WhatsApp number" name="phone" type="tel" autoComplete="tel" placeholder="+2348012345678" required pattern="^\\+[1-9][0-9]{7,14}$" hint="Use international format, beginning with + and the country code." />
+      <Input label="Full name" name="name" autoComplete="name" required minLength={2} error={fieldErrors.name} />
+      <Input label="Phone / WhatsApp number" name="phone" type="tel" autoComplete="tel" placeholder="+2348000000000" required pattern="^\\+[1-9][0-9]{7,14}$" hint="Use international format, beginning with + and the country code." error={fieldErrors.phone} />
     </> : null}
-    <Input label="Email" name="email" type="email" autoComplete="email" required />
+    <Input label="Email" name="email" type="email" autoComplete="email" required error={fieldErrors.email} />
     <div className="auth-password-field">
-      <Input label="Password" name="password" type={showPassword ? "text" : "password"} autoComplete={isSignUp ? "new-password" : "current-password"} required minLength={8} />
+      <Input label="Password" name="password" type={showPassword ? "text" : "password"} autoComplete={isSignUp ? "new-password" : "current-password"} required minLength={8} error={fieldErrors.password} />
       <button type="button" className="auth-password-field__toggle" onClick={() => setShowPassword((shown) => !shown)} aria-label={showPassword ? "Hide password" : "Show password"}>{showPassword ? "Hide" : "Show"}</button>
     </div>
     {!isSignUp ? <Link className="auth-form__forgot" href="/forgot-password">Forgot password?</Link> : null}
