@@ -6,6 +6,7 @@ import type { ListingCategory, ListingUnit, SellerType } from "@/data/sample-lis
 import { listingImages, listings, materialCategories, users } from "@/db/schema";
 import { env } from "@/lib/env";
 import { filterListings, type ListingFilters } from "@/lib/filter-listings";
+import { readSellerPhoneForSignedInUser } from "@/lib/listing-contact-access";
 
 const db = drizzle(neon(env.DATABASE_URL));
 
@@ -90,4 +91,16 @@ export async function getListings(filters: ListingFilters = {}): Promise<Marketp
 
 export async function getListingById(id: string): Promise<MarketplaceListing | undefined> {
   return (await readActiveListings()).find((listing) => listing.id === id);
+}
+
+export async function getListingSellerPhone(id: string, isSignedIn: boolean): Promise<string | null> {
+  return readSellerPhoneForSignedInUser(isSignedIn, async () => {
+    const [seller] = await db
+      .select({ phone: users.phone })
+      .from(listings)
+      .innerJoin(users, eq(listings.sellerId, users.id))
+      .where(eq(listings.id, id))
+      .limit(1);
+    return seller?.phone ?? null;
+  });
 }
