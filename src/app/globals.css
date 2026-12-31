@@ -540,6 +540,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .profile-page { width: min(100% - 40px, 800px); margin: 0 auto; padding-block: 48px 80px; }
 .profile-page__panel { border: 1px solid var(--border); border-radius: var(--r-md); padding: 28px; background: var(--white); box-shadow: var(--shadow-1); }
 .profile-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.profile-form__business-toggle { display: flex; min-height: 48px; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+.profile-form__business-toggle input { width: 20px; height: 20px; accent-color: var(--forest); }
+.profile-form__business { display: grid; gap: 16px; margin: 0; border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; }
+.profile-form__business legend { padding: 0 8px; font-weight: 700; }
+.profile-form__description { height: 120px; padding: 12px 14px; resize: vertical; }
 @media (max-width: 767px) {
   .auth-page { min-height: calc(100vh - var(--header-h)); grid-template-columns: 1fr; }
   .auth-page__aside { display: none; }

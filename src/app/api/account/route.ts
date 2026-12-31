@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "@/db/client";
-import { users } from "@/db/schema";
+import { businessProfiles, users } from "@/db/schema";
 import { profileSchema } from "@/lib/profile-schema";
 import { getSession } from "@/lib/session";
 
@@ -21,6 +21,29 @@ export async function PATCH(request: Request) {
     avatarUrl: parsed.data.avatarUrl || null,
     updatedAt: new Date(),
   }).where(eq(users.id, session.user.id));
+
+  if (parsed.data.isBusiness) {
+    await db.insert(businessProfiles).values({
+      userId: session.user.id,
+      businessName: parsed.data.businessName,
+      businessType: parsed.data.businessType,
+      description: parsed.data.businessDescription || null,
+      state: parsed.data.businessState,
+      city: parsed.data.businessCity,
+    }).onConflictDoUpdate({
+      target: businessProfiles.userId,
+      set: {
+        businessName: parsed.data.businessName,
+        businessType: parsed.data.businessType,
+        description: parsed.data.businessDescription || null,
+        state: parsed.data.businessState,
+        city: parsed.data.businessCity,
+        updatedAt: new Date(),
+      },
+    });
+  } else {
+    await db.delete(businessProfiles).where(eq(businessProfiles.userId, session.user.id));
+  }
 
   return NextResponse.json({ ok: true });
 }
