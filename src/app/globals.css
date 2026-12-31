@@ -546,6 +546,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .auth-password-field__toggle { position: absolute; right: 10px; bottom: 7px; min-width: 44px; min-height: 34px; border: 0; background: transparent; color: var(--forest); font-size: 13px; font-weight: 700; cursor: pointer; }
 .profile-page { width: min(100% - 40px, 800px); margin: 0 auto; padding-block: 48px 80px; }
 .profile-page__panel { border: 1px solid var(--border); border-radius: var(--r-md); padding: 28px; background: var(--white); box-shadow: var(--shadow-1); }
+.home-v1-shell { width: min(100% - 40px, var(--container)); min-height: 60vh; margin: 0 auto; padding-block: 48px 88px; }
+.home-v1-shell h1 { margin: 0; font: 400 56px/1.02 var(--font-display), serif; }
+.home-v1-shell > p:not(.profile-page__eyebrow) { color: var(--slate); }
 .profile-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .profile-form__business-toggle { display: flex; min-height: 48px; align-items: center; gap: 10px; color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
 .profile-form__business-toggle input { width: 20px; height: 20px; accent-color: var(--forest); }

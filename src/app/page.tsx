@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import Image from "next/image";
 import { ArrowRight, Bell, Bookmark, Boxes, Heart, ListChecks, LockKeyhole, MessageCircle, Recycle } from "lucide-react";
 import { SiteFooter } from "@/components/sections/site-footer";
@@ -12,6 +13,9 @@ import { AggregationDiagram } from "@/components/sections/aggregation-diagram";
 import { HomeFaq } from "@/components/sections/home-faq";
 import { MobileHelperBar } from "@/components/sections/mobile-helper-bar";
 import { ListingCard, MaterialPlaceholder } from "@/components/ui";
+import { getSession } from "@/lib/session";
+
+export const instant = false;
 
 const marketplaceSamples = [
   { title: "PET bottles", category: "Plastic bottles", image: "/images/sample-3.webp", quantity: "Sample quantity", negotiable: true, location: "Lagos" },
@@ -46,7 +50,8 @@ function MaterialPillImage({ src }: { src: string }) {
   return <img src={src} alt="" width={96} height={96} loading="lazy" decoding="async" />;
 }
 
-export default function Home() {
+export default async function Home() {
+  if (await getSession()) redirect("/home");
   return <>
     <main className="front-door homepage-v2">
       <HeroMotionObserver />
