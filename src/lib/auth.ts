@@ -22,10 +22,10 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
-      user: users,
-      session: authSessions,
-      account: authAccounts,
-      verification: authVerifications,
+      users,
+      auth_sessions: authSessions,
+      auth_accounts: authAccounts,
+      auth_verifications: authVerifications,
     },
   }),
   user: {
@@ -37,6 +37,9 @@ export const auth = betterAuth({
       city: { type: "string", required: false, input: true },
     },
   },
+  session: { modelName: "auth_sessions" },
+  account: { modelName: "auth_accounts" },
+  verification: { modelName: "auth_verifications" },
   advanced: { database: { generateId: "uuid" } },
   emailAndPassword: {
     enabled: true,
