@@ -607,13 +607,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .profile-form__business { display: grid; gap: 16px; margin: 0; border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; }
 .profile-form__business legend { padding: 0 8px; font-weight: 700; }
 .profile-form__description { height: 120px; padding: 12px 14px; resize: vertical; }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .auth-page { min-height: 100vh; grid-template-columns: 1fr; }
   .auth-page::before { position: absolute; z-index: 2; top: 0; right: 0; left: 0; height: 4px; background: var(--accent-line); content: ""; }
   .auth-page__aside { display: none; }
-  .auth-page__form-panel { align-content: start; justify-items: stretch; padding: 80px 24px 40px; }
-  .auth-wordmark { top: 24px; left: 24px; font-size: 24px; }
+  .auth-page__form-panel { align-content: start; justify-items: center; padding: 80px 48px 40px; }
+  .auth-wordmark { top: 24px; left: 32px; font-size: 24px; }
   .auth-page__form-content h1, .profile-page h1 { font-size: 40px; }
+}
+@media (max-width: 767px) {
+  .auth-page__form-panel { justify-items: stretch; padding: 80px 24px 40px; }
+  .auth-wordmark { left: 24px; }
   .auth-form--signup:not(.auth-form--keyboard-open) { padding-bottom: 72px; }
   .auth-form--signup:not(.auth-form--keyboard-open) .auth-form__submit { position: fixed; z-index: 5; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); left: 16px; width: calc(100% - 32px); box-shadow: var(--shadow-2); }
   .profile-page { width: min(100% - 32px, 800px); padding-block: 32px 56px; }
