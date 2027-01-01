@@ -97,7 +97,7 @@ export function AuthForm({ mode, redirectTo = "/home" }: AuthFormProps) {
     {error ? <p className="auth-form__summary" role="alert" aria-live="polite">{error}</p> : null}
     {isSignUp ? <>
       <Input label="Full name" name="name" autoComplete="name" required minLength={2} error={fieldErrors.name} />
-      <Input label="Phone / WhatsApp number" name="phone" type="tel" autoComplete="tel" placeholder="+2348000000000" required pattern="^\\+[1-9][0-9]{7,14}$" hint="Use international format, beginning with + and the country code." error={fieldErrors.phone} />
+      <Input label="Phone / WhatsApp number" name="phone" type="tel" autoComplete="tel" placeholder="+2348000000000" required hint="Use international format, beginning with + and the country code." error={fieldErrors.phone} />
     </> : null}
     <Input label="Email" name="email" type="email" autoComplete="email" required error={fieldErrors.email} />
     <div className="auth-password-field">
