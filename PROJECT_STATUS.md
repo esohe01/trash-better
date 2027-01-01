@@ -1,9 +1,9 @@
 # PROJECT_STATUS.md
 
 **Project:** Trash Better  
-**Current phase:** Phase 2 — Design system, app shell, front door  
-**Overall status:** Phase 1 complete; Phase 2 Tasks 1–8 complete; Landing V3 Profit Update steps 1–9 complete and approved for production. Lighthouse mobile Performance remains below its earlier target.
-**Last updated:** 2026-12-18
+**Current phase:** Phase 5 — Authentication, profiles, Home v1
+**Overall status:** Phase 4 is merged into `main` at `bc80bd0` and tagged `phase-4-complete`. Phase 5 Task 1 is recorded; Tasks 2–9 are in progress on `phase-5-auth-profiles`.
+**Last updated:** 2026-12-28
 
 ## Confirmed decisions
 - Project name and tagline: **Trash Better — Your waste deserves a better destination.**
@@ -155,3 +155,20 @@ Wait for owner review before further phase work. Phase 3 has not started.
 - Task 5 was committed and pushed as `6f3dcfb` (`phase-4: read marketplace listings from database`).
 - Task 6 implementation: added `db:generate` and `db:migrate` package scripts for Drizzle Kit. `db:seed` was added in task 4.
 - Added an opt-in Neon/Vitest integration test for the fixed-price plus negotiable CHECK constraint. The standard test run skips this one integration test unless `RUN_DATABASE_INTEGRATION=true`; it could not be executed here because Neon is unreachable.
+
+## Phase 5 progress
+
+- `phase-4-complete` points to Phase 4 merge commit `bc80bd0` and is pushed. Branch `phase-5-auth-profiles` was created from `main` and pushed.
+- Task 1: reviewed the current official Better Auth and Auth.js docs against Next.js 16.5.1 and the existing Drizzle/Neon HTTP setup. Chose Better Auth: its current docs explicitly support Next.js 16, its Drizzle adapter accepts PostgreSQL, and its built-in email/password flow covers the Phase 5 requirements. Neon documents Drizzle support with `@neondatabase/serverless` for serverless runtimes. Auth.js supports a Drizzle adapter too, but its Credentials provider does not persist users by default and would require custom password storage, rate limiting, and reset logic.
+- Owner approved Better Auth, Resend for password-reset email, and email/password only; Google sign-in is out of scope for this phase.
+- Owner confirmed all four auth and email variables are non-empty in local `.env.local` and Vercel Production and Preview; values are not recorded here. Preview deployments derive the auth base URL from Vercel's deployment URL; `BETTER_AUTH_URL` is used locally and in Production.
+- Resend password-reset email sending is enabled. Resend's free-plan sending is limited to the owner's own email until a sending domain is verified. Sending to other people requires a verified domain.
+- Phase 5 additive migration `0001_better_auth_tables` adds Better Auth session/account/verification tables and `users.email_verified`. Its application to Neon could not be verified because the read-only schema check failed in this environment. Apply pending migrations with `npm run db:migrate` from the project root after pulling the branch and confirming `.env.local` has the configured `DATABASE_URL`. The migration is additive and preserves existing users/listings.
+- Phase 5 Task 2 implementation: Better Auth email/password endpoints, sign-in, sign-up, forgot/reset password, and account profile editing are in place. Resend handles reset email using `RESEND_API_KEY` and `EMAIL_FROM`; reset responses do not reveal whether an email has an account. End-to-end email/password runtime remains unverified pending Neon access.
+- Phase 5 Task 3: `/account`, `/sell`, and `/dashboard` are protected with Better Auth server-side session checks; `proxy.ts` redirects requests without a session cookie, with server checks retained on the pages. Playwright confirmed all four signed-out routes `/account`, `/sell`, `/dashboard`, and `/home` finish at `/sign-in` with the correct `next` destination.
+- Phase 5 Task 4: account editing now includes an optional “I represent a business” profile, with business name, type (aggregator/recycler/other), description, state, and city. The existing one-per-user business profile is upserted or removed with server-side validation. Runtime save/read still awaits Neon migration `0001`.
+- Phase 5 Task 5: listing detail now reads a seller phone only after a server-verified session, and offers a WhatsApp link only when a signed-in visitor has a seller number. A Vitest access-gate test confirms signed-out calls return no number and do not query the data source. Sample listings without real seller numbers remain uncontactable.
+- Phase 5 Task 6: profile, signup, sign-in, reset-request, and reset-password inputs use shared Zod validation on server routes/auth hooks and show inline field errors. Passwords are not logged or included in validation responses; a Vitest route test verifies this. `Input` is used for identity/profile fields; `QuantityField` is not applicable to these auth/profile forms.
+- Phase 5 Task 7: `/sign-in` and `/sign-up` use the desktop split layout with `auth-side.webp`, page-H1 typography, and a single column with the 4px accent line below 1024px. On phones, the sign-up submit pins only while the virtual keyboard is closed. Per owner direction, the Google button is omitted. The `?app=1` switch is removed; the server session selects the public or app header, with mobile bottom tabs and sign-out. Playwright screenshots at 375, 768, 1280, and 1536 showed zero overflow, console errors, or failed requests; the 768px layout issue was corrected after screenshot review.
+- Phase 5 Task 8: `/` redirects signed-in sessions to `/home`; `/home` redirects signed-out visitors to `/sign-in?next=/home`. Playwright confirmed the signed-out `/home` redirect; the signed-in root redirect remains unverified without an authenticated session.
+- Phase 5 Task 9: `/home` includes the local-time greeting, four role-aware quick actions, the first-listing starter card, seven material links, up to four of the user's own listings, and the activity empty state. New-near-you is omitted until real records are available. Playwright captured `/sign-in`, `/sign-up`, `/account`, and `/home` requests at all four widths in ignored `qa/`; signed-out `/account` and `/home` screenshots show the expected redirect to `/sign-in`. Authenticated `/account` and `/home` visuals and the sign-up/edit/sign-out end-to-end flow remain unverified because this environment has no authenticated session. The read-only Neon schema check could not complete from this environment.
